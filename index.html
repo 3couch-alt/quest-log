@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Filament Forge — Custom 3D Prints, Made to Order</title>
-<meta name="description" content="Filament Forge makes 3D-printed masks, figures, wall art, home organizers and custom pieces to order, painted if you want them.">
+<title>Filament Forge: 3D-printed masks, figures and custom pieces</title>
+<meta name="description" content="Masks, figures, wall art and custom pieces, 3D-printed to order by Jeremy and painted by hand if you want.">
 <meta property="og:site_name" content="Filament Forge">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Filament Forge — Custom 3D Prints, Made to Order">
-<meta property="og:description" content="Masks, figures, wall art, home organizers and custom pieces, printed to order and painted if you want.">
+<meta property="og:title" content="Filament Forge: 3D-printed masks, figures and custom pieces">
+<meta property="og:description" content="Masks, figures, wall art and custom pieces, 3D-printed to order by Jeremy and painted by hand if you want.">
 <meta property="og:url" content="https://questlogblog.com/">
 <meta property="og:image" content="https://questlogblog.com/images/print-oni-mask.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,12 +17,13 @@
 </head>
 <body>
 
+<div class="notice">Now taking orders · masks <span data-price="masks">from $40</span>, figures <span data-price="figures">from $20</span> · <a href="order.html">Request a print</a></div>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="favicon.svg" alt="">Filament <span>Forge</span></a>
+    <a class="logo" href="index.html"><img src="favicon.svg" alt="">Filament Forge</a>
     <nav class="nav" aria-label="Main">
-      <a href="index.html#shop">Shop</a>
-      <a href="gallery.html">Gallery</a>
+      <a href="gallery.html">Shop</a>
+      <a href="index.html#custom">Custom orders</a>
       <a href="about.html">About</a>
       <a class="btn" href="order.html">Request a print</a>
     </nav>
@@ -32,170 +33,182 @@
 <main>
   <section class="hero">
     <div class="wrap">
-      <div>
-        <span class="eyebrow">Made-to-order 3D prints</span>
-        <h1>Filament Forge</h1>
-        <p class="lede">Masks, figures, wall art and useful stuff for around the house, printed to order and hand-painted if you want it. Got an idea of your own? I'll print that too.</p>
+      <div class="hero-copy">
+        <h1>Masks, figures &amp; one-off prints</h1>
+        <p class="lede">I'm Jeremy. Everything here came off my Bambu Lab P2S, one print at a time. Pick something from the shop and I'll make you one in your color, painted or bare, or send me an idea of your own.</p>
         <div class="btn-row">
-          <a class="btn" href="order.html">Request a print</a>
-          <a class="btn ghost" href="gallery.html">See the gallery</a>
+          <a class="btn" href="gallery.html">Shop all 26 prints</a>
+          <a class="btn line" href="order.html?cat=custom">Request a custom piece</a>
         </div>
-        <ul class="trust">
-          <li>Printed on a Bambu Lab P2S</li>
-          <li>Any filament color</li>
-          <li>Hand-painting available</li>
-          <li>Custom-fit masks</li>
+        <ul class="price-strip">
+          <li>Masks <b data-price="masks">from $40</b></li>
+          <li>Figures <b data-price="figures">from $20</b></li>
+          <li>Painted <b data-price="painted">from $45</b></li>
+          <li>Custom <b data-price="custom">from $60</b></li>
         </ul>
       </div>
-      <div class="hero-collage">
-        <img class="zoomable" src="images/print-oni-mask.jpg" alt="Person wearing a gray 3D-printed oni mask with tusks, fangs and carved swirl patterns">
-        <img class="zoomable" src="images/print-pochita-bank.jpg" alt="Orange 3D-printed Pochita coin bank with big black-and-white eyes">
-        <img class="zoomable" src="images/print-nugget.jpg" alt="White 3D-printed statue of a sitting dog on a round base with the name Nugget on the front">
+      <div class="hero-photo">
+        <img class="zoomable" src="images/print-oni-mask.jpg" alt="Jeremy wearing a gray 3D-printed oni mask with tusks, fangs and carved swirl patterns">
+        <span class="tag-label"><b>No. 006 · Oni mask</b><br>Gray · wearable · <span data-price="masks">from $40</span></span>
       </div>
-    </div>
-  </section>
-
-  <!-- PRICES ARE PLACEHOLDERS. Change the "from $" numbers here AND in the
-       price list on order.html so they stay in sync. -->
-  <section class="section alt" id="shop">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">Shop</span>
-        <h2>What I print</h2>
-        <p>Everything is made to order. Prices are starting points: the final quote depends on size, color, and whether you want it painted.</p>
-      </div>
-
-      <div class="cat-grid">
-        <a class="cat-card" id="cat-masks" href="gallery.html?cat=masks">
-          <img src="images/print-pumpkin-mask.jpg" alt="Red-orange 3D-printed pumpkin skull mask" loading="lazy">
-          <div class="body">
-            <h3>Masks</h3>
-            <p>Wearable masks, or fitted to your face from your measurements.</p>
-            <span class="price">from $40</span>
-          </div>
-        </a>
-        <a class="cat-card" id="cat-figures" href="gallery.html?cat=figures">
-          <img src="images/print-ryuk.jpg" alt="Black 3D-printed winged figure crouched on a pedestal" loading="lazy">
-          <div class="body">
-            <h3>Figures &amp; statues</h3>
-            <p>Detailed figures in bare filament, in the color of your choice.</p>
-            <span class="price">from $20</span>
-          </div>
-        </a>
-        <a class="cat-card" id="cat-painted" href="gallery.html?cat=painted">
-          <img src="images/print-ziggs.jpg" alt="Hand-painted 3D-printed figure holding a red bomb" loading="lazy">
-          <div class="body">
-            <h3>Hand-painted figures</h3>
-            <p>Printed, primed and painted by hand.</p>
-            <span class="price">from $45</span>
-          </div>
-        </a>
-        <a class="cat-card" id="cat-custom" href="gallery.html?cat=custom">
-          <img src="images/print-anniversary.jpg" alt="Tan 3D-printed figurine on a base that reads Happy Anniversary" loading="lazy">
-          <div class="body">
-            <h3>Custom pieces</h3>
-            <p>Pet statues, anniversary gifts, busts: one-off pieces made for you.</p>
-            <span class="price">from $60</span>
-          </div>
-        </a>
-        <a class="cat-card" id="cat-wall" href="gallery.html?cat=wall">
-          <img src="images/print-rick.jpg" alt="Blue 3D-printed line-art wall piece in a frame" loading="lazy">
-          <div class="body">
-            <h3>Wall art</h3>
-            <p>Line-art pieces and plaques, ready to hang.</p>
-            <span class="price">from $25</span>
-          </div>
-        </a>
-        <a class="cat-card" id="cat-home" href="gallery.html?cat=home">
-          <img src="images/print-hex-pegboard.jpg" alt="Hexagon pegboards on a wall holding game controllers and headphones" loading="lazy">
-          <div class="body">
-            <h3>Home &amp; organization</h3>
-            <p>Pegboards, shelves and holders that get stuff off your desk.</p>
-            <span class="price">from $15</span>
-          </div>
-        </a>
-        <a class="cat-card" id="cat-decor" href="gallery.html?cat=decor">
-          <img src="images/print-skull-pumpkin-red.jpg" alt="Red 3D-printed pumpkin made of stacked skulls" loading="lazy">
-          <div class="body">
-            <h3>Decor &amp; seasonal</h3>
-            <p>Skull pumpkins, coin banks and shelf pieces.</p>
-            <span class="price">from $20</span>
-          </div>
-        </a>
-        <a class="cat-card" id="cat-props" href="gallery.html?cat=props">
-          <img src="images/print-draco.jpg" alt="Black 3D-printed prop pistol lying on a wooden surface" loading="lazy">
-          <div class="body">
-            <h3>Props &amp; big builds</h3>
-            <p>Multi-part props and display pieces, quoted per project.</p>
-            <span class="price">from $150</span>
-          </div>
-        </a>
-      </div>
-      <p class="fine-print">Prices are starting points. You'll get an exact quote before anything goes on the printer.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap split">
-      <div>
-        <span class="eyebrow">Custom work</span>
-        <h2>Got an idea? I'll print it.</h2>
-        <p class="muted">Some of my favorite pieces started as a special request. Tell me what you're picturing and I'll tell you what it takes.</p>
-        <ul class="check-list">
-          <li>Masks fitted to your face. I just need your measurements.</li>
-          <li>Pet statues with their name on the base</li>
-          <li>Anniversary and birthday figurines</li>
-          <li>Busts, wall pieces and one-off gifts</li>
-          <li>Any color, painted or bare</li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn" href="order.html?cat=custom">Start a custom order</a>
-        </div>
-      </div>
-      <div class="split-photos">
-        <img class="zoomable" src="images/print-gold-mask.jpg" alt="Hand holding a gold 3D-printed mask with a spiked crest, made as a special request" loading="lazy">
-        <img class="zoomable" src="images/print-anniversary.jpg" alt="Tan 3D-printed figurine with hands raised on a base that reads Happy Anniversary" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section class="section alt">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">How it works</span>
-        <h2>Ordering is simple</h2>
-      </div>
-      <ol class="steps">
-        <li>
-          <h3>Tell me what you want</h3>
-          <p>Fill out the request form: something from the gallery, or your own idea with a link or description.</p>
-        </li>
-        <li>
-          <h3>Get a quote</h3>
-          <p>I'll reply by email with a price, a timeline, and how to pay.</p>
-        </li>
-        <li>
-          <h3>I print it</h3>
-          <p>It goes on the printer, gets cleaned up and painted if you asked, then it's yours.</p>
-        </li>
-      </ol>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <div class="section-head">
-        <span class="eyebrow">On the printer</span>
-        <h2>What I'm working on</h2>
-        <p>The next big builds. Want something this size? <a href="order.html?cat=props">Ask me about it.</a></p>
+      <div class="section-top">
+        <div>
+          <h2>Latest prints</h2>
+          <p>The newest things off the printer. Every one can be made again for you.</p>
+        </div>
+        <a class="arrow-link" href="gallery.html">Shop all 26 →</a>
       </div>
-      <div class="gallery two">
-        <figure class="item wide">
-          <img class="zoomable" src="images/print-next-sword.jpg" alt="Reference render of a large silver sword with curved hooks along the edge and a dark green grip" loading="lazy">
-          <figcaption><b>Five-foot Bandos godsword</b>The biggest project yet: five feet of RuneScape sword, printed in pieces and made to look like one blade. This is the reference render; photos of the real thing coming soon.</figcaption>
+      <ul class="cats">
+      <li><a href="gallery.html?cat=masks">Masks <span class="n">5</span></a></li>
+      <li><a href="gallery.html?cat=figures">Figures <span class="n">7</span></a></li>
+      <li><a href="gallery.html?cat=painted">Painted <span class="n">3</span></a></li>
+      <li><a href="gallery.html?cat=custom">Custom <span class="n">2</span></a></li>
+      <li><a href="gallery.html?cat=wall">Wall art <span class="n">1</span></a></li>
+      <li><a href="gallery.html?cat=home">Home <span class="n">2</span></a></li>
+      <li><a href="gallery.html?cat=decor">Decor <span class="n">5</span></a></li>
+      <li><a href="gallery.html?cat=props">Props <span class="n">1</span></a></li>
+      </ul>
+      <div class="products">
+      <article class="product" data-cat="home">
+        <div class="photo">
+          <img class="zoomable" src="images/print-bathroom-shelf.jpg" alt="White 3D-printed wall shelf with three cups holding deodorant, toothpaste and moisturizer above a sink" loading="lazy">
+          <span class="sku">No. 026</span>
+        </div>
+        <div class="info">
+          <h3>Bathroom shelf</h3>
+          <p class="spec">White · three cups, slotted rail</p>
+          <div class="buy"><span class="price" data-price="home">from $15</span><a class="arrow-link" href="order.html?item=Bathroom+shelf&amp;cat=home">Request one →</a></div>
+        </div>
+      </article>
+      <article class="product" data-cat="home">
+        <div class="photo">
+          <img class="zoomable" src="images/print-hex-pegboard.jpg" alt="Three hexagon pegboards in white, black and blue on a wall, holding an iFixit kit, two game controllers and headphones" loading="lazy">
+          <span class="sku">No. 025</span>
+        </div>
+        <div class="info">
+          <h3>Hex pegboard wall</h3>
+          <p class="spec">White, black and blue panels</p>
+          <div class="buy"><span class="price" data-price="home">from $15</span><a class="arrow-link" href="order.html?item=Hex+pegboard+wall&amp;cat=home">Request one →</a></div>
+        </div>
+      </article>
+      <article class="product" data-cat="wall">
+        <div class="photo">
+          <img class="zoomable" src="images/print-rick.jpg" alt="Blue 3D-printed line-art wall piece of Rick from Rick and Morty in a frame, holding a flask and flipping the bird" loading="lazy">
+          <span class="sku">No. 024</span>
+        </div>
+        <div class="info">
+          <h3>Rick</h3>
+          <p class="spec">Blue · wall-mount line art</p>
+          <div class="buy"><span class="price" data-price="wall">from $25</span><a class="arrow-link" href="order.html?item=Rick&amp;cat=wall">Request one →</a></div>
+        </div>
+      </article>
+      <article class="product" data-cat="custom">
+        <div class="photo">
+          <img class="zoomable" src="images/print-anniversary.jpg" alt="Hand holding a tan 3D-printed figurine of a person in glasses with both hands raised, on a base that reads HAPPY ANNIVERSARY" loading="lazy">
+          <span class="sku">No. 023</span>
+        </div>
+        <div class="info">
+          <h3>Anniversary figure</h3>
+          <p class="spec">Tan · custom text on the base</p>
+          <div class="buy"><span class="price" data-price="custom">from $60</span><a class="arrow-link" href="order.html?item=Anniversary+figure&amp;cat=custom">Request one →</a></div>
+        </div>
+      </article>
+      <article class="product" data-cat="custom">
+        <div class="photo">
+          <img class="zoomable" src="images/print-nugget.jpg" alt="White 3D-printed statue of a scruffy sitting dog with floppy ears and a collar, on a round base reading Nugget" loading="lazy">
+          <span class="sku">No. 022</span>
+        </div>
+        <div class="info">
+          <h3>Nugget</h3>
+          <p class="spec">White · name plate on the base</p>
+          <div class="buy"><span class="price" data-price="custom">from $60</span><a class="arrow-link" href="order.html?item=Nugget&amp;cat=custom">Request one →</a></div>
+        </div>
+      </article>
+      <article class="product" data-cat="painted">
+        <div class="photo">
+          <img class="zoomable" src="images/print-billy.jpg" alt="Painted 3D-printed Billy from Deadlock, horned and skull-faced, in a black leather jacket and yellow shirt, aiming a pistol" loading="lazy">
+          <span class="sku">No. 021</span>
+        </div>
+        <div class="info">
+          <h3>Billy</h3>
+          <p class="spec">Hand-painted</p>
+          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Billy&amp;cat=painted">Request one →</a></div>
+        </div>
+      </article>
+      <article class="product" data-cat="decor">
+        <div class="photo">
+          <img class="zoomable" src="images/print-pochita-bank.jpg" alt="Hand holding an orange 3D-printed Pochita coin bank with big black-and-white eyes and a coin slot in its head" loading="lazy">
+          <span class="sku">No. 020</span>
+        </div>
+        <div class="info">
+          <h3>Pochita coin bank</h3>
+          <p class="spec">Orange · coin slot in the head</p>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Pochita+coin+bank&amp;cat=decor">Request one →</a></div>
+        </div>
+      </article>
+      <article class="product" data-cat="painted">
+        <div class="photo">
+          <img class="zoomable" src="images/print-chainsaw-man.jpg" alt="3D-printed Chainsaw Man figure painted glossy black with red splatter, with chainsaw blades on its head and arms" loading="lazy">
+          <span class="sku">No. 019</span>
+        </div>
+        <div class="info">
+          <h3>Chainsaw Man</h3>
+          <p class="spec">Hand-painted · black and red</p>
+          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Chainsaw+Man&amp;cat=painted">Request one →</a></div>
+        </div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="custom">
+    <div class="wrap custom">
+      <div class="custom-copy">
+        <h2>Custom orders</h2>
+        <p>Some of my favorite pieces were made for one specific person: a Skyrim mask in gold, a statue of a dog named Nugget, an anniversary figure.</p>
+        <p>Masks can be fitted to your face. I just need a few measurements. Tell me what you have in mind and I'll tell you what it'll take.</p>
+        <div class="btn-row"><a class="btn" href="order.html?cat=custom">Start a custom order</a></div>
+      </div>
+      <div class="examples">
+        <figure>
+          <img class="zoomable" src="images/print-gold-mask.jpg" alt="Hand holding a gold 3D-printed mask with a spiked crest, made as a special request" loading="lazy">
+          <figcaption><b>Gold mask</b><span>Special request · <span data-price="masks">from $40</span></span></figcaption>
         </figure>
-        <figure class="item wide">
+        <figure>
+          <img class="zoomable" src="images/print-nugget.jpg" alt="White 3D-printed statue of a sitting dog on a base with the name Nugget" loading="lazy">
+          <figcaption><b>Nugget</b><span>Pet statue · <span data-price="custom">from $60</span></span></figcaption>
+        </figure>
+        <figure>
+          <img class="zoomable" src="images/print-anniversary.jpg" alt="Tan 3D-printed figurine with hands raised on a base that reads Happy Anniversary" loading="lazy">
+          <figcaption><b>Anniversary figure</b><span>Gift · <span data-price="custom">from $60</span></span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bench">
+    <div class="wrap">
+      <div class="section-top">
+        <div>
+          <h2>On the workbench</h2>
+          <p>Big builds in progress. Real photos go up as the parts come off the printer.</p>
+        </div>
+        <a class="arrow-link" href="order.html?cat=props">Ask about a big build →</a>
+      </div>
+      <div class="bench-grid">
+        <figure>
+          <img class="zoomable" src="images/print-next-sword.jpg" alt="Reference render of a large silver sword with curved hooks along the edge and a dark green grip" loading="lazy">
+          <span class="status">Up next</span>
+          <figcaption><b>Five-foot Bandos godsword</b>From RuneScape. Printed in sections and joined so it reads as one blade. This is the reference render.</figcaption>
+        </figure>
+        <figure>
           <img class="zoomable" src="images/print-next-bust.jpg" alt="Gray 3D render of a bust of a woman with shoulder-length locs, wearing a T-shirt" loading="lazy" style="object-position: 50% 30%;">
+          <span class="status grey">Render</span>
           <figcaption><b>Custom bust</b>Still a render for now. It goes on the printer soon.</figcaption>
         </figure>
       </div>
@@ -203,14 +216,12 @@
   </section>
 
   <section class="section">
-    <div class="wrap">
-      <div class="cta-band">
-        <h2>Ready to forge something?</h2>
-        <p>Send a request and I'll get back to you with a quote. No commitment until you say go.</p>
-        <div class="btn-row">
-          <a class="btn" href="order.html">Request a print</a>
-          <a class="btn ghost" href="gallery.html">Browse the gallery</a>
-        </div>
+    <div class="wrap maker">
+      <img src="images/print-my-mask.jpg" alt="Jeremy wearing a brown 3D-printed mask with a studded center strip" loading="lazy">
+      <div>
+        <h2>Who's printing this</h2>
+        <p>Me, Jeremy. 3D printing started as a side quest and turned into a shelf full of masks, skull pumpkins and One Piece figures. I print and paint everything myself, and every request comes straight to me.</p>
+        <a class="arrow-link" href="about.html">More about me →</a>
       </div>
     </div>
   </section>
@@ -218,16 +229,32 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div>© 2026 Filament Forge · <a href="mailto:selloutcubicle@gmail.com?subject=Filament%20Forge">selloutcubicle@gmail.com</a></div>
-    <nav aria-label="Footer">
-      <a href="index.html#shop">Shop</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="order.html">Request a print</a>
-      <a href="about.html">About</a>
-    </nav>
+    <div>
+      <a class="logo" href="index.html"><img src="favicon.svg" alt="">Filament Forge</a>
+      <p>Masks, figures and one-off pieces, 3D-printed to order by Jeremy on a Bambu Lab P2S.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="gallery.html">All prints</a></li>
+        <li><a href="gallery.html?cat=masks">Masks</a></li>
+        <li><a href="gallery.html?cat=painted">Painted figures</a></li>
+        <li><a href="gallery.html?cat=custom">Custom pieces</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="order.html">Request a print</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="mailto:selloutcubicle@gmail.com?subject=Filament%20Forge">selloutcubicle@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="fine">© 2026 Filament Forge</div>
   </div>
 </footer>
 
+<script src="prices.js"></script>
 <script src="lightbox.js"></script>
 </body>
 </html>
