@@ -4,383 +4,230 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Quest Log — Audiobooks</title>
-<meta property="og:site_name" content="Quest Log">
+<title>Side Quest Prints — Custom 3D Prints, Made to Order</title>
+<meta name="description" content="Side Quest Prints makes 3D-printed masks, figures, wall art, home organizers and custom pieces to order, painted if you want them.">
+<meta property="og:site_name" content="Side Quest Prints">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Quest Log — Audiobooks">
-<meta property="og:description" content="My actual thoughts on whatever I've got playing — fantasy, sci-fi, thrillers, LitRPG. If it's good enough to survive a long drive, it ends up here.">
+<meta property="og:title" content="Side Quest Prints — Custom 3D Prints, Made to Order">
+<meta property="og:description" content="Masks, figures, wall art, home organizers and custom pieces, printed to order and painted if you want.">
 <meta property="og:url" content="https://questlogblog.com/">
-<meta property="og:image" content="https://questlogblog.com/images/fantasy-bg.jpg">
-<meta property="og:image:width" content="643">
-<meta property="og:image:height" content="360">
+<meta property="og:image" content="https://questlogblog.com/images/print-oni-mask.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="One guy talking about the audiobooks he can't stop listening to — fantasy, sci-fi, thrillers, LitRPG, and whatever's next.">
 <link rel="stylesheet" href="style.css">
-<link rel="alternate" type="application/rss+xml" title="Quest Log RSS" href="rss.xml">
 </head>
 <body>
 
-<div class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="index.html">Quest<span>Log</span></a>
-    <div class="topbar-nav">
-      <a href="index.html">entries</a> &nbsp;·&nbsp;
-      <a href="now.html">now</a> &nbsp;·&nbsp;
-      <a href="ranking.html">ranking</a> &nbsp;·&nbsp;
-      <a href="game.html">game</a> &nbsp;·&nbsp;
-      <a href="printing.html">prints</a> &nbsp;·&nbsp;
-      <a href="forum.html">forum</a> &nbsp;·&nbsp;
-      <a href="about.html">about</a>
-    </div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="">Side Quest <span>Prints</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#shop">Shop</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a class="btn" href="order.html">Request a print</a>
+    </nav>
   </div>
-</div>
+</header>
 
-<div class="wrap">
-
+<main>
   <section class="hero">
-    <h1 class="title">Quest Log</h1>
-    <p class="lede">My actual thoughts on whatever I've got playing — fantasy, sci-fi, thrillers, LitRPG, doesn't matter. If it's good enough to survive a long drive, it ends up here.</p>
-    <p class="about-note">This is mostly just a fun hobby — somewhere to keep track of what I've actually finished so I stop losing track of my own damn books. No schedule, no rubric, nobody paying me.</p>
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Made-to-order 3D prints</span>
+        <h1>Side Quest Prints</h1>
+        <p class="lede">Masks, figures, wall art and useful stuff for around the house, printed to order and hand-painted if you want it. Got an idea of your own? I'll print that too.</p>
+        <div class="btn-row">
+          <a class="btn" href="order.html">Request a print</a>
+          <a class="btn ghost" href="gallery.html">See the gallery</a>
+        </div>
+        <ul class="trust">
+          <li>Printed on a Bambu Lab P2S</li>
+          <li>Any filament color</li>
+          <li>Hand-painting available</li>
+          <li>Custom-fit masks</li>
+        </ul>
+      </div>
+      <div class="hero-collage">
+        <img class="zoomable" src="images/print-oni-mask.jpg" alt="Person wearing a gray 3D-printed oni mask with tusks, fangs and carved swirl patterns">
+        <img class="zoomable" src="images/print-pochita-bank.jpg" alt="Orange 3D-printed Pochita coin bank with big black-and-white eyes">
+        <img class="zoomable" src="images/print-nugget.jpg" alt="White 3D-printed statue of a sitting dog on a round base with the name Nugget on the front">
+      </div>
+    </div>
   </section>
 
-  <!-- Parked in the empty margins on wide screens; a 2x2 grid below the intro
-       text on narrow ones, which is why they sit after the hero in the markup. -->
-  <div class="hero-side-stack left">
-    <img class="zoomable" src="images/brandon-vs-matt.jpg" alt="Fan comic: Matt Dinniman vs. Brandon Sanderson, with Princess Donut as guest cheerleader">
-    <img class="zoomable" src="images/dcc-webtoon.jpg" alt="Dungeon Crawler Carl Webtoon cover — Carl and Princess Donut, by Laurel Pursuit, Matt Dinniman, Tevagah and Aethon">
-    <img class="zoomable" src="images/cradle-unsouled.jpg" alt="Unsouled, Cradle Volume One, by Will Wight">
+  <!-- PRICES ARE PLACEHOLDERS. Change the "from $" numbers here AND in the
+       price list on order.html so they stay in sync. -->
+  <section class="section alt" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Shop</span>
+        <h2>What I print</h2>
+        <p>Everything is made to order. Prices are starting points: the final quote depends on size, color, and whether you want it painted.</p>
+      </div>
+
+      <div class="cat-grid">
+        <a class="cat-card" id="cat-masks" href="gallery.html?cat=masks">
+          <img src="images/print-pumpkin-mask.jpg" alt="Red-orange 3D-printed pumpkin skull mask" loading="lazy">
+          <div class="body">
+            <h3>Masks</h3>
+            <p>Wearable masks, or fitted to your face from your measurements.</p>
+            <span class="price">from $45</span>
+          </div>
+        </a>
+        <a class="cat-card" id="cat-figures" href="gallery.html?cat=figures">
+          <img src="images/print-ryuk.jpg" alt="Black 3D-printed winged figure crouched on a pedestal" loading="lazy">
+          <div class="body">
+            <h3>Figures &amp; statues</h3>
+            <p>Detailed figures in bare filament, in the color of your choice.</p>
+            <span class="price">from $25</span>
+          </div>
+        </a>
+        <a class="cat-card" id="cat-painted" href="gallery.html?cat=painted">
+          <img src="images/print-ziggs.jpg" alt="Hand-painted 3D-printed figure holding a red bomb" loading="lazy">
+          <div class="body">
+            <h3>Hand-painted figures</h3>
+            <p>Printed, primed and painted by hand.</p>
+            <span class="price">from $50</span>
+          </div>
+        </a>
+        <a class="cat-card" id="cat-custom" href="gallery.html?cat=custom">
+          <img src="images/print-anniversary.jpg" alt="Tan 3D-printed figurine on a base that reads Happy Anniversary" loading="lazy">
+          <div class="body">
+            <h3>Custom pieces</h3>
+            <p>Pet statues, anniversary gifts, busts: one-off pieces made for you.</p>
+            <span class="price">from $60</span>
+          </div>
+        </a>
+        <a class="cat-card" id="cat-wall" href="gallery.html?cat=wall">
+          <img src="images/print-rick.jpg" alt="Blue 3D-printed line-art wall piece in a frame" loading="lazy">
+          <div class="body">
+            <h3>Wall art</h3>
+            <p>Line-art pieces and plaques, ready to hang.</p>
+            <span class="price">from $25</span>
+          </div>
+        </a>
+        <a class="cat-card" id="cat-home" href="gallery.html?cat=home">
+          <img src="images/print-hex-pegboard.jpg" alt="Hexagon pegboards on a wall holding game controllers and headphones" loading="lazy">
+          <div class="body">
+            <h3>Home &amp; organization</h3>
+            <p>Pegboards, shelves and holders that get stuff off your desk.</p>
+            <span class="price">from $15</span>
+          </div>
+        </a>
+        <a class="cat-card" id="cat-decor" href="gallery.html?cat=decor">
+          <img src="images/print-skull-pumpkin-red.jpg" alt="Red 3D-printed pumpkin made of stacked skulls" loading="lazy">
+          <div class="body">
+            <h3>Decor &amp; seasonal</h3>
+            <p>Skull pumpkins, coin banks and shelf pieces.</p>
+            <span class="price">from $20</span>
+          </div>
+        </a>
+        <a class="cat-card" id="cat-props" href="gallery.html?cat=props">
+          <img src="images/print-draco.jpg" alt="Black 3D-printed prop pistol lying on a wooden surface" loading="lazy">
+          <div class="body">
+            <h3>Props &amp; big builds</h3>
+            <p>Multi-part props and display pieces, quoted per project.</p>
+            <span class="price">from $150</span>
+          </div>
+        </a>
+      </div>
+      <p class="fine-print">Prices are starting points. You'll get an exact quote before anything goes on the printer.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Custom work</span>
+        <h2>Got an idea? I'll print it.</h2>
+        <p class="muted">Some of my favorite pieces started as a special request. Tell me what you're picturing and I'll tell you what it takes.</p>
+        <ul class="check-list">
+          <li>Masks fitted to your face. I just need your measurements.</li>
+          <li>Pet statues with their name on the base</li>
+          <li>Anniversary and birthday figurines</li>
+          <li>Busts, wall pieces and one-off gifts</li>
+          <li>Any color, painted or bare</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" href="order.html?cat=custom">Start a custom order</a>
+        </div>
+      </div>
+      <div class="split-photos">
+        <img class="zoomable" src="images/print-gold-mask.jpg" alt="Hand holding a gold 3D-printed mask with a spiked crest, made as a special request" loading="lazy">
+        <img class="zoomable" src="images/print-anniversary.jpg" alt="Tan 3D-printed figurine with hands raised on a base that reads Happy Anniversary" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Ordering is simple</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>Tell me what you want</h3>
+          <p>Fill out the request form: something from the gallery, or your own idea with a link or description.</p>
+        </li>
+        <li>
+          <h3>Get a quote</h3>
+          <p>I'll reply by email with a price, a timeline, and how to pay.</p>
+        </li>
+        <li>
+          <h3>I print it</h3>
+          <p>It goes on the printer, gets cleaned up and painted if you asked, then it's yours.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">On the printer</span>
+        <h2>What I'm working on</h2>
+        <p>The next big builds. Want something this size? <a href="order.html?cat=props">Ask me about it.</a></p>
+      </div>
+      <div class="gallery two">
+        <figure class="item wide">
+          <img class="zoomable" src="images/print-next-sword.jpg" alt="Reference render of a large silver sword with curved hooks along the edge and a dark green grip" loading="lazy">
+          <figcaption><b>Five-foot Bandos godsword</b>The biggest project yet: five feet of RuneScape sword, printed in pieces and made to look like one blade. This is the reference render; photos of the real thing coming soon.</figcaption>
+        </figure>
+        <figure class="item wide">
+          <img class="zoomable" src="images/print-next-bust.jpg" alt="Gray 3D render of a bust of a woman with shoulder-length locs, wearing a T-shirt" loading="lazy" style="object-position: 50% 30%;">
+          <figcaption><b>Custom bust</b>Still a render for now. It goes on the printer soon.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Ready to start a side quest?</h2>
+        <p>Send a request and I'll get back to you with a quote. No commitment until you say go.</p>
+        <div class="btn-row">
+          <a class="btn" href="order.html">Request a print</a>
+          <a class="btn ghost" href="gallery.html">Browse the gallery</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 Side Quest Prints · <a href="mailto:selloutcubicle@gmail.com?subject=Side%20Quest%20Prints">selloutcubicle@gmail.com</a></div>
+    <nav aria-label="Footer">
+      <a href="index.html#shop">Shop</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="order.html">Request a print</a>
+      <a href="about.html">About</a>
+    </nav>
   </div>
-  <div class="hero-side-stack right">
-    <img class="zoomable" src="images/wheel-of-time.avif" alt="The Eye of the World, Wheel of Time Book 1, by Robert Jordan">
-    <img class="zoomable" src="images/stormlight.jpg" alt="The Way of Kings, Stormlight Archive Book 1, by Brandon Sanderson">
-    <img class="zoomable" src="images/gray-man.jpg" alt="The Gray Man, the first Gray Man novel, by Mark Greaney">
-  </div>
-
-  <blockquote class="fave-quote">"GOD DAMNIT DONUT!" <span>— Carl, Dungeon Crawler Carl</span></blockquote>
-
-  <div class="about-strip">
-    <div class="avatar">Q</div>
-    <div class="about-strip-text">Written by Jeremy. Mostly listened to while driving for work — audiobooks keep me sane out there. <a href="about.html">More about this blog →</a></div>
-  </div>
-
-  <div class="now-card">
-    <div class="now-dot"></div>
-    <div class="now-text"><b>Currently listening:</b> the Jack Reacher series, on book 6 (<i>Without Fail</i>) — see the <a href="now.html">full log</a></div>
-  </div>
-
-  <div class="now-card game-card">
-    <div class="now-dot"></div>
-    <div class="now-text"><b>Also building:</b> Dungeon Crawler Caravan, a Vampire Survivors-style crawl with a DCC coat of paint — <a href="game.html">what it is so far</a></div>
-  </div>
-
-  <div class="controls">
-    <input class="search-input" id="searchBox" type="text" placeholder="Search entries…" autocomplete="off">
-  </div>
-  <div class="controls" id="tagFilters">
-    <button class="tag-filter active" data-tag="all">All</button>
-    <button class="tag-filter" data-tag="litrpg">LitRPG</button>
-    <button class="tag-filter" data-tag="fantasy">Fantasy</button>
-    <button class="tag-filter" data-tag="scifi">Sci-Fi</button>
-    <button class="tag-filter" data-tag="thriller">Thriller</button>
-    <button class="tag-filter" data-tag="narrators">Narrators</button>
-  </div>
-
-  <div class="log-header">Entries</div>
-
-  <div id="postList">
-
-  <a class="quest" href="posts/dungeon-crawler-carl.html" data-tags="litrpg favorite" data-title="why dungeon crawler carl is my favorite series dcc jeff hays donut carl matt dinniman signing">
-    <div class="quest-meta">
-      <span class="favorite">★ FAVORITE</span>
-      <span>·</span>
-      <span>7 min listen</span>
-      <span>·</span>
-      <span class="rating">10/10</span>
-    </div>
-    <h3>Why Dungeon Crawler Carl Is My Favorite Series</h3>
-    <p>Finished the whole damn series. Slightly let down by the latest book, but book 2 is still the best of the bunch — and I got to meet Matt Dinniman and Jeff Hays at a signing.</p>
-    <div class="tags"><span class="tag-pill">LitRPG</span></div>
-  </a>
-
-  <a class="quest" href="posts/best-narrators.html" data-tags="narrators" data-title="best audiobook narrators jeff hays michael kramer kate reading">
-    <div class="quest-meta">
-      <span>NARRATORS</span>
-      <span>·</span>
-      <span>5 min listen</span>
-    </div>
-    <h3>Ranking My Favorite Audiobook Narrators</h3>
-    <p>A shitty narrator can kill a great book. A great one can save a mediocre one. Jeff Hays sits at the top, and Sanderson's two-narrator system deserves way more credit than it gets.</p>
-    <div class="tags"><span class="tag-pill">Narrators</span></div>
-  </a>
-
-  <a class="quest" href="posts/brandon-sanderson.html" data-tags="fantasy favorite" data-title="sanderson on audio different itch same addiction cosmere mistborn stormlight">
-    <div class="quest-meta">
-      <span class="favorite">★ FAVORITE</span>
-      <span>·</span>
-      <span>6 min listen</span>
-      <span>·</span>
-      <span class="rating">9.5/10</span>
-    </div>
-    <h3>Sanderson on Audio: Different Itch, Same Addiction</h3>
-    <p>The magic systems are insane as hell, the books are massive, and audiobooks are the only reason I've actually finished any of them.</p>
-    <div class="tags"><span class="tag-pill">Fantasy</span></div>
-  </a>
-
-  <a class="quest" href="posts/stormlight.html" data-tags="fantasy favorite" data-title="the stormlight archive way of kings brandon sanderson kaladin roshar michael kramer kate reading">
-    <div class="quest-meta">
-      <span class="favorite">★ FAVORITE</span>
-      <span>·</span>
-      <span>6 min listen</span>
-      <span>·</span>
-      <span class="rating">9.8/10</span>
-    </div>
-    <h3>The Stormlight Archive: Sanderson at His Absolute Best</h3>
-    <p>Right up there with Mistborn, and the highest score on this site outside of Dungeon Crawler Carl. Massive books, and audio makes that a feature.</p>
-    <div class="tags"><span class="tag-pill">Fantasy</span></div>
-  </a>
-
-  <a class="quest" href="posts/wheel-of-time.html" data-tags="fantasy favorite" data-title="the wheel of time robert jordan eye of the world brandon sanderson michael kramer kate reading">
-    <div class="quest-meta">
-      <span class="favorite">★ FAVORITE</span>
-      <span>·</span>
-      <span>6 min listen</span>
-      <span>·</span>
-      <span class="rating">9.1/10</span>
-    </div>
-    <h3>The Wheel of Time: The Series That Started It All</h3>
-    <p>The first big series I ever read, and the reason I found Sanderson at all. Amazing, and genuinely too long and redundant in places.</p>
-    <div class="tags"><span class="tag-pill">Fantasy</span></div>
-  </a>
-
-  <a class="quest" href="posts/cradle.html" data-tags="litrpg" data-title="cradle unsouled will wight sacred arts cultivation progression fantasy">
-    <div class="quest-meta">
-      <span>LITRPG</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">8.7/10</span>
-    </div>
-    <h3>Cradle: Great World, Great System, Fewer Laughs</h3>
-    <p>The world and the power system are fantastic. Up there with Dungeon Crawler Carl, just a lot more serious about it — and it can get confusing.</p>
-    <div class="tags"><span class="tag-pill">LitRPG</span></div>
-  </a>
-
-  <a class="quest" href="posts/gray-man.html" data-tags="thriller favorite" data-title="the gray man mark greaney court gentry assassin action thriller dahgreyman">
-    <div class="quest-meta">
-      <span class="favorite">★ FAVORITE</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">8.3/10</span>
-    </div>
-    <h3>The Gray Man: My Favorite Assassin Series</h3>
-    <p>Court Gentry against impossible odds, over and over. My favorite action series — I've used the handle dahgreyman in games for years because of it.</p>
-    <div class="tags"><span class="tag-pill">Thriller</span></div>
-  </a>
-
-  <a class="quest" href="posts/name-of-the-wind.html" data-tags="fantasy" data-title="the name of the wind patrick rothfuss kvothe kingkiller chronicle nick podehl university naming">
-    <div class="quest-meta">
-      <span>FANTASY</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">9/10</span>
-    </div>
-    <h3>The Name of the Wind: Kvothe Tells His Own Legend</h3>
-    <p>Rothfuss makes you believe every word of Kvothe's own legend. Stupid good prose, a slow burn that earns every hour, and Nick Podehl carrying the whole thing.</p>
-    <div class="tags"><span class="tag-pill">Fantasy</span></div>
-  </a>
-
-  <a class="quest" href="posts/ready-player-one.html" data-tags="scifi" data-title="ready player one ernest cline wade watts oasis wil wheaton virtual reality 80s">
-    <div class="quest-meta">
-      <span>SCI-FI</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">8.5/10</span>
-    </div>
-    <h3>Ready Player One: Nostalgia Bait, and I Ate It Up</h3>
-    <p>A dead billionaire turns the planet into 80s-trivia egg hunters. Silly setup, real stakes, and Wil Wheaton was born to narrate it.</p>
-    <div class="tags"><span class="tag-pill">Sci-Fi</span></div>
-  </a>
-
-  <a class="quest" href="posts/dark-tower.html" data-tags="fantasy" data-title="the dark tower stephen king roland gunslinger dark fantasy western horror">
-    <div class="quest-meta">
-      <span>FANTASY</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">8/10</span>
-    </div>
-    <h3>The Dark Tower: An Absolute Beast of a Series</h3>
-    <p>Dark fantasy, western and horror mashed together, nowhere near my usual lane, and it stuck with me anyway. Roland's quest feels bigger than life itself.</p>
-    <div class="tags"><span class="tag-pill">Fantasy</span></div>
-  </a>
-
-  <a class="quest" href="posts/super-powereds.html" data-tags="scifi" data-title="super powereds drew hayes hero certification program college superhero underdogs">
-    <div class="quest-meta">
-      <span>SCI-FI</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">7.5/10</span>
-    </div>
-    <h3>Super Powereds: Underdogs with a Secret</h3>
-    <p>A superhero college story about the kids who can't control their powers, and the secret shot they get at fixing it. Academy progression with capes instead of stat sheets.</p>
-    <div class="tags"><span class="tag-pill">Sci-Fi</span></div>
-  </a>
-
-  <a class="quest" href="posts/scythe.html" data-tags="scifi" data-title="scythe neal shusterman ya dystopian death apprentices citra rowan">
-    <div class="quest-meta">
-      <span>SCI-FI</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">7/10</span>
-    </div>
-    <h3>Scythe: Humanity Beat Death, and It Got Weird</h3>
-    <p>Nobody dies anymore, so somebody has to do it on purpose. A genuinely fucked-up premise and a world that's perfect on the surface and ice-cold underneath.</p>
-    <div class="tags"><span class="tag-pill">Sci-Fi</span></div>
-  </a>
-
-  <a class="quest" href="posts/mistborn.html" data-tags="fantasy favorite" data-title="mistborn burning metal breaking empires kelsier vin michael kramer allomancy">
-    <div class="quest-meta">
-      <span class="favorite">★ FAVORITE</span>
-      <span>·</span>
-      <span>6 min listen</span>
-      <span>·</span>
-      <span class="rating">9.5/10</span>
-    </div>
-    <h3>Mistborn: Burning Metal, Breaking Empires</h3>
-    <p>Sanderson's heist-driven trilogy might be the most fun the Cosmere's been for me yet. Allomancy is the best damn magic system I've heard, and the Hero of Ages ending is one of the best trilogy closers around.</p>
-    <div class="tags"><span class="tag-pill">Fantasy</span></div>
-  </a>
-
-  <a class="quest" href="posts/sunlit-man.html" data-tags="fantasy" data-title="the sunlit man sanderson in a hurry nomad standalone">
-    <div class="quest-meta">
-      <span>FANTASY</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">7/10</span>
-    </div>
-    <h3>The Sunlit Man: Sanderson in a Hurry</h3>
-    <p>A fast, self-contained Cosmere standalone about a guy on the run from a sun that's actively trying to kill him. Doesn't hit Mistborn or Stormlight highs, but makes a solid palate cleanser between bigger series.</p>
-    <div class="tags"><span class="tag-pill">Fantasy</span></div>
-  </a>
-
-  <a class="quest" href="posts/one-percent-lifesteal.html" data-tags="litrpg" data-title="1 percent lifesteal robert blaise freddy stern post apocalyptic weak to strong">
-    <div class="quest-meta">
-      <span>LITRPG</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">8/10</span>
-    </div>
-    <h3>1% Lifesteal: Weak Ability, Brutal Growth</h3>
-    <p>A weak-as-hell-sounding ability, a brutal post-apocalyptic world, and a growth system that makes you question what Freddy Stern is turning into with every fight he wins.</p>
-    <div class="tags"><span class="tag-pill">LitRPG</span></div>
-  </a>
-
-  <a class="quest" href="posts/12-miles-below.html" data-tags="litrpg" data-title="12 miles below mark arrows keith winterscar frozen post apocalyptic depths">
-    <div class="quest-meta">
-      <span>LITRPG</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">6/10</span>
-    </div>
-    <h3>12 Miles Below: Cool World, Middling Payoff</h3>
-    <p>A frozen-ass apocalypse, a living-machine underground maze, and scavenged tech treated like magic — great setting, just didn't hook me on a character level.</p>
-    <div class="tags"><span class="tag-pill">LitRPG</span></div>
-  </a>
-
-  <a class="quest" href="posts/storm-weaver.html" data-tags="litrpg" data-title="warformed stormweaver bryce oconnor reidon rei ward galens institute academy tournament">
-    <div class="quest-meta">
-      <span>LITRPG</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">7.5/10</span>
-    </div>
-    <h3>Warformed: Stormweaver — If You Liked Victor of Tucson</h3>
-    <p>Academy training, tournament arcs, and grounded power growth that's actually earned, not handed out. If Victor of Tucson worked for you, so will this.</p>
-    <div class="tags"><span class="tag-pill">LitRPG</span></div>
-  </a>
-
-  <a class="quest" href="posts/other-series.html" data-tags="litrpg" data-title="other progression fantasy series i want to try he who fights with monsters primal hunter cradle defiance of the fall beware of chicken">
-    <div class="quest-meta">
-      <span>WHAT'S NEXT</span>
-      <span>·</span>
-      <span>5 min listen</span>
-    </div>
-    <h3>Other Progression Fantasy Series I Want to Try</h3>
-    <p>He Who Fights with Monsters, The Primal Hunter, Cradle, and a few more on my list — plus why I want to branch into horror and action next before I get stuck in a rut.</p>
-    <div class="tags"><span class="tag-pill">LitRPG</span> <span class="tag-pill">Recommendations</span></div>
-  </a>
-
-  <a class="quest" href="posts/victor-of-tucson.html" data-tags="litrpg favorite" data-title="victor of tucson finished favorite robb moreira">
-    <div class="quest-meta">
-      <span class="favorite">★ FAVORITE</span>
-      <span>·</span>
-      <span>5 min listen</span>
-      <span>·</span>
-      <span class="rating">8.9/10</span>
-    </div>
-    <h3>Victor of Tucson: Finished, and It's One of My Favorites</h3>
-    <p>Loved the main character, the progression, the fights. Robb Moreira's narration fucking nails it. Already excited for the next book.</p>
-    <div class="tags"><span class="tag-pill">LitRPG</span></div>
-  </a>
-
-  </div>
-
-  <div class="no-results" id="noResults">Nothing matches that. Try a different search or filter.</div>
-
-  <footer>
-    QUEST LOG · <a href="rss.xml">RSS</a> · <a href="https://www.reddit.com/search/?q=LITRPG&amp;cId=06a1a27b-b3d8-44c7-a0f3-50c34bb6aaab&amp;iId=dcaa29b5-f6c7-4a45-825d-932fdc58d623">r/LITRPG on Reddit</a> · <a href="mailto:selloutcubicle@gmail.com?subject=Book%20Recommendation%20for%20Quest%20Log">Recommend a book</a> · built with plain HTML, no dependencies
-  </footer>
-
-</div>
-
-<script>
-(function() {
-  var searchBox = document.getElementById('searchBox');
-  var tagButtons = document.querySelectorAll('.tag-filter');
-  var posts = document.querySelectorAll('#postList .quest');
-  var noResults = document.getElementById('noResults');
-  var activeTag = 'all';
-
-  function applyFilters() {
-    var query = searchBox.value.trim().toLowerCase();
-    var visibleCount = 0;
-    posts.forEach(function(post) {
-      var tags = post.getAttribute('data-tags') || '';
-      var title = post.getAttribute('data-title') || '';
-      var matchesTag = activeTag === 'all' || tags.indexOf(activeTag) !== -1;
-      var matchesQuery = query === '' || title.indexOf(query) !== -1;
-      var visible = matchesTag && matchesQuery;
-      post.style.display = visible ? '' : 'none';
-      if (visible) visibleCount++;
-    });
-    noResults.style.display = visibleCount === 0 ? 'block' : 'none';
-  }
-
-  searchBox.addEventListener('input', applyFilters);
-
-  tagButtons.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      tagButtons.forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      activeTag = btn.getAttribute('data-tag');
-      applyFilters();
-    });
-  });
-})();
-</script>
+</footer>
 
 <script src="lightbox.js"></script>
-
-<script src="player.js"></script>
-
 </body>
 </html>

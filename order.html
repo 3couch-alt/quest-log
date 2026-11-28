@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Request a Print — Side Quest Prints</title>
+<meta name="description" content="Request a 3D print from Side Quest Prints. Tell me what you want and I'll reply with a quote and timeline.">
+<meta property="og:site_name" content="Side Quest Prints">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Request a Print — Side Quest Prints">
+<meta property="og:description" content="Tell me what you want printed and I'll reply with a quote and timeline.">
+<meta property="og:url" content="https://questlogblog.com/order.html">
+<meta property="og:image" content="https://questlogblog.com/images/print-oni-mask.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="favicon.svg" alt="">Side Quest <span>Prints</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#shop">Shop</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="about.html">About</a>
+      <a class="btn" href="order.html" aria-current="page">Request a print</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="page-head">
+      <span class="eyebrow">Request a print</span>
+      <h1>Tell me what you want</h1>
+      <p>Fill this out and I'll email you back with a quote, a timeline and how to pay. Nothing is printed and you don't pay anything until you say go.</p>
+    </section>
+
+    <div class="order-layout">
+      <!-- Requests are emailed to the address in the action URL by FormSubmit
+           (formsubmit.co, free, no account). The very first submission sends
+           an activation email to that inbox; click the link in it once and
+           every request after that comes straight through. -->
+      <form class="form-card" id="orderForm" action="https://formsubmit.co/selloutcubicle@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New print request — Side Quest Prints">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="field-row">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="80">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required maxlength="120">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="category">What kind of print?</label>
+            <select id="category" name="category" required>
+              <option value="">Choose one…</option>
+              <option value="masks">Mask</option>
+              <option value="figures">Figure or statue</option>
+              <option value="painted">Hand-painted figure</option>
+              <option value="custom">Custom piece (pet statue, gift, bust…)</option>
+              <option value="wall">Wall art</option>
+              <option value="home">Home &amp; organization</option>
+              <option value="decor">Decor &amp; seasonal</option>
+              <option value="props">Prop or big build</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="quantity">How many? <span class="opt">(optional)</span></label>
+            <input id="quantity" name="quantity" type="number" min="1" max="100" value="1" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="item">Item <span class="opt">(optional)</span></label>
+          <input id="item" name="item" type="text" maxlength="120" placeholder="e.g. Oni mask, or the name of a model">
+          <div class="hint">If you picked something from the gallery, it's filled in for you.</div>
+        </div>
+
+        <div class="field">
+          <label for="details">Describe what you want</label>
+          <textarea id="details" name="details" required maxlength="3000" placeholder="Size, colors, painted or bare, anything it needs to fit. For a custom mask, include your face measurements if you have them. Links to a model or reference photos are great."></textarea>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="finish">Finish</label>
+            <select id="finish" name="finish">
+              <option>Bare filament (any color)</option>
+              <option>Hand-painted</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="needed_by">Need it by <span class="opt">(optional)</span></label>
+            <input id="needed_by" name="needed_by" type="date">
+          </div>
+        </div>
+
+        <button class="btn" type="submit" id="submitBtn">Send request</button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside>
+        <!-- PLACEHOLDER PRICES: keep in sync with the cards on index.html -->
+        <div class="side-card">
+          <h3>Starting prices</h3>
+          <ul class="price-list">
+            <li><span>Masks</span><span>from $45</span></li>
+            <li><span>Figures &amp; statues</span><span>from $25</span></li>
+            <li><span>Hand-painted figures</span><span>from $50</span></li>
+            <li><span>Custom pieces</span><span>from $60</span></li>
+            <li><span>Wall art</span><span>from $25</span></li>
+            <li><span>Home &amp; organization</span><span>from $15</span></li>
+            <li><span>Decor &amp; seasonal</span><span>from $20</span></li>
+            <li><span>Props &amp; big builds</span><span>from $150</span></li>
+          </ul>
+          <p class="hint" style="margin: 12px 0 0;">Final price depends on size, material and paint. You'll get an exact quote first.</p>
+        </div>
+        <div class="side-card">
+          <h3>Prefer email?</h3>
+          <p class="muted" style="margin: 0;">Send photos, links or measurements straight to <a href="mailto:selloutcubicle@gmail.com?subject=Print%20request%20%E2%80%94%20Side%20Quest%20Prints">selloutcubicle@gmail.com</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 Side Quest Prints · <a href="mailto:selloutcubicle@gmail.com?subject=Side%20Quest%20Prints">selloutcubicle@gmail.com</a></div>
+    <nav aria-label="Footer">
+      <a href="index.html#shop">Shop</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="order.html">Request a print</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById('orderForm');
+  var status = document.getElementById('formStatus');
+  var btn = document.getElementById('submitBtn');
+
+  // Prefill from links like order.html?item=Oni%20mask&cat=masks
+  var params = new URLSearchParams(location.search);
+  var item = params.get('item');
+  var cat = params.get('cat');
+  if (item) form.item.value = item.slice(0, 120);
+  if (cat && form.category.querySelector('option[value="' + cat.replace(/[^a-z]/g, '') + '"]')) {
+    form.category.value = cat;
+  }
+
+  // Send in the background so the visitor stays on the page. If fetch is
+  // missing, the form falls back to a normal POST to the same address.
+  if (!window.fetch || !window.FormData) return;
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form._honey.value) return; // bot filled the hidden field
+
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    data._replyto = data.email;
+
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    status.className = 'form-status';
+    status.textContent = '';
+
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+      .then(function (res) {
+        if (!res.ok || String(res.body.success) !== 'true') throw new Error(res.body.message || 'failed');
+        form.reset();
+        status.className = 'form-status ok';
+        status.textContent = "Got it! I'll email you back with a quote soon.";
+        btn.textContent = 'Sent';
+      })
+      .catch(function () {
+        status.className = 'form-status err';
+        status.innerHTML = 'That didn’t go through. Please try again, or email <a href="mailto:selloutcubicle@gmail.com">selloutcubicle@gmail.com</a>.';
+        btn.disabled = false;
+        btn.textContent = 'Send request';
+      });
+  });
+})();
+</script>
+</body>
+</html>
