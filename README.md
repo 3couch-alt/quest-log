@@ -5,11 +5,13 @@ The website for Filament Forge: made-to-order 3D prints. It's plain HTML and CSS
 ## Pages
 
 ```
-index.html     Home: shop categories with starting prices, custom work, how ordering works
-gallery.html   Every print, filterable by category, plus Yusiff's guest prints and painting goals
-order.html     Print request form (emails you) and the price list
+index.html     Home: hero, latest prints, custom orders, workbench, about the maker
+gallery.html   The shop: every print with a price, filterable by category,
+               plus Yusiff's guest prints and painting goals
+order.html     Print request form (emails you), price list, what happens next
 about.html     About the shop
 printing.html  Redirect to gallery.html, so old links to the prints page still work
+prices.js      Starting prices for every category (see below)
 style.css      All styling. Colors and fonts are the :root variables at the top
 lightbox.js    Click-to-enlarge for any <img class="zoomable">
 images/        Photos (print-*.jpg are your prints)
@@ -17,19 +19,21 @@ images/        Photos (print-*.jpg are your prints)
 
 ## Change prices
 
-Prices are placeholders. They live in two places, so change both:
+All prices live in **`prices.js`**. Change a number there and every "from $" on the site updates: the shop cards, home page, order page price list and the top bar.
 
-1. `index.html`: the `from $…` line on each category card in the Shop section
-2. `order.html`: the "Starting prices" list in the sidebar
+The numbers typed into the HTML are only a fallback for visitors with JavaScript turned off. Update them if you like, but `prices.js` is what people see.
 
-## Add a print to the gallery
+## Add a print to the shop
 
-1. Save the photo to `images/` as `print-<name>.jpg`, about 900px on the long edge. A 3:4 portrait crop looks best.
-2. In `gallery.html`, copy one `<figure class="item" ...>` block inside `<div class="gallery" id="gallery">`. Then change:
+1. Save the photo to `images/` as `print-<name>.jpg`, about 900px on the long edge. A 4:5 portrait crop looks best.
+2. In `gallery.html`, copy one `<article class="product" ...>` block to the top of the list inside `<div class="products" id="gallery">`. Then change:
    - the image path and the `alt` text
-   - the title in `<b>` and the caption
-   - `data-cat` and the tag text: one of `masks`, `figures`, `painted`, `custom`, `wall`, `home`, `decor`, `props`
-   - the `item=` and `cat=` values in the "Request one like this" link
+   - the `No.` number (one higher than the last print)
+   - the name, the short spec line (color, finish) and the one-line description
+   - `data-cat` on the article and `data-price` on the price: one of `masks`, `figures`, `painted`, `custom`, `wall`, `home`, `decor`, `props`
+   - the `item=` and `cat=` values in the "Request one" link
+3. Bump the count on that category's filter button, and the "26 prints" counts on the shop and home pages.
+4. To show it on the home page too, copy the same block into the "Latest prints" grid in `index.html` (without the description line) and drop the oldest one there.
 
 ## Order form
 

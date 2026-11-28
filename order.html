@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Request a Print — Filament Forge</title>
-<meta name="description" content="Request a 3D print from Filament Forge. Tell me what you want and I'll reply with a quote and timeline.">
+<title>Request a print | Filament Forge</title>
+<meta name="description" content="Request a 3D print from Filament Forge. Tell me what you want and I&#x27;ll reply with a quote and timeline.">
 <meta property="og:site_name" content="Filament Forge">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Request a Print — Filament Forge">
-<meta property="og:description" content="Tell me what you want printed and I'll reply with a quote and timeline.">
+<meta property="og:title" content="Request a print | Filament Forge">
+<meta property="og:description" content="Request a 3D print from Filament Forge. Tell me what you want and I&#x27;ll reply with a quote and timeline.">
 <meta property="og:url" content="https://questlogblog.com/order.html">
 <meta property="og:image" content="https://questlogblog.com/images/print-oni-mask.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,12 +17,13 @@
 </head>
 <body>
 
+<div class="notice">Now taking orders · masks <span data-price="masks">from $40</span>, figures <span data-price="figures">from $20</span> · <a href="order.html">Request a print</a></div>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="index.html"><img src="favicon.svg" alt="">Filament <span>Forge</span></a>
+    <a class="logo" href="index.html"><img src="favicon.svg" alt="">Filament Forge</a>
     <nav class="nav" aria-label="Main">
-      <a href="index.html#shop">Shop</a>
-      <a href="gallery.html">Gallery</a>
+      <a href="gallery.html">Shop</a>
+      <a href="index.html#custom">Custom orders</a>
       <a href="about.html">About</a>
       <a class="btn" href="order.html" aria-current="page">Request a print</a>
     </nav>
@@ -32,9 +33,8 @@
 <main>
   <div class="wrap">
     <section class="page-head">
-      <span class="eyebrow">Request a print</span>
-      <h1>Tell me what you want</h1>
-      <p>Fill this out and I'll email you back with a quote, a timeline and how to pay. Nothing is printed and you don't pay anything until you say go.</p>
+      <h1>Request a print</h1>
+      <p>Tell me what you want and I'll email you back with a price and a timeline. Nothing gets printed, and you don't pay anything, until you say go.</p>
     </section>
 
     <div class="order-layout">
@@ -42,8 +42,8 @@
            (formsubmit.co, free, no account). The very first submission sends
            an activation email to that inbox; click the link in it once and
            every request after that comes straight through. -->
-      <form class="form-card" id="orderForm" action="https://formsubmit.co/selloutcubicle@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New print request — Filament Forge">
+      <form class="form" id="orderForm" action="https://formsubmit.co/selloutcubicle@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New print request: Filament Forge">
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -63,19 +63,19 @@
             <label for="category">What kind of print?</label>
             <select id="category" name="category" required>
               <option value="">Choose one…</option>
-              <option value="masks">Mask</option>
-              <option value="figures">Figure or statue</option>
-              <option value="painted">Hand-painted figure</option>
-              <option value="custom">Custom piece (pet statue, gift, bust…)</option>
+              <option value="masks">Masks</option>
+              <option value="figures">Figures &amp; statues</option>
+              <option value="painted">Hand-painted figures</option>
+              <option value="custom">Custom pieces</option>
               <option value="wall">Wall art</option>
               <option value="home">Home &amp; organization</option>
               <option value="decor">Decor &amp; seasonal</option>
-              <option value="props">Prop or big build</option>
+              <option value="props">Props &amp; big builds</option>
               <option value="other">Something else</option>
             </select>
           </div>
           <div class="field">
-            <label for="quantity">How many? <span class="opt">(optional)</span></label>
+            <label for="quantity">How many <span class="opt">(optional)</span></label>
             <input id="quantity" name="quantity" type="number" min="1" max="100" value="1" inputmode="numeric">
           </div>
         </div>
@@ -83,12 +83,12 @@
         <div class="field">
           <label for="item">Item <span class="opt">(optional)</span></label>
           <input id="item" name="item" type="text" maxlength="120" placeholder="e.g. Oni mask, or the name of a model">
-          <div class="hint">If you picked something from the gallery, it's filled in for you.</div>
+          <div class="hint">Filled in for you if you came from the shop.</div>
         </div>
 
         <div class="field">
-          <label for="details">Describe what you want</label>
-          <textarea id="details" name="details" required maxlength="3000" placeholder="Size, colors, painted or bare, anything it needs to fit. For a custom mask, include your face measurements if you have them. Links to a model or reference photos are great."></textarea>
+          <label for="details">What do you want?</label>
+          <textarea id="details" name="details" required maxlength="3000" placeholder="Size, colors, painted or bare, anything it needs to fit. For a custom mask, include your face measurements if you have them. Links to a model or reference photos help a lot."></textarea>
         </div>
 
         <div class="field-row">
@@ -111,24 +111,32 @@
       </form>
 
       <aside>
-        <!-- PLACEHOLDER PRICES: keep in sync with the cards on index.html -->
-        <div class="side-card">
+        <div class="sheet">
           <h3>Starting prices</h3>
-          <ul class="price-list">
-            <li><span>Masks</span><span>from $40</span></li>
-            <li><span>Figures &amp; statues</span><span>from $20</span></li>
-            <li><span>Hand-painted figures</span><span>from $45</span></li>
-            <li><span>Custom pieces</span><span>from $60</span></li>
-            <li><span>Wall art</span><span>from $25</span></li>
-            <li><span>Home &amp; organization</span><span>from $15</span></li>
-            <li><span>Decor &amp; seasonal</span><span>from $20</span></li>
-            <li><span>Props &amp; big builds</span><span>from $150</span></li>
+          <ul>
+            <li><span>Masks</span><span class="price" data-price="masks">from $40</span></li>
+            <li><span>Figures &amp; statues</span><span class="price" data-price="figures">from $20</span></li>
+            <li><span>Hand-painted figures</span><span class="price" data-price="painted">from $45</span></li>
+            <li><span>Custom pieces</span><span class="price" data-price="custom">from $60</span></li>
+            <li><span>Wall art</span><span class="price" data-price="wall">from $25</span></li>
+            <li><span>Home &amp; organization</span><span class="price" data-price="home">from $15</span></li>
+            <li><span>Decor &amp; seasonal</span><span class="price" data-price="decor">from $20</span></li>
+            <li><span>Props &amp; big builds</span><span class="price" data-price="props">from $150</span></li>
           </ul>
-          <p class="hint" style="margin: 12px 0 0;">Final price depends on size, material and paint. You'll get an exact quote first.</p>
+          <p class="foot">Final price depends on size, material and paint. You get an exact quote first.</p>
         </div>
-        <div class="side-card">
+        <div class="sheet">
+          <h3>What happens next</h3>
+          <ol>
+            <li><b>01</b>I read your request and email you a quote.</li>
+            <li><b>02</b>You say go, or ask for changes.</li>
+            <li><b>03</b>I print it, clean it up, and paint it if you asked.</li>
+            <li><b>04</b>We sort out how it gets to you.</li>
+          </ol>
+        </div>
+        <div class="sheet">
           <h3>Prefer email?</h3>
-          <p class="muted" style="margin: 0;">Send photos, links or measurements straight to <a href="mailto:selloutcubicle@gmail.com?subject=Print%20request%20%E2%80%94%20Filament%20Forge">selloutcubicle@gmail.com</a>.</p>
+          <p class="foot" style="border: 0;">Send photos, links or measurements to <a href="mailto:selloutcubicle@gmail.com?subject=Print%20request%3A%20Filament%20Forge">selloutcubicle@gmail.com</a>.</p>
         </div>
       </aside>
     </div>
@@ -137,16 +145,33 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div>© 2026 Filament Forge · <a href="mailto:selloutcubicle@gmail.com?subject=Filament%20Forge">selloutcubicle@gmail.com</a></div>
-    <nav aria-label="Footer">
-      <a href="index.html#shop">Shop</a>
-      <a href="gallery.html">Gallery</a>
-      <a href="order.html">Request a print</a>
-      <a href="about.html">About</a>
-    </nav>
+    <div>
+      <a class="logo" href="index.html"><img src="favicon.svg" alt="">Filament Forge</a>
+      <p>Masks, figures and one-off pieces, 3D-printed to order by Jeremy on a Bambu Lab P2S.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="gallery.html">All prints</a></li>
+        <li><a href="gallery.html?cat=masks">Masks</a></li>
+        <li><a href="gallery.html?cat=painted">Painted figures</a></li>
+        <li><a href="gallery.html?cat=custom">Custom pieces</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="order.html">Request a print</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="mailto:selloutcubicle@gmail.com?subject=Filament%20Forge">selloutcubicle@gmail.com</a></li>
+      </ul>
+    </div>
+    <div class="fine">© 2026 Filament Forge</div>
   </div>
 </footer>
 
+<script src="prices.js"></script>
+<script src="lightbox.js"></script>
 <script>
 (function () {
   var form = document.getElementById('orderForm');
@@ -168,7 +193,7 @@
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (form._honey.value) return; // bot filled the hidden field
+    if (form._honey.value) return; // a bot filled the hidden field
 
     var data = {};
     new FormData(form).forEach(function (v, k) { data[k] = v; });
@@ -189,12 +214,12 @@
         if (!res.ok || String(res.body.success) !== 'true') throw new Error(res.body.message || 'failed');
         form.reset();
         status.className = 'form-status ok';
-        status.textContent = "Got it! I'll email you back with a quote soon.";
+        status.textContent = "Got it. I'll email you back with a quote soon.";
         btn.textContent = 'Sent';
       })
       .catch(function () {
         status.className = 'form-status err';
-        status.innerHTML = 'That didn’t go through. Please try again, or email <a href="mailto:selloutcubicle@gmail.com">selloutcubicle@gmail.com</a>.';
+        status.innerHTML = 'That didn\u2019t go through. Please try again, or email <a href="mailto:selloutcubicle@gmail.com">selloutcubicle@gmail.com</a>.';
         btn.disabled = false;
         btn.textContent = 'Send request';
       });
