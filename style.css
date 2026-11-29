@@ -1,5 +1,5 @@
 /* ============================================
-   J&Y PRINTING LODGE: made-to-order 3D prints
+   J & C PRINTING LODGE: made-to-order 3D prints
    Plain CSS, no build step. Colors and fonts live in :root.
    Look: a workshop catalog. Warm paper, black ink, one forge-orange
    accent, square corners, monospaced labels like a spec sheet.
@@ -90,7 +90,7 @@ p { margin: 0 0 14px; }
   white-space: nowrap;
 }
 .logo img { width: 30px; height: 30px; }
-/* The ampersand in "J&Y": a classic serif "&" in forge orange, because the
+/* The ampersand in "J & C": a classic serif "&" in forge orange, because the
    display font's own "&" looks like an E at this weight and width. */
 .logo .amp {
   color: var(--ember);
