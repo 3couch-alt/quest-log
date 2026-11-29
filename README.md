@@ -1,13 +1,13 @@
-# Filament Forge
+# J & C Printing Lodge
 
-The website for Filament Forge: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
+The website for J & C Printing Lodge: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
 
 ## Pages
 
 ```
 index.html     Home: hero, latest prints, custom orders, workbench, about the maker
 gallery.html   The shop: every print with a price, filterable by category,
-               plus Yusiff's guest prints and painting goals
+               plus Yusiff's prints and painting goals
 order.html     Print request form (emails you), price list, what happens next
 about.html     About the shop
 printing.html  Redirect to gallery.html, so old links to the prints page still work
