@@ -1,6 +1,6 @@
-# Jerusiff
+# JY Fiery Fusion
 
-The website for Jerusiff: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
+The website for JY Fiery Fusion: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
 
 ## Pages
 
