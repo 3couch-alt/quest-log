@@ -6,11 +6,11 @@ var PRICES = {
   masks: 40,    // Masks
   figures: 20,  // Figures & statues (bare filament)
   painted: 45,  // Hand-painted figures
-  custom: 60,   // Custom pieces: pet statues, gifts, busts
-  wall: 25,     // Wall art
+  custom: 50,   // Custom pieces: pet statues, gifts, busts
+  wall: 20,     // Wall art
   home: 15,     // Home & organization
   decor: 20,    // Decor & seasonal
-  props: 150    // Props & big builds
+  props: 120    // Props & big builds
 };
 
 (function () {
