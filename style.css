@@ -1,5 +1,5 @@
 /* ============================================
-   JIFFY PRINTS: made-to-order 3D prints
+   J&Y PRINTING LODGE: made-to-order 3D prints
    Plain CSS, no build step. Colors and fonts live in :root.
    Look: a workshop catalog. Warm paper, black ink, one forge-orange
    accent, square corners, monospaced labels like a spec sheet.
@@ -90,6 +90,15 @@ p { margin: 0 0 14px; }
   white-space: nowrap;
 }
 .logo img { width: 30px; height: 30px; }
+/* The ampersand in "J&Y": a classic serif "&" in forge orange, because the
+   display font's own "&" looks like an E at this weight and width. */
+.logo .amp {
+  color: var(--ember);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  margin: 0 0.04em;
+}
 .nav { display: flex; align-items: center; gap: 4px 26px; flex-wrap: wrap; font-weight: 600; font-size: 15px; }
 .nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav a:hover { border-bottom-color: var(--ink); }
@@ -439,6 +448,13 @@ dialog.lightbox::backdrop { background: rgba(23, 20, 15, 0.92); }
   .site-footer .wrap { grid-template-columns: 1fr 1fr; }
   .site-footer .wrap > div:first-child { grid-column: 1 / -1; }
   .section { padding: 56px 0; }
+}
+@media (max-width: 400px) {
+  .logo { font-size: 17px; gap: 8px; }
+  .logo img { width: 26px; height: 26px; }
+}
+@media (max-width: 340px) {
+  .logo { font-size: 15px; font-stretch: 110%; }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 16px; }
