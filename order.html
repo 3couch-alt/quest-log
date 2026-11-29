@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<title>Request a print | Filament Forge</title>
-<meta name="description" content="Request a 3D print from Filament Forge. Tell me what you want and I&#x27;ll reply with a quote and timeline.">
-<meta property="og:site_name" content="Filament Forge">
+<title>Request a print | Jerusiff</title>
+<meta name="description" content="Request a 3D print from Jerusiff. Tell us what you want and we&#x27;ll reply with a quote and timeline.">
+<meta property="og:site_name" content="Jerusiff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Request a print | Filament Forge">
-<meta property="og:description" content="Request a 3D print from Filament Forge. Tell me what you want and I&#x27;ll reply with a quote and timeline.">
+<meta property="og:title" content="Request a print | Jerusiff">
+<meta property="og:description" content="Request a 3D print from Jerusiff. Tell us what you want and we&#x27;ll reply with a quote and timeline.">
 <meta property="og:url" content="https://questlogblog.com/order.html">
 <meta property="og:image" content="https://questlogblog.com/images/print-oni-mask.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <div class="notice">Now taking orders · masks <span data-price="masks">from $40</span>, figures <span data-price="figures">from $20</span> · <a href="order.html">Request a print</a></div>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="index.html"><img src="favicon.svg" alt="">Filament Forge</a>
+    <a class="logo" href="index.html"><img src="favicon.svg" alt="">Jerusiff</a>
     <nav class="nav" aria-label="Main">
       <a href="gallery.html">Shop</a>
       <a href="index.html#custom">Custom orders</a>
@@ -34,7 +34,7 @@
   <div class="wrap">
     <section class="page-head">
       <h1>Request a print</h1>
-      <p>Tell me what you want and I'll email you back with a price and a timeline. Nothing gets printed, and you don't pay anything, until you say go.</p>
+      <p>Tell us what you want and we'll email you back with a price and a timeline. Nothing gets printed, and you don't pay anything, until you say go.</p>
     </section>
 
     <div class="order-layout">
@@ -43,7 +43,7 @@
            an activation email to that inbox; click the link in it once and
            every request after that comes straight through. -->
       <form class="form" id="orderForm" action="https://formsubmit.co/selloutcubicle@gmail.com" method="POST">
-        <input type="hidden" name="_subject" value="New print request: Filament Forge">
+        <input type="hidden" name="_subject" value="New print request: Jerusiff">
         <input type="hidden" name="_template" value="table">
         <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -128,15 +128,15 @@
         <div class="sheet">
           <h3>What happens next</h3>
           <ol>
-            <li><b>01</b>I read your request and email you a quote.</li>
+            <li><b>01</b>We read your request and email you a quote.</li>
             <li><b>02</b>You say go, or ask for changes.</li>
-            <li><b>03</b>I print it, clean it up, and paint it if you asked.</li>
+            <li><b>03</b>We print it, clean it up, and paint it if you asked.</li>
             <li><b>04</b>We sort out how it gets to you.</li>
           </ol>
         </div>
         <div class="sheet">
           <h3>Prefer email?</h3>
-          <p class="foot" style="border: 0;">Send photos, links or measurements to <a href="mailto:selloutcubicle@gmail.com?subject=Print%20request%3A%20Filament%20Forge">selloutcubicle@gmail.com</a>.</p>
+          <p class="foot" style="border: 0;">Send photos, links or measurements to <a href="mailto:selloutcubicle@gmail.com?subject=Print%20request%3A%20Jerusiff">selloutcubicle@gmail.com</a>.</p>
         </div>
       </aside>
     </div>
@@ -146,8 +146,8 @@
 <footer class="site-footer">
   <div class="wrap">
     <div>
-      <a class="logo" href="index.html"><img src="favicon.svg" alt="">Filament Forge</a>
-      <p>Masks, figures and one-off pieces, 3D-printed to order by Jeremy on a Bambu Lab P2S.</p>
+      <a class="logo" href="index.html"><img src="favicon.svg" alt="">Jerusiff</a>
+      <p>Masks, figures and one-off pieces, 3D-printed to order by Jeremy and Yusiff.</p>
     </div>
     <div>
       <h4>Shop</h4>
@@ -163,10 +163,10 @@
       <ul>
         <li><a href="order.html">Request a print</a></li>
         <li><a href="about.html">About</a></li>
-        <li><a href="mailto:selloutcubicle@gmail.com?subject=Filament%20Forge">selloutcubicle@gmail.com</a></li>
+        <li><a href="mailto:selloutcubicle@gmail.com?subject=Jerusiff">selloutcubicle@gmail.com</a></li>
       </ul>
     </div>
-    <div class="fine">© 2026 Filament Forge</div>
+    <div class="fine">© 2026 Jerusiff</div>
   </div>
 </footer>
 
@@ -214,7 +214,7 @@
         if (!res.ok || String(res.body.success) !== 'true') throw new Error(res.body.message || 'failed');
         form.reset();
         status.className = 'form-status ok';
-        status.textContent = "Got it. I'll email you back with a quote soon.";
+        status.textContent = "Got it. We'll email you back with a quote soon.";
         btn.textContent = 'Sent';
       })
       .catch(function () {

@@ -1,6 +1,6 @@
-# Filament Forge
+# Jerusiff
 
-The website for Filament Forge: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
+The website for Jerusiff: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
 
 ## Pages
 
