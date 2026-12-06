@@ -1,6 +1,6 @@
-# J & C Printing Lodge
+# JCY Printing Lodge
 
-The website for J & C Printing Lodge: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
+The website for JCY Printing Lodge: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
 
 ## Pages
 
