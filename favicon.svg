@@ -1,9 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- JCY Printing Lodge mark: an ink block with a J built from stacked print
-       layers, top layer in forge orange -->
+  <!-- JCY Printing Lodge mark: blocky J C Y built from print layers,
+       top layer in forge orange -->
   <rect width="64" height="64" fill="#17140f"/>
-  <rect x="18" y="12" width="32" height="8" fill="#d9481a"/>
-  <rect x="37" y="12" width="9" height="40" fill="#f2eee5"/>
-  <rect x="16" y="44" width="30" height="8" fill="#f2eee5"/>
-  <rect x="16" y="35" width="9" height="17" fill="#f2eee5"/>
+  <g fill="#f2eee5">
+    <!-- J -->
+    <rect x="13" y="23" width="6" height="23"/>
+    <rect x="4" y="41" width="15" height="5"/>
+    <rect x="4" y="35" width="6" height="11"/>
+    <!-- C -->
+    <rect x="24" y="23" width="6" height="23"/>
+    <rect x="24" y="41" width="16" height="5"/>
+    <!-- Y -->
+    <rect x="44" y="23" width="6" height="9"/>
+    <rect x="54" y="23" width="6" height="9"/>
+    <rect x="47" y="30" width="10" height="5"/>
+    <rect x="49" y="30" width="6" height="16"/>
+  </g>
+  <g fill="#d9481a">
+    <rect x="4" y="18" width="16" height="5"/>
+    <rect x="24" y="18" width="16" height="5"/>
+    <rect x="44" y="18" width="16" height="5"/>
+  </g>
 </svg>
