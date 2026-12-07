@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "(www\\.)?questlogblog\\.com" }],
+      "destination": "https://jcyprints.com/:path*",
+      "permanent": true
+    }
+  ]
+}

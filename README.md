@@ -49,4 +49,4 @@ The form on `order.html` sends each request to selloutcubicle@gmail.com through 
 
 **GitHub Pages:** in the repo, go to Settings → Pages and set the source to the `main` branch, root folder.
 
-The share-preview tags (`og:url`, `og:image`) still point at questlogblog.com. If you move to a new domain, find and replace `questlogblog.com` in the HTML files.
+The site lives at jcyprints.com. `vercel.json` redirects the old questlogblog.com address there, and the share-preview tags (`og:url`, `og:image`) point at jcyprints.com.
