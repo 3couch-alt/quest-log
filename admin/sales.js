@@ -4,7 +4,7 @@
   var list = document.getElementById('list');
   var status = document.getElementById('status');
   var fields = ['item', 'quantity', 'sold_on', 'buyer_name', 'buyer_phone', 'print_hours',
-    'paint_hours', 'sold_for', 'grams', 'roll_price', 'roll_grams'];
+    'paint_hours', 'price', 'discount_pct', 'grams', 'roll_price', 'roll_grams'];
   var editing = null;      // id of the sale being edited
   var fromRequest = null;  // id of the request this sale came from
   var lastRollPrice = '';
@@ -20,7 +20,7 @@
   function figures(s) {
     return Calc.compute({
       grams: s.grams, rollPrice: s.roll_price, rollGrams: s.roll_grams,
-      soldFor: s.sold_for, printHours: s.print_hours, paintHours: s.paint_hours
+      price: s.price, discountPct: s.discount_pct, printHours: s.print_hours, paintHours: s.paint_hours
     });
   }
 
@@ -30,12 +30,14 @@
       var raw = input(f).value.trim();
       v[f] = raw === '' ? null : raw;
     });
+    v.for_friend = input('for_friend').checked;
     return v;
   }
 
   function preview() {
     var r = figures(values());
-    var priced = input('sold_for').value !== '';
+    var priced = input('price').value !== '';
+    document.getElementById('pPaid').textContent = priced ? Calc.money(r.soldFor) : '—';
     document.getElementById('pCost').textContent = Calc.money(r.filamentCost);
     var profit = document.getElementById('pProfit');
     profit.textContent = priced ? Calc.money(r.profit) : '—';
@@ -58,6 +60,7 @@
     editing = sale.id;
     fromRequest = null;
     fields.forEach(function (f) { input(f).value = sale[f] === null ? '' : sale[f]; });
+    input('for_friend').checked = !!sale.for_friend;
     document.getElementById('formTitle').textContent = 'Edit sale';
     document.getElementById('cancelBtn').hidden = false;
     status.textContent = '';
@@ -79,6 +82,9 @@
     var r = figures(s);
     var buyer = [s.buyer_name, s.buyer_phone].filter(Boolean).join(' · ') || 'buyer not noted';
     var meta = [s.sold_on, 'sold to ' + buyer];
+    if (s.for_friend) meta.push('FRIEND');
+    var paid = 'sold for ' + Calc.money(r.soldFor);
+    if (s.discount_pct) paid += ' (' + s.discount_pct + '% off ' + Calc.money(Number(s.price)) + ')';
     var work = [];
     if (s.print_hours !== null) work.push(Number(s.print_hours) + ' h print');
     if (s.paint_hours !== null) work.push(Number(s.paint_hours) + ' h paint');
@@ -90,7 +96,7 @@
       ]),
       el('p', { class: 'entry-meta', text: meta.join(' · ') }),
       el('p', { class: 'entry-meta', text: [
-        'sold for ' + Calc.money(Number(s.sold_for)),
+        paid,
         'filament ' + Calc.money(r.filamentCost)
       ].concat(work, r.perHour === null ? [] : [Calc.money(r.perHour) + ' per hour']).join(' · ') }),
       el('div', { class: 'entry-actions' }, [
@@ -104,7 +110,7 @@
     var sum = { in: 0, filament: 0, profit: 0, hours: 0 };
     sales.forEach(function (s) {
       var r = figures(s);
-      sum.in += Number(s.sold_for);
+      sum.in += r.soldFor;
       sum.filament += r.filamentCost;
       sum.profit += r.profit;
       sum.hours += r.hours;

@@ -15,6 +15,8 @@
 .preview { display: flex; flex-wrap: wrap; gap: 8px 28px; font-family: var(--mono); font-size: 15px; border-top: 1px solid var(--rule); padding-top: 14px; margin-bottom: 18px; }
 .preview b { margin-left: 6px; }
 .loss { color: var(--ember-text); }
+.tick { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; cursor: pointer; }
+.tick input { width: 20px; height: 20px; accent-color: var(--ember); }
 
 .entry { border: 1.5px solid var(--ink); background: #f7f4ee; padding: 16px 18px; margin-bottom: 14px; }
 .entry-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }

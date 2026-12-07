@@ -8,7 +8,8 @@ which is $10.21 filament and $19.79 profit.
 
 ## Goals
 - Sales: date, item, quantity, buyer, optional phone, print hours, paint hours,
-  grams used, roll price, sold for. Filament cost, profit and profit per hour are
+  grams used, roll price, price, "for a friend" tick, optional discount of 1 to
+  100 percent. What they pay, filament cost, profit and profit per hour are
   worked out. Add, edit, delete. Totals for money in, filament, profit.
 - Requests: site requests are saved and still emailed. Status new, quoted,
   printing, ready, paid. Older ones can be typed in. "Mark sold" starts a sale

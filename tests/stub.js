@@ -7,7 +7,7 @@
     shop_members: who === 'member' ? [{ user_id: 'u1' }] : [],
     sales: [{ id: 's1', created_at: '2026-12-07T12:00:00Z', sold_on: '2026-12-07', item: 'South Park characters',
       quantity: 4, buyer_name: null, buyer_phone: null, print_hours: 16.4, paint_hours: 1, grams: 785,
-      roll_price: 13, roll_grams: 1000, sold_for: 30, request_id: null }],
+      roll_price: 13, roll_grams: 1000, price: 30, discount_pct: null, for_friend: false, request_id: null }],
     print_requests: [{ id: 'r1', created_at: '2026-12-06T12:00:00Z', name: 'Sample Person', email: 'sample@example.test',
       category: 'masks', quantity: 2, item: 'Oni mask', details: '<img src=x onerror="window.PWNED=1">\nRed, please.',
       finish: 'Hand-painted', needed_by: '2026-12-20', status: 'new' }]

@@ -36,7 +36,7 @@
       <div class="field-row three">
         <div class="field"><label for="print_hours">Print time (hours)</label><input id="print_hours" name="print_hours" type="number" min="0" step="0.01" inputmode="decimal"></div>
         <div class="field"><label for="paint_hours">Paint time (hours)</label><input id="paint_hours" name="paint_hours" type="number" min="0" step="0.01" inputmode="decimal"></div>
-        <div class="field"><label for="sold_for">Sold for ($, total)</label><input id="sold_for" name="sold_for" type="number" min="0" step="0.01" required inputmode="decimal"></div>
+        <div class="field"><label for="price">Price ($, total)</label><input id="price" name="price" type="number" min="0" step="0.01" required inputmode="decimal"></div>
       </div>
       <div class="field-row three">
         <div class="field"><label for="grams">Filament used (grams)</label><input id="grams" name="grams" type="number" min="0" step="0.1" inputmode="decimal"></div>
@@ -44,7 +44,13 @@
         <div class="field"><label for="roll_grams">Roll size (grams)</label><input id="roll_grams" name="roll_grams" type="number" min="1" step="0.1" value="1000" required></div>
       </div>
 
+      <div class="field-row">
+        <label class="tick"><input id="for_friend" name="for_friend" type="checkbox"> For a friend</label>
+        <div class="field"><label for="discount_pct">Discount % <span class="opt">(optional, 1 to 100)</span></label><input id="discount_pct" name="discount_pct" type="number" min="1" max="100" step="1" inputmode="numeric"></div>
+      </div>
+
       <div class="preview" aria-live="polite">
+        <span>They pay<b id="pPaid">—</b></span>
         <span>Filament cost<b id="pCost">—</b></span>
         <span>Profit<b id="pProfit">—</b></span>
         <span>Per hour<b id="pHour">—</b></span>
