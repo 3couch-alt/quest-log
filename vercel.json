@@ -11,6 +11,11 @@
       "has": [{ "type": "host", "value": "(www\\.)?questlogblog\\.com" }],
       "destination": "https://jcyprints.com/:path*",
       "permanent": true
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin/index.html",
+      "permanent": false
     }
   ]
 }

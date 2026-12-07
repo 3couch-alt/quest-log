@@ -37,11 +37,21 @@ The numbers typed into the HTML are only a fallback for visitors with JavaScript
 
 ## Order form
 
-The form on `order.html` sends each request to selloutcubicle@gmail.com through [FormSubmit](https://formsubmit.co), which is free and needs no account.
+The form on `order.html` saves each request to the shop office and sends it to selloutcubicle@gmail.com through [FormSubmit](https://formsubmit.co), which is free and needs no account.
 
 - **One-time setup:** the first time someone submits the form, FormSubmit emails that inbox an activation link. Click it once (send yourself a test request after the site goes live). Requests only come through after that.
 - To send requests somewhere else, change the email address in the form's `action` attribute.
 - If the form ever fails, visitors are shown the email address instead.
+
+## Shop office (sign-in only)
+
+`jcyprints.com/admin` holds the **Sales** and **Requests** pages.
+
+- Data lives in the Supabase project `jcy-prints`, never in this repo. The key in `shop-config.js` is the public one; database access rules do the protecting.
+- **Add a person:** Supabase dashboard > Authentication > Users > Add user (auto confirm), then add their user id to the `shop_members` table. They change the temporary password under **Account**.
+- **Remove a person:** delete their row in `shop_members`.
+- A free Supabase project pauses after about a week without use. Requests still arrive by email; restore the project in the dashboard.
+- Tests: `node --test tests/calc.test.js`
 
 ## Hosting
 

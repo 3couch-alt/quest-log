@@ -38,7 +38,8 @@
     </section>
 
     <div class="order-layout">
-      <!-- Requests are emailed to the address in the action URL by FormSubmit
+      <!-- Requests are saved to the shop database (see the script below) and
+           emailed to the address in the action URL by FormSubmit
            (formsubmit.co, free, no account). The very first submission sends
            an activation email to that inbox; click the link in it once and
            every request after that comes straight through. -->
@@ -170,6 +171,7 @@
   </div>
 </footer>
 
+<script src="shop-config.js"></script>
 <script src="prices.js"></script>
 <script src="lightbox.js"></script>
 <script>
@@ -204,25 +206,56 @@
     status.className = 'form-status';
     status.textContent = '';
 
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(data)
-    })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
-      .then(function (res) {
-        if (!res.ok || String(res.body.success) !== 'true') throw new Error(res.body.message || 'failed');
+    // Two independent routes: the shop database and the email. The request
+    // counts as sent if either one gets it, so one being down loses nothing.
+    function post(url, headers, body) {
+      var stop = window.AbortController ? new AbortController() : null;
+      if (stop) setTimeout(function () { stop.abort(); }, 12000);
+      return fetch(url, {
+        method: 'POST',
+        headers: headers,
+        body: JSON.stringify(body),
+        signal: stop ? stop.signal : undefined
+      });
+    }
+
+    var shop = window.SHOP_CONFIG;
+    var saved = !shop ? Promise.resolve(false) : post(
+      shop.url + '/rest/v1/print_requests',
+      { apikey: shop.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      {
+        name: data.name,
+        email: data.email,
+        category: data.category,
+        quantity: Math.min(100, Math.max(1, parseInt(data.quantity, 10) || 1)),
+        item: data.item || null,
+        details: data.details,
+        finish: data.finish,
+        needed_by: data.needed_by || null
+      }
+    ).then(function (r) { return r.ok; }).catch(function () { return false; });
+
+    var emailed = post(
+      form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'),
+      { 'Content-Type': 'application/json', Accept: 'application/json' },
+      data
+    )
+      .then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === 'true'; }); })
+      .catch(function () { return false; });
+
+    Promise.all([saved, emailed]).then(function (results) {
+      if (results[0] || results[1]) {
         form.reset();
         status.className = 'form-status ok';
         status.textContent = "Got it. We'll email you back with a quote soon.";
         btn.textContent = 'Sent';
-      })
-      .catch(function () {
-        status.className = 'form-status err';
-        status.innerHTML = 'That didn\u2019t go through. Please try again, or email <a href="mailto:selloutcubicle@gmail.com">selloutcubicle@gmail.com</a>.';
-        btn.disabled = false;
-        btn.textContent = 'Send request';
-      });
+        return;
+      }
+      status.className = 'form-status err';
+      status.innerHTML = 'That didn’t go through. Please try again, or email <a href="mailto:selloutcubicle@gmail.com">selloutcubicle@gmail.com</a>.';
+      btn.disabled = false;
+      btn.textContent = 'Send request';
+    });
   });
 })();
 </script>
