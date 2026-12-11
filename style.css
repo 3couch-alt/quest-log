@@ -329,6 +329,7 @@ p { margin: 0 0 14px; }
 .sub > p { color: var(--muted); max-width: 680px; margin: 10px 0 24px; }
 .plain-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .plain-grid.two { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 821px) { .plain-grid.three { grid-template-columns: repeat(3, 1fr); } }
 .plain-grid figure { margin: 0; }
 .plain-grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border: 1.5px solid var(--ink); cursor: zoom-in; }
 .plain-grid.two img { aspect-ratio: 4 / 3; }
