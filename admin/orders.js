@@ -187,7 +187,7 @@
 
   function remindPicker(q) {
     var pick = el('select', { class: 'remind', 'aria-label': 'Remind someone about the order from ' + q.name },
-      options([['', 'Remind…']].concat(PEOPLE.filter(function (p) { return p[0] !== me; }))));
+      options([['', 'Remind…']].concat(PEOPLE.map(function (p) { return [p[0], p[0] === me ? p[1] + ' (me)' : p[1]]; }))));
     pick.addEventListener('change', function () {
       var to = pick.value;
       if (to) remind(q, to, function () { pick.value = ''; });
@@ -564,6 +564,7 @@
   meSelect.addEventListener('change', function () {
     me = meSelect.value;
     try { window.localStorage.setItem('jcyMe', me); } catch (e) { /* ignore */ }
+    draw();
   });
   fillSelect('assignee', [['', 'Whoever’s open tab']].concat(PEOPLE));
 
