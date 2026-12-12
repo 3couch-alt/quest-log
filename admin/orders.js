@@ -177,6 +177,16 @@
 
   // ---- one order = one <tbody> (the row, plus a hidden notes row) -------
 
+  function remindPicker(q) {
+    var pick = el('select', { class: 'remind', 'aria-label': 'Remind someone about the order from ' + q.name },
+      options([['', 'Remind…']].concat(PEOPLE.filter(function (p) { return p[0] !== me; }))));
+    pick.addEventListener('change', function () {
+      var to = pick.value;
+      if (to) remind(q, to, function () { pick.value = ''; });
+    });
+    return pick;
+  }
+
   function row(q) {
     var priority = el('select', { class: 'priority' }, options(PRIORITIES));
     var type = el('select', {}, options(TYPES, q.category));
@@ -218,6 +228,7 @@
         class: 'btn small line', href: 'sales.html?request=' + encodeURIComponent(q.id), text: 'Complete',
         title: 'Opens the sale form with this order filled in'
       }),
+      remindPicker(q),
       el('button', {
         class: 'btn line small', type: 'button', text: 'Delete',
         onclick: function () { remove(q); }
@@ -376,6 +387,23 @@
     });
   }
 
+  // Email a teammate about an order. The sending happens on the server (the "remind"
+  // function), so no email key ever sits in this page.
+  function remind(q, to, back) {
+    var name = PEOPLE.filter(function (p) { return p[0] === to; })[0][1];
+    var note = window.prompt('Remind ' + name + ' about ' + (Order.orderLabel(q.order_no) || 'this order') + '. Add a note? (optional)');
+    if (note === null) return back();
+    say(status, 'Sending…');
+    db.functions.invoke('remind', { body: { request_id: q.id, to: to, from: me || null, note: note } }).then(function (r) {
+      back();
+      if (r.error) {
+        var detail = r.error.context && r.error.context.json ? r.error.context.json().catch(function () { return null; }) : Promise.resolve(null);
+        return detail.then(function (j) { say(status, (j && j.error) || 'Couldn’t send the reminder.', true); });
+      }
+      say(status, 'Reminder emailed to ' + name + '.');
+    });
+  }
+
   // Take an unclaimed order. The update only goes through if nobody has claimed it yet,
   // so two people pressing Claim at once can't both get it.
   function claim(q) {
@@ -490,6 +518,33 @@
       });
   });
 
+  // Where each person's reminders go. Only shop members can read or change these.
+  var contactForm = document.getElementById('contactForm');
+
+  function loadContacts() {
+    return db.from('shop_people').select('*').then(function (r) {
+      if (r.error) return;
+      r.data.forEach(function (c) {
+        var box = contactForm.elements[c.person];
+        if (box) box.value = c.email || '';
+      });
+    });
+  }
+
+  contactForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var button = contactForm.querySelector('button[type=submit]');
+    button.disabled = true;
+    Promise.all(PEOPLE.map(function (p) {
+      var v = contactForm.elements[p[0]].value.trim();
+      return db.from('shop_people').update({ email: v === '' ? null : v, updated_at: new Date().toISOString() }).eq('person', p[0]);
+    })).then(function (results) {
+      button.disabled = false;
+      var bad = results.filter(function (r) { return r.error; })[0];
+      say(status, bad ? 'One of those didn’t look like an email address.' : 'Saved. Reminders will go to these addresses.', !!bad);
+    });
+  });
+
   filter.addEventListener('change', draw);
   search.addEventListener('input', draw);
 
@@ -512,5 +567,6 @@
       say(status, 'Dragging isn’t available (the drag library didn’t load). Everything else works.', true);
     }
     load();
+    loadContacts();
   });
 })();

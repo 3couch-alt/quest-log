@@ -124,3 +124,5 @@
 .people button.attention span { background: var(--ember); color: #fff; opacity: 1; padding: 1px 7px; border-radius: 99px; }
 .people button.attention[aria-pressed="true"] span { background: #fff; color: var(--ember); }
 .orders .claim { background: var(--ember); border-color: var(--ember); color: #fff; }
+.orders select.remind { display: inline-block; width: auto; padding: 6px 8px; font-size: 13px; border: 1px solid var(--rule); background: #fff; }
+#contactBox, #addBox { margin-top: 12px; }

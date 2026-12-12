@@ -11,6 +11,7 @@
       { id: 's2', created_at: '2026-12-11T12:00:00Z', sold_on: '2026-12-11', item: 'Ornaments', quantity: 12, buyer_name: 'Done Deal',
         buyer_phone: null, print_hours: 5, paint_hours: null, grams: 100, roll_price: 13, roll_grams: 1000, price: 50,
         discount_pct: null, for_friend: false, request_id: 'r4' }],
+    shop_people: [{ person: 'jeremy', email: 'j@example.test' }, { person: 'chucky', email: null }, { person: 'yusiff', email: null }],
     print_requests: [
       { id: 'r1', created_at: '2026-12-06T12:00:00Z', name: 'Sample Person', email: 'sample@example.test', phone: '555-0100',
         category: 'masks', quantity: 2, item: 'Oni mask', details: '<img src=x onerror="window.PWNED=1">\nRed, please.',
@@ -60,6 +61,10 @@
     createClient: function () {
       return {
         from: query,
+        functions: { invoke: function (name, opts) {
+          window.LOG.push({ fn: name, body: opts.body });
+          return Promise.resolve(window.INVOKE_ERROR ? { data: null, error: { context: { json: function () { return Promise.resolve({ error: window.INVOKE_ERROR }); } } } } : { data: { ok: true }, error: null });
+        } },
         auth: {
           getSession: function () { return Promise.resolve({ data: { session: session } }); },
           signInWithPassword: function () { return Promise.resolve({ error: { message: 'stub' } }); },

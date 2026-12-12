@@ -62,6 +62,19 @@
     <p class="backup"><button class="btn line small" type="button" id="backupBtn">Download a backup (spreadsheet files)</button>
       <span class="muted">Do this once a month and keep the files somewhere other than this computer.</span></p>
 
+    <details id="contactBox">
+      <summary>Where reminders go</summary>
+      <form class="form" id="contactForm">
+        <p class="muted">The Remind button emails the person you pick. Put the address that pops up on their phone. Only shop members can see these.</p>
+        <div class="field-row three">
+          <div class="field"><label for="c_jeremy">Jeremy’s email</label><input id="c_jeremy" name="jeremy" type="email" maxlength="120" autocomplete="off"></div>
+          <div class="field"><label for="c_chucky">Chucky’s email</label><input id="c_chucky" name="chucky" type="email" maxlength="120" autocomplete="off"></div>
+          <div class="field"><label for="c_yusiff">Yusiff’s email</label><input id="c_yusiff" name="yusiff" type="email" maxlength="120" autocomplete="off"></div>
+        </div>
+        <button class="btn" type="submit">Save</button>
+      </form>
+    </details>
+
     <details id="addBox">
       <summary>Add an order you got another way</summary>
       <form class="form" id="orderForm">
