@@ -19,13 +19,37 @@
   var TYPES = [['', '—'], ['masks', 'Masks'], ['figures', 'Figures'], ['painted', 'Painted'], ['custom', 'Custom'],
     ['wall', 'Wall art'], ['home', 'Home'], ['decor', 'Decor'], ['props', 'Props'], ['other', 'Other']];
   var FINISHES = ['', 'Bare filament (any color)', 'Hand-painted', 'Not sure yet'];
+  // The table's columns, left to right. sort = the field to sort by (none if it can't be
+  // sorted); w = starting width in pixels, which anyone can drag wider or narrower.
   var HEAD = [
-    ['name', 'Customer', 'sticky'], ['assignee', 'Who'], ['order_no', 'No.'], ['item', 'Item'], ['finish', 'Paint?'], ['quantity', 'Qty'], ['priority', 'Priority'],
-    ['status', 'Status'], ['needed_by', 'Due'], ['quoted_price', 'Quoted'], ['quote_valid_until', 'Quote good until'],
-    ['paid_amount', 'Paid'], [null, 'Owed'], [null, 'Payment'], ['payment_method', 'Paid by'], ['paid_on', 'Paid on'],
-    ['created_at', 'Ordered'], ['phone', 'Phone'], ['email', 'Email'], ['model_link', 'Model link'],
-    ['category', 'Type'], [null, 'Notes', 'notes-col'], [null, '', 'actions-col']
+    { id: 'name', sort: 'name', label: 'Customer', cls: 'sticky', w: 120 },
+    { id: 'item', sort: 'item', label: 'Item', w: 170 },
+    { id: 'finish', sort: 'finish', label: 'Paint?', w: 150 },
+    { id: 'quantity', sort: 'quantity', label: 'Qty', w: 60 },
+    { id: 'needed_by', sort: 'needed_by', label: 'Due', w: 140 },
+    { id: 'assignee', sort: 'assignee', label: 'Who', w: 100 },
+    { id: 'status', sort: 'status', label: 'Status', w: 120 },
+    { id: 'priority', sort: 'priority', label: 'Priority', w: 100 },
+    { id: 'order_no', sort: 'order_no', label: 'No.', w: 90 },
+    { id: 'quoted_price', sort: 'quoted_price', label: 'Quoted', w: 90 },
+    { id: 'quote_valid_until', sort: 'quote_valid_until', label: 'Quote good until', w: 140 },
+    { id: 'paid_amount', sort: 'paid_amount', label: 'Paid', w: 90 },
+    { id: 'owed', label: 'Owed', w: 90 },
+    { id: 'payment', label: 'Payment', w: 100 },
+    { id: 'payment_method', sort: 'payment_method', label: 'Paid by', w: 100 },
+    { id: 'paid_on', sort: 'paid_on', label: 'Paid on', w: 140 },
+    { id: 'created_at', sort: 'created_at', label: 'Ordered', w: 140 },
+    { id: 'phone', sort: 'phone', label: 'Phone', w: 130 },
+    { id: 'email', sort: 'email', label: 'Email', w: 190 },
+    { id: 'model_link', sort: 'model_link', label: 'Model link', w: 170 },
+    { id: 'category', sort: 'category', label: 'Type', w: 110 },
+    { id: 'notes', label: 'Notes', cls: 'notes-col', w: 90 },
+    { id: 'actions', label: '', cls: 'actions-col', w: 330 }
   ];
+  var GRIP_W = 36;
+  var widths = {};
+  try { widths = JSON.parse(window.localStorage.getItem('jcyWidths') || '{}') || {}; } catch (e) { widths = {}; }
+  function width(c) { return Math.max(40, Number(widths[c.id]) || c.w); }
 
   var all = [];
   var person = 'all'; // all, unassigned, or one of PEOPLE
@@ -137,7 +161,7 @@
       }
       go();
     });
-    return el('td', {}, [node]);
+    return el('td', { class: 'c-' + key }, [node]);
   }
 
   function input(type, extra) {
@@ -241,10 +265,10 @@
 
     var grip = el('td', { class: 'grip', title: 'Drag to move', 'aria-label': 'Drag to move' }, [el('span', { text: '⠿' })]);
     var customer = editable(q, 'name', 'Customer', input('text', { maxlength: '80', required: '' }), PARSE.required);
-    customer.className = 'sticky';
-    var owed = el('td', { class: 'owed' });
-    var pay = el('td', {}, [el('span', { class: 'pay' })]);
-    var orderNo = el('td', { class: 'order-no', text: Order.orderLabel(q.order_no) });
+    customer.className = 'c-name sticky';
+    var owed = el('td', { class: 'owed c-owed' });
+    var pay = el('td', { class: 'c-payment' }, [el('span', { class: 'pay' })]);
+    var orderNo = el('td', { class: 'order-no c-order_no', text: Order.orderLabel(q.order_no) });
 
     var actions = el('td', { class: 'row-actions actions-col' }, [
       q.assignee ? null : el('button', {
@@ -262,32 +286,32 @@
       })
     ]);
 
-    var main = el('tr', {}, [
-      grip,
-      customer,
-      editable(q, 'assignee', 'Who', who, null),
-      orderNo,
-      editable(q, 'item', 'Item', input('text', { maxlength: '120' }), PARSE.text),
-      editable(q, 'finish', 'Paint or bare', finish, null),
-      editable(q, 'quantity', 'Quantity', input('number', { min: '1', max: '100', step: '1', inputmode: 'numeric' }), PARSE.quantity),
-      editable(q, 'priority', 'Priority', priority, null),
-      editable(q, 'status', 'Status', statusSelect, null),
-      editable(q, 'needed_by', 'Due date', input('date'), PARSE.date),
-      editable(q, 'quoted_price', 'Quoted price', input('number', { min: '0', step: '0.01', inputmode: 'decimal' }), PARSE.money),
-      editable(q, 'quote_valid_until', 'Quote good until', input('date'), PARSE.date),
-      editable(q, 'paid_amount', 'Paid so far', input('number', { min: '0', step: '0.01', inputmode: 'decimal' }), PARSE.paid),
-      owed,
-      pay,
-      editable(q, 'payment_method', 'Paid by', method, null),
-      editable(q, 'paid_on', 'Paid on', input('date'), PARSE.date),
-      editable(q, 'created_at', 'Date ordered', input('date'), PARSE.ordered),
-      editable(q, 'phone', 'Phone', input('tel', { maxlength: '30' }), PARSE.text),
-      editable(q, 'email', 'Email', input('email', { maxlength: '120' }), PARSE.text),
-      editable(q, 'model_link', 'Model link', input('url', { maxlength: '300', placeholder: 'https://…' }), PARSE.text),
-      editable(q, 'category', 'Type', type, null),
-      el('td', { class: 'notes-col' }, [toggle]),
-      actions
-    ]);
+    var cells = {
+      name: customer,
+      item: editable(q, 'item', 'Item', input('text', { maxlength: '120' }), PARSE.text),
+      finish: editable(q, 'finish', 'Paint or bare', finish, null),
+      quantity: editable(q, 'quantity', 'Quantity', input('number', { min: '1', max: '100', step: '1', inputmode: 'numeric' }), PARSE.quantity),
+      needed_by: editable(q, 'needed_by', 'Due date', input('date'), PARSE.date),
+      assignee: editable(q, 'assignee', 'Who', who, null),
+      status: editable(q, 'status', 'Status', statusSelect, null),
+      priority: editable(q, 'priority', 'Priority', priority, null),
+      order_no: orderNo,
+      quoted_price: editable(q, 'quoted_price', 'Quoted price', input('number', { min: '0', step: '0.01', inputmode: 'decimal' }), PARSE.money),
+      quote_valid_until: editable(q, 'quote_valid_until', 'Quote good until', input('date'), PARSE.date),
+      paid_amount: editable(q, 'paid_amount', 'Paid so far', input('number', { min: '0', step: '0.01', inputmode: 'decimal' }), PARSE.paid),
+      owed: owed,
+      payment: pay,
+      payment_method: editable(q, 'payment_method', 'Paid by', method, null),
+      paid_on: editable(q, 'paid_on', 'Paid on', input('date'), PARSE.date),
+      created_at: editable(q, 'created_at', 'Date ordered', input('date'), PARSE.ordered),
+      phone: editable(q, 'phone', 'Phone', input('tel', { maxlength: '30' }), PARSE.text),
+      email: editable(q, 'email', 'Email', input('email', { maxlength: '120' }), PARSE.text),
+      model_link: editable(q, 'model_link', 'Model link', input('url', { maxlength: '300', placeholder: 'https://…' }), PARSE.text),
+      category: editable(q, 'category', 'Type', type, null),
+      notes: el('td', { class: 'notes-col' }, [toggle]),
+      actions: actions
+    };
+    var main = el('tr', {}, [grip].concat(HEAD.map(function (c) { return cells[c.id]; })));
 
     var body = el('tbody', { 'data-id': q.id, 'data-priority': q.priority, 'data-status': q.status }, [main, notesRow]);
     return body;
@@ -330,33 +354,84 @@
     document.getElementById('totalOwed').textContent = Calc.money(Math.round(owed * 100) / 100);
   }
 
+  function tableWidth() {
+    return HEAD.reduce(function (sum, c) { return sum + width(c); }, GRIP_W);
+  }
+
+  // Drag the right edge of a header to make that column wider or narrower.
+  function resizer(c, col) {
+    var grab = el('span', { class: 'col-resize', title: 'Drag to resize', 'aria-hidden': 'true' });
+    grab.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var startX = e.clientX, start = width(c);
+      grab.setPointerCapture(e.pointerId);
+      grab.classList.add('active');
+      function move(ev) {
+        widths[c.id] = Math.max(40, Math.round(start + ev.clientX - startX));
+        col.style.width = widths[c.id] + 'px';
+        table.style.width = tableWidth() + 'px';
+      }
+      function up() {
+        grab.removeEventListener('pointermove', move);
+        grab.removeEventListener('pointerup', up);
+        grab.removeEventListener('pointercancel', up);
+        grab.classList.remove('active');
+        try { window.localStorage.setItem('jcyWidths', JSON.stringify(widths)); } catch (err) { /* ignore */ }
+      }
+      grab.addEventListener('pointermove', move);
+      grab.addEventListener('pointerup', up);
+      grab.addEventListener('pointercancel', up);
+    });
+    grab.addEventListener('click', function (e) { e.stopPropagation(); });
+    return grab;
+  }
+
   function drawHead() {
+    var cols = [el('col', { style: 'width:' + GRIP_W + 'px' })];
+    var byId = {};
+    HEAD.forEach(function (c) {
+      byId[c.id] = el('col', { style: 'width:' + width(c) + 'px' });
+      cols.push(byId[c.id]);
+    });
+    var group = table.querySelector('colgroup') || table.insertBefore(el('colgroup'), table.firstChild);
+    group.replaceChildren.apply(group, cols);
+    table.style.width = tableWidth() + 'px';
+
     var head = table.querySelector('thead');
     var tr = el('tr', {}, [el('th', { class: 'grip-head' }, [
       el('button', {
         class: 'sort', type: 'button', title: 'Back to my order', 'aria-label': 'Back to my order', text: '#',
         onclick: function () { sort = defaultSort(); draw(); }
       })
-    ])].concat(HEAD.map(function (h) {
-      var th = el('th', { scope: 'col', class: h[2] || '' });
-      if (!h[0]) {
-        th.textContent = h[1];
-        return th;
+    ])].concat(HEAD.map(function (c) {
+      var th = el('th', { scope: 'col', class: c.cls || '' });
+      if (!c.sort) {
+        th.appendChild(document.createTextNode(c.label));
+      } else {
+        var active = sort.key === c.sort;
+        th.setAttribute('aria-sort', active ? (sort.dir > 0 ? 'ascending' : 'descending') : 'none');
+        th.appendChild(el('button', {
+          class: 'sort', type: 'button',
+          text: c.label + (active ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''),
+          onclick: function () {
+            sort = sort.key === c.sort ? { key: c.sort, dir: -sort.dir } : { key: c.sort, dir: 1 };
+            draw();
+          }
+        }));
       }
-      var active = sort.key === h[0];
-      th.setAttribute('aria-sort', active ? (sort.dir > 0 ? 'ascending' : 'descending') : 'none');
-      th.appendChild(el('button', {
-        class: 'sort', type: 'button',
-        text: h[1] + (active ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''),
-        onclick: function () {
-          sort = sort.key === h[0] ? { key: h[0], dir: -sort.dir } : { key: h[0], dir: 1 };
-          draw();
-        }
-      }));
+      th.appendChild(resizer(c, byId[c.id]));
       return th;
     })));
     head.replaceChildren(tr);
   }
+
+  document.getElementById('resetWidths').addEventListener('click', function () {
+    widths = {};
+    try { window.localStorage.removeItem('jcyWidths'); } catch (e) { /* ignore */ }
+    drawHead();
+    say(status, 'Column sizes back to normal.');
+  });
 
   function drawPeople() {
     var open = all.filter(function (q) { return !q.completed_at && q.status !== 'canceled'; });
@@ -392,9 +467,9 @@
     if (sortable) sortable.option('disabled', !mine);
     note.hidden = isDefault();
     if (!isDefault()) {
-      var label = HEAD.filter(function (h) { return h[0] === sort.key; })[0];
+      var label = HEAD.filter(function (h) { return h.sort === sort.key; })[0];
       note.replaceChildren(
-        document.createTextNode('Sorted by ' + (label ? label[1].toLowerCase() : sort.key) + ', so dragging is off. '),
+        document.createTextNode('Sorted by ' + (label ? label.label.toLowerCase() : sort.key) + ', so dragging is off. '),
         el('button', {
           class: 'btn line small', type: 'button', text: 'Back to my order',
           onclick: function () { sort = defaultSort(); draw(); }
