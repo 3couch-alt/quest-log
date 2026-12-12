@@ -1,28 +1,31 @@
 /* ============================================
    JCY PRINTING LODGE: made-to-order 3D prints
    Plain CSS, no build step. Colors and fonts live in :root.
-   Look: a workshop catalog. Warm paper, black ink, one forge-orange
-   accent, square corners, monospaced labels like a spec sheet.
+   Look: the workshop itself. Gray-white like unpainted PLA, graphite
+   ink, and the nozzle orange from the logo's top layer, used sparingly.
+   Big headings carry fine horizontal layer lines, like a real print.
    ============================================ */
 
 /* Fonts (Archivo, IBM Plex Mono) are linked in each page's <head>, so they
    start downloading right away instead of after this file. */
 
 :root {
-  --paper: #f2eee5;
-  --paper-2: #e8e2d5;
-  --ink: #17140f;
-  --ink-2: #3a342b;
-  --muted: #6b6357;
-  --rule: #cfc6b5;
-  --ember: #d9481a;        /* fills, marks, hover */
-  --ember-text: #b13a0f;   /* orange text on paper (passes contrast) */
-  --on-ink: #f2eee5;
-  --on-ink-muted: #a9a094;
+  --paper: #e9eae6;        /* unpainted white PLA */
+  --paper-2: #dcded8;
+  --card: #f3f4f1;
+  --ink: #1e2022;          /* graphite */
+  --ink-2: #3a3e41;
+  --muted: #5d6266;
+  --rule: #c3c7c1;
+  --ember: #e04e14;        /* nozzle orange: fills, marks, hover */
+  --ember-text: #b03a0b;   /* orange text on paper (passes contrast) */
+  --on-ink: #e9eae6;
+  --on-ink-muted: #a2a7aa;
+  --layer: #44494d;        /* the lighter seam between print layers */
 
   --wrap: 1200px;
   --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; /* order codes in the shop office only */
 }
 
 * { box-sizing: border-box; }
@@ -45,6 +48,15 @@ a { color: inherit; }
 
 h1, h2, h3 { margin: 0; line-height: 1.02; font-weight: 800; letter-spacing: -0.01em; }
 h1 { font-size: clamp(40px, 6.4vw, 84px); font-stretch: 112%; text-transform: uppercase; }
+/* Layer lines: the heading looks printed, one thin layer at a time. */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  h1 {
+    background: repeating-linear-gradient(to bottom, var(--ink) 0 0.052em, var(--layer) 0.052em 0.066em);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
 h2 { font-size: clamp(28px, 3.6vw, 44px); font-stretch: 108%; text-transform: uppercase; }
 h3 { font-size: 18px; font-weight: 700; letter-spacing: 0; line-height: 1.25; }
 p { margin: 0 0 14px; }
@@ -55,7 +67,7 @@ p { margin: 0 0 14px; }
 .notice {
   background: var(--ink);
   color: var(--on-ink);
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 13px;
   text-align: center;
   padding: 8px 16px;
@@ -142,13 +154,11 @@ p { margin: 0 0 14px; }
   margin: 34px 0 0;
   padding: 14px 0 0;
   border-top: 1.5px solid var(--ink);
-  font-family: var(--mono);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font);
+  font-size: 15px;
   list-style: none;
 }
-.price-strip b { color: var(--ember-text); font-weight: 600; }
+.price-strip b { color: var(--ember-text); font-weight: 700; }
 .hero-photo { position: relative; border-left: 1.5px solid var(--ink); min-height: 520px; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -159,8 +169,8 @@ p { margin: 0 0 14px; }
   bottom: 16px;
   background: var(--paper);
   border: 1.5px solid var(--ink);
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--font);
+  font-size: 14px;
   line-height: 1.4;
   padding: 6px 10px;
 }
@@ -206,7 +216,7 @@ p { margin: 0 0 14px; }
   cursor: pointer;
 }
 .cats li:last-child a, .cats li:last-child button { border-right: 0; }
-.cats .n { font-family: var(--mono); font-size: 12px; color: var(--muted); font-weight: 400; }
+.cats .n { font-family: var(--font); font-size: 12px; color: var(--muted); font-weight: 400; }
 .cats a:hover, .cats button:hover { background: var(--paper-2); }
 .cats [aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
 .cats [aria-pressed="true"] .n { color: var(--on-ink-muted); }
@@ -225,22 +235,9 @@ p { margin: 0 0 14px; }
   aspect-ratio: 4 / 5;
   object-fit: cover;
   cursor: zoom-in;
-  transition: transform 0.35s ease;
-}
-.product .photo:hover img { transform: scale(1.03); }
-.sku {
-  position: absolute;
-  top: 0;
-  left: 0;
-  background: var(--paper);
-  border-right: 1.5px solid var(--ink);
-  border-bottom: 1.5px solid var(--ink);
-  font-family: var(--mono);
-  font-size: 12px;
-  padding: 3px 7px;
 }
 .product .info { padding-top: 12px; display: flex; flex-direction: column; flex: 1; }
-.product .spec { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+.product .spec { font-family: var(--font); font-size: 14px; color: var(--muted); margin: 4px 0 0; }
 .product .blurb { font-size: 15px; color: var(--ink-2); margin: 8px 0 0; }
 .product .buy {
   display: flex;
@@ -250,7 +247,7 @@ p { margin: 0 0 14px; }
   margin-top: auto;
   padding-top: 12px;
 }
-.price { font-family: var(--mono); font-size: 14px; font-weight: 600; color: var(--ember-text); }
+.price { font-family: var(--font); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ember-text); }
 .product .arrow-link { font-size: 14px; }
 
 /* ---------- Custom orders ---------- */
@@ -273,7 +270,7 @@ p { margin: 0 0 14px; }
 }
 .examples figcaption { font-size: 15px; padding-top: 10px; }
 .examples figcaption b { display: block; }
-.examples figcaption span { font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.examples figcaption span { font-family: var(--font); font-size: 14px; color: var(--muted); }
 
 /* ---------- Workbench (dark section) ---------- */
 .bench { background: var(--ink); color: var(--on-ink); }
@@ -284,7 +281,7 @@ p { margin: 0 0 14px; }
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border: 1.5px solid #4a4338;
+  border: 1.5px solid #45494c;
   cursor: zoom-in;
 }
 .bench figcaption { padding-top: 12px; color: var(--on-ink-muted); font-size: 15px; }
@@ -293,11 +290,9 @@ p { margin: 0 0 14px; }
   position: absolute;
   top: 12px;
   left: 12px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
   background: var(--ember);
   color: #fff;
   padding: 4px 8px;
@@ -314,11 +309,11 @@ p { margin: 0 0 14px; }
 /* ---------- Page header ---------- */
 .page-head { padding: 56px 0 30px; }
 .page-head p { font-size: 19px; color: var(--ink-2); max-width: 680px; margin-top: 18px; }
-.page-head .count { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+.page-head .count { font-family: var(--font); font-size: 14px; color: var(--muted); }
 
 .note {
-  font-family: var(--mono);
-  font-size: 13px;
+  font-family: var(--font);
+  font-size: 15px;
   color: var(--muted);
   border-left: 3px solid var(--ember);
   padding: 2px 0 2px 14px;
@@ -339,20 +334,18 @@ p { margin: 0 0 14px; }
 
 /* ---------- Order form ---------- */
 .order-layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: 48px; align-items: start; padding-bottom: 24px; }
-.form { border: 1.5px solid var(--ink); background: #f7f4ee; padding: 30px; }
+.form { border: 1.5px solid var(--ink); background: var(--card); padding: 30px; }
 .field { margin-bottom: 20px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .field-row.three { grid-template-columns: 1fr 1fr 1fr; }
 label {
   display: block;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 700;
   margin-bottom: 7px;
 }
-label .opt { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; }
+label .opt { color: var(--muted); font-weight: 400; }
 input, select, textarea {
   width: 100%;
   font: inherit;
@@ -365,7 +358,7 @@ input, select, textarea {
 }
 select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 18px) 52%, calc(100% - 13px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 34px; }
 textarea { resize: vertical; min-height: 140px; }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 3px rgba(217, 72, 26, 0.18); }
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--ember); box-shadow: 0 0 0 3px rgba(224, 78, 20, 0.18); }
 .hint { font-size: 14px; color: var(--muted); margin-top: 6px; }
 .honey { position: absolute; left: -9999px; }
 .form-status { margin: 14px 0 0; font-weight: 600; }
@@ -373,14 +366,14 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 .form-status.err { color: var(--ember-text); }
 
 .sheet { border: 1.5px solid var(--ink); margin-bottom: 22px; }
-.sheet h3 { font-size: 15px; font-family: var(--mono); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; padding: 12px 16px; border-bottom: 1.5px solid var(--ink); background: var(--paper-2); }
+.sheet h3 { font-size: 17px; font-family: var(--font); font-weight: 800; padding: 12px 16px; border-bottom: 1.5px solid var(--ink); background: var(--paper-2); }
 .sheet ul, .sheet ol { list-style: none; margin: 0; padding: 0; }
 .sheet li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--rule); font-size: 15px; }
 .sheet li:last-child { border-bottom: 0; }
 .sheet .price { white-space: nowrap; }
 .sheet .foot { padding: 12px 16px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--rule); margin: 0; }
 .sheet ol li { display: block; }
-.sheet ol li b { font-family: var(--mono); color: var(--ember-text); margin-right: 8px; }
+.sheet ol li b { font-family: var(--font); color: var(--ember-text); margin-right: 8px; }
 
 /* ---------- About ---------- */
 .about { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: start; padding-bottom: 24px; }
@@ -389,26 +382,26 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--e
 .about figure { margin: 0; }
 .about img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 1.5px solid var(--ink); cursor: zoom-in; }
 .about .photos figure + figure { margin-top: 24px; }
-.about figcaption { font-family: var(--mono); font-size: 12.5px; color: var(--muted); padding-top: 8px; }
+.about figcaption { font-family: var(--font); font-size: 14px; color: var(--muted); padding-top: 8px; }
 .list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--rule); }
 .list li { padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 17px; }
-.list li span { font-family: var(--mono); font-size: 13px; color: var(--ember-text); margin-left: 6px; }
+.list li span { font-family: var(--font); font-size: 15px; font-weight: 700; color: var(--ember-text); margin-left: 6px; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: var(--on-ink); padding: 48px 0 36px; }
 .site-footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
 .site-footer .logo { color: var(--on-ink); font-size: 19px; }
 .site-footer p { color: var(--on-ink-muted); font-size: 15px; margin-top: 12px; max-width: 360px; }
-.site-footer h4 { margin: 0 0 12px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-ink-muted); }
+.site-footer h4 { margin: 0 0 12px; font-family: var(--font); font-size: 16px; font-weight: 800; color: var(--on-ink); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
 .site-footer li { padding: 3px 0; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { color: #ff8a5c; }
-.site-footer .fine { grid-column: 1 / -1; border-top: 1px solid #3a342b; padding-top: 18px; font-family: var(--mono); font-size: 12px; color: var(--on-ink-muted); }
+.site-footer .fine { grid-column: 1 / -1; border-top: 1px solid #3a3e41; padding-top: 18px; font-family: var(--font); font-size: 14px; color: var(--on-ink-muted); }
 
 /* ---------- Lightbox (used by lightbox.js) ---------- */
 dialog.lightbox { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 94vh; overflow: auto; }
-dialog.lightbox::backdrop { background: rgba(23, 20, 15, 0.92); }
+dialog.lightbox::backdrop { background: rgba(30, 32, 34, 0.94); }
 .lightbox-img { width: 100%; height: auto; }
 .lightbox-close {
   position: fixed;

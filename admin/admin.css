@@ -18,7 +18,7 @@
 .tick { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; cursor: pointer; }
 .tick input { width: 20px; height: 20px; accent-color: var(--ember); }
 
-.entry { border: 1.5px solid var(--ink); background: #f7f4ee; padding: 16px 18px; margin-bottom: 14px; }
+.entry { border: 1.5px solid var(--ink); background: var(--card); padding: 16px 18px; margin-bottom: 14px; }
 .entry-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
 .entry-meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 6px 0 0; }
 .entry-body { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -51,7 +51,7 @@
 .office .wrap.wide { max-width: none; }
 .order-tools { display: grid; grid-template-columns: 240px minmax(0, 360px); gap: 18px; align-items: end; }
 .sort-note { font-family: var(--mono); font-size: 13px; margin: 0 0 12px; }
-.orders-wrap { overflow-x: auto; border: 1.5px solid var(--ink); margin-bottom: 28px; background: #f7f4ee; }
+.orders-wrap { overflow-x: auto; border: 1.5px solid var(--ink); margin-bottom: 28px; background: var(--card); }
 .orders { border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 14px; }
 .orders th, .orders td { padding: 0; border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule); vertical-align: middle; text-align: left; white-space: nowrap; }
 .orders th { overflow: hidden; text-overflow: ellipsis; }
@@ -68,7 +68,7 @@
 .orders .grip { width: 36px; min-width: 36px; text-align: center; cursor: grab; user-select: none; touch-action: none; font-size: 20px; color: var(--muted); position: sticky; left: 0; background: var(--paper-2); z-index: 2; border-left: 6px solid transparent; }
 .orders .grip:active { cursor: grabbing; }
 .orders .grip-head { left: 0; z-index: 4; padding: 8px; text-align: center; }
-.orders td.sticky, .orders th.sticky { position: sticky; left: 36px; background: #f7f4ee; z-index: 2; box-shadow: 2px 0 0 var(--rule); }
+.orders td.sticky, .orders th.sticky { position: sticky; left: 36px; background: var(--card); z-index: 2; box-shadow: 2px 0 0 var(--rule); }
 .orders th.sticky { background: var(--paper-2); z-index: 4; }
 .orders.locked .grip { cursor: not-allowed; opacity: .45; }
 .orders tbody.dragging { opacity: .5; }

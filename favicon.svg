@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!-- JCY Printing Lodge mark: blocky J C Y built from print layers,
-       top layer in forge orange -->
-  <rect width="64" height="64" fill="#17140f"/>
-  <g fill="#f2eee5">
+       top layer in nozzle orange -->
+  <rect width="64" height="64" fill="#1e2022"/>
+  <g fill="#e9eae6">
     <!-- J -->
     <rect x="13" y="23" width="6" height="23"/>
     <rect x="4" y="41" width="15" height="5"/>
@@ -16,7 +16,7 @@
     <rect x="47" y="30" width="10" height="5"/>
     <rect x="49" y="30" width="6" height="16"/>
   </g>
-  <g fill="#d9481a">
+  <g fill="#e04e14">
     <rect x="4" y="18" width="16" height="5"/>
     <rect x="24" y="18" width="16" height="5"/>
     <rect x="44" y="18" width="16" height="5"/>

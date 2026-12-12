@@ -15,12 +15,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="notice">Now taking orders · masks <span data-price="masks">from $40</span>, figures <span data-price="figures">from $20</span> · <a href="order.html">Request a print</a></div>
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html"><img src="favicon.svg" alt=""><span>JCY Printing Lodge</span></a>
@@ -38,13 +37,12 @@
     <section class="page-head">
       <h1>All prints</h1>
       <p>Everything we've made so far, newest first. See something you like? Hit "Request one" and we'll quote you one in your color, painted or bare. Click a photo to see it full size.</p>
-      <span class="count">31 prints · prices are starting points</span>
+      <span class="count">31 prints, prices are starting points</span>
     </section>
 
     <!-- To add a print: save the photo as images/print-<name>.jpg (about
          900px on the long edge; 4:5 portrait crops best), then copy an
-         <article class="product"> block to the top of the list and bump the
-         "No." number. data-cat and data-price must be one of: masks,
+         <article class="product"> block to the top of the list. data-cat and data-price must be one of: masks,
          figures, painted, custom, wall, home, decor, props. Update the count
          on that category's button too. -->
     <ul class="cats" role="group" aria-label="Filter by category">
@@ -59,379 +57,348 @@
       <li><button type="button" data-filter="props" aria-pressed="false">Props <span class="n">1</span></button></li>
     </ul>
 
-    <p class="note">The anime and game characters are fan pieces, shown as examples of what we can print and paint. For your own order, we're happy to print a model you've bought or a design you bring me.</p>
+    <p class="note">The anime and game characters are fan pieces, shown as examples of what we can print and paint. For your own order, we're happy to print a model you've bought or a design you bring us.</p>
 
     <div class="products" id="gallery">
       <article class="product" data-cat="decor">
         <div class="photo">
           <img class="zoomable" src="images/print-tree-ornaments.jpg" alt="Christmas tree with warm lights and blue ribbon, hung with round 3D-printed ornaments reading LabCorp of Columbia 2026 in blue and tan" loading="lazy">
-          <span class="sku">No. 032</span>
         </div>
         <div class="info">
           <h3>Christmas tree ornaments</h3>
-          <p class="spec">Blue and tan · custom text</p>
+          <p class="spec">Blue and tan, custom text</p>
           <p class="blurb">The 3D-printed LabCorp ornaments, up on the tree.</p>
-          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Christmas+tree+ornaments&amp;cat=decor">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Christmas+tree+ornaments&amp;cat=decor">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="painted">
         <div class="photo">
           <img class="zoomable" src="images/print-batman-joker.jpg" alt="Hand-painted 3D-printed bust split down the middle: Batman in a black cowl and gray suit on the left, the Joker with green hair, white face, red grin and purple suit on the right, on a black round base" loading="lazy">
-          <span class="sku">No. 031</span>
         </div>
         <div class="info">
           <h3>Batman / Joker bust</h3>
-          <p class="spec">Hand-painted · split-face bust</p>
+          <p class="spec">Hand-painted, split-face bust</p>
           <p class="blurb">Half Batman, half Joker, split right down the middle. Every line on the grin and the suit is painted by hand.</p>
-          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Batman+%2F+Joker+bust&amp;cat=painted">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Batman+%2F+Joker+bust&amp;cat=painted">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="painted">
         <div class="photo">
           <img class="zoomable" src="images/print-south-park.jpg" alt="Hand-painted 3D-printed Kyle, Kenny and Stan from South Park on a table, with acrylic paints, brushes and an unpainted white Cartman behind them" loading="lazy">
-          <span class="sku">No. 030</span>
         </div>
         <div class="info">
           <h3>South Park crew</h3>
-          <p class="spec">Hand-painted · Kyle, Kenny and Stan</p>
+          <p class="spec">Hand-painted, Kyle, Kenny and Stan</p>
           <p class="blurb">Printed bare and painted by us, straight off the paint table. Cartman's still waiting his turn in the back.</p>
-          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=South+Park+crew&amp;cat=painted">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=South+Park+crew&amp;cat=painted">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="home">
         <div class="photo">
           <img class="zoomable" src="images/print-controller-stand.jpg" alt="Green 3D-printed controller stand with an open, organic lattice shape, holding a yellow Xbox controller on a desk" loading="lazy">
-          <span class="sku">No. 029</span>
         </div>
         <div class="info">
           <h3>Xbox controller stand</h3>
-          <p class="spec">Green · custom painted</p>
+          <p class="spec">Green, custom painted</p>
           <p class="blurb">An open lattice stand that holds an Xbox controller upright, custom painted green.</p>
-          <div class="buy"><span class="price" data-price="home">from $15</span><a class="arrow-link" href="order.html?item=Xbox+controller+stand&amp;cat=home">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="home">from $15</span><a class="arrow-link" href="order.html?item=Xbox+controller+stand&amp;cat=home">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="decor">
         <div class="photo">
           <img class="zoomable" src="images/print-company-ornament.jpg" alt="Round blue and white 3D-printed Christmas ornament with raised white snowflakes, a company name and the year 2026, held in a hand" loading="lazy">
-          <span class="sku">No. 028</span>
         </div>
         <div class="info">
           <h3>Company Christmas ornament</h3>
-          <p class="spec">Blue and white · custom text</p>
+          <p class="spec">Blue and white, custom text</p>
           <p class="blurb">A Christmas ornament made for a company, with their name, the year and snowflakes in raised white.</p>
-          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Company+Christmas+ornament&amp;cat=decor">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Company+Christmas+ornament&amp;cat=decor">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="custom">
         <div class="photo">
           <img class="zoomable" src="images/print-throne-dogs.jpg" alt="Two hand-painted 3D-printed dogs in gold crowns on red and gold thrones: a white dog with pink ears and a brown chihuahua with white markings, on a gold oval base" loading="lazy">
-          <span class="sku">No. 027</span>
         </div>
         <div class="info">
           <h3>Throne dogs</h3>
-          <p class="spec">Hand-painted · custom pet piece</p>
+          <p class="spec">Hand-painted, custom pet piece</p>
           <p class="blurb">A custom print of someone's two dogs, crowned and sitting on their own thrones. Painted by hand.</p>
-          <div class="buy"><span class="price" data-price="custom">from $50</span><a class="arrow-link" href="order.html?item=Throne+dogs&amp;cat=custom">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="custom">from $50</span><a class="arrow-link" href="order.html?item=Throne+dogs&amp;cat=custom">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="home">
         <div class="photo">
           <img class="zoomable" src="images/print-bathroom-shelf.jpg" alt="White 3D-printed wall shelf with three cups holding deodorant, toothpaste and moisturizer above a sink" loading="lazy">
-          <span class="sku">No. 026</span>
         </div>
         <div class="info">
           <h3>Bathroom shelf</h3>
-          <p class="spec">White · three cups, slotted rail</p>
-          <p class="blurb">Not glamorous, but it gets used every single day.</p>
-          <div class="buy"><span class="price" data-price="home">from $15</span><a class="arrow-link" href="order.html?item=Bathroom+shelf&amp;cat=home">Request one →</a></div>
+          <p class="spec">White, three cups, slotted rail</p>
+          <p class="blurb">Holds the toothpaste, deodorant and lotion above the sink.</p>
+          <div class="buy"><span class="price" data-price="home">from $15</span><a class="arrow-link" href="order.html?item=Bathroom+shelf&amp;cat=home">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="home">
         <div class="photo">
           <img class="zoomable" src="images/print-hex-pegboard.jpg" alt="Three hexagon pegboards in white, black and blue on a wall, holding an iFixit kit, two game controllers and headphones" loading="lazy">
-          <span class="sku">No. 025</span>
         </div>
         <div class="info">
           <h3>Hex pegboard wall</h3>
           <p class="spec">White, black and blue panels</p>
           <p class="blurb">Controllers, headphones and the iFixit kit, all off the desk and on the wall.</p>
-          <div class="buy"><span class="price" data-price="home">from $15</span><a class="arrow-link" href="order.html?item=Hex+pegboard+wall&amp;cat=home">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="home">from $15</span><a class="arrow-link" href="order.html?item=Hex+pegboard+wall&amp;cat=home">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="wall">
         <div class="photo">
           <img class="zoomable" src="images/print-rick.jpg" alt="Blue 3D-printed line-art wall piece of Rick from Rick and Morty in a frame, holding a flask and flipping the bird" loading="lazy">
-          <span class="sku">No. 024</span>
         </div>
         <div class="info">
           <h3>Rick</h3>
-          <p class="spec">Blue · wall-mount line art</p>
+          <p class="spec">Blue, wall-mount line art</p>
           <p class="blurb">One continuous blue line, and the attitude came through just fine.</p>
-          <div class="buy"><span class="price" data-price="wall">from $20</span><a class="arrow-link" href="order.html?item=Rick&amp;cat=wall">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="wall">from $20</span><a class="arrow-link" href="order.html?item=Rick&amp;cat=wall">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="custom">
         <div class="photo">
           <img class="zoomable" src="images/print-anniversary.jpg" alt="Hand holding a tan 3D-printed figurine of a person in glasses with both hands raised, on a base that reads HAPPY ANNIVERSARY" loading="lazy">
-          <span class="sku">No. 023</span>
         </div>
         <div class="info">
           <h3>Anniversary figure</h3>
-          <p class="spec">Tan · custom text on the base</p>
+          <p class="spec">Tan, custom text on the base</p>
           <p class="blurb">Made as an anniversary gift. Hands up, big grin.</p>
-          <div class="buy"><span class="price" data-price="custom">from $50</span><a class="arrow-link" href="order.html?item=Anniversary+figure&amp;cat=custom">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="custom">from $50</span><a class="arrow-link" href="order.html?item=Anniversary+figure&amp;cat=custom">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="custom">
         <div class="photo">
           <img class="zoomable" src="images/print-nugget.jpg" alt="White 3D-printed statue of a scruffy sitting dog with floppy ears and a collar, on a round base reading Nugget" loading="lazy">
-          <span class="sku">No. 022</span>
         </div>
         <div class="info">
           <h3>Nugget</h3>
-          <p class="spec">White · name plate on the base</p>
+          <p class="spec">White, name plate on the base</p>
           <p class="blurb">A custom dog statue. Every bit of fur came out.</p>
-          <div class="buy"><span class="price" data-price="custom">from $50</span><a class="arrow-link" href="order.html?item=Nugget&amp;cat=custom">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="custom">from $50</span><a class="arrow-link" href="order.html?item=Nugget&amp;cat=custom">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="painted">
         <div class="photo">
           <img class="zoomable" src="images/print-billy.jpg" alt="Painted 3D-printed Billy from Deadlock, horned and skull-faced, in a black leather jacket and yellow shirt, aiming a pistol" loading="lazy">
-          <span class="sku">No. 021</span>
         </div>
         <div class="info">
           <h3>Billy</h3>
           <p class="spec">Hand-painted</p>
           <p class="blurb">From Deadlock. Ziggs is in the back, watching his six.</p>
-          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Billy&amp;cat=painted">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Billy&amp;cat=painted">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="decor">
         <div class="photo">
           <img class="zoomable" src="images/print-pochita-bank.jpg" alt="Hand holding an orange 3D-printed Pochita coin bank with big black-and-white eyes and a coin slot in its head" loading="lazy">
-          <span class="sku">No. 020</span>
         </div>
         <div class="info">
           <h3>Pochita coin bank</h3>
-          <p class="spec">Orange · coin slot in the head</p>
+          <p class="spec">Orange, coin slot in the head</p>
           <p class="blurb">The chainsaw devil himself. Feed him through the slot in his head.</p>
-          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Pochita+coin+bank&amp;cat=decor">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Pochita+coin+bank&amp;cat=decor">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="painted">
         <div class="photo">
           <img class="zoomable" src="images/print-chainsaw-man.jpg" alt="3D-printed Chainsaw Man figure painted glossy black with red splatter, with chainsaw blades on its head and arms" loading="lazy">
-          <span class="sku">No. 019</span>
         </div>
         <div class="info">
           <h3>Chainsaw Man</h3>
-          <p class="spec">Hand-painted · black and red</p>
+          <p class="spec">Hand-painted, black and red</p>
           <p class="blurb">Black base coat, red everywhere else. The paper towel took almost as much paint as he did.</p>
-          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Chainsaw+Man&amp;cat=painted">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Chainsaw+Man&amp;cat=painted">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="props">
         <div class="photo">
           <img class="zoomable" src="images/print-draco.jpg" alt="Black 3D-printed Draco-style prop pistol with a curved magazine, lying on a wooden surface" loading="lazy">
-          <span class="sku">No. 018</span>
         </div>
         <div class="info">
           <h3>Draco</h3>
-          <p class="spec">Black · modular</p>
+          <p class="spec">Black, modular</p>
           <p class="blurb">Fully modular.</p>
-          <div class="buy"><span class="price" data-price="props">from $120</span><a class="arrow-link" href="order.html?item=Draco&amp;cat=props">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="props">from $120</span><a class="arrow-link" href="order.html?item=Draco&amp;cat=props">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="masks">
         <div class="photo">
           <img class="zoomable" src="images/print-my-mask.jpg" alt="Person wearing a brown 3D-printed wooden-looking mask with a studded center strip" loading="lazy">
-          <span class="sku">No. 017</span>
         </div>
         <div class="info">
           <h3>Studded mask</h3>
-          <p class="spec">Wood-look brown · wearable</p>
+          <p class="spec">Wood-look brown, wearable</p>
           <p class="blurb">Jeremy's own mask, with a studded strip down the middle.</p>
-          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Studded+mask&amp;cat=masks">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Studded+mask&amp;cat=masks">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="figures">
         <div class="photo">
           <img class="zoomable" src="images/print-skeleton-agumon.jpg" alt="Small black 3D-printed Skeleton Agumon standing on a wooden railing" loading="lazy">
-          <span class="sku">No. 016</span>
         </div>
         <div class="info">
           <h3>Skeleton Agumon</h3>
           <p class="spec">Black</p>
           <p class="blurb">Skeleton Agumon from Digimon, in black.</p>
-          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Skeleton+Agumon&amp;cat=figures">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Skeleton+Agumon&amp;cat=figures">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="decor">
         <div class="photo">
           <img class="zoomable" src="images/print-pumpkin-skeleton.jpg" alt="Red-orange 3D-printed jack-o&#x27;-lantern on a dark skeleton body holding a bowl, next to a blue Stitch head" loading="lazy">
-          <span class="sku">No. 015</span>
         </div>
         <div class="info">
           <h3>Pumpkin skeleton &amp; Stitch</h3>
           <p class="spec">Orange and black, blue Stitch</p>
           <p class="blurb">An angry jack-o'-lantern skeleton with a candy bowl, and a Stitch head with teeth.</p>
-          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Pumpkin+skeleton+%26+Stitch&amp;cat=decor">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Pumpkin+skeleton+%26+Stitch&amp;cat=decor">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="masks">
         <div class="photo">
           <img class="zoomable" src="images/print-leonardo-mask.jpg" alt="Green 3D-printed Leonardo mask with a blue cloth bandana, white teeth and mesh in the eye openings" loading="lazy">
-          <span class="sku">No. 014</span>
         </div>
         <div class="info">
           <h3>Leonardo</h3>
-          <p class="spec">Green · cloth bandana, mesh eyes</p>
+          <p class="spec">Green, cloth bandana, mesh eyes</p>
           <p class="blurb">Leo from the Ninja Turtles, with big white teeth. Cowabunga.</p>
-          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Leonardo&amp;cat=masks">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Leonardo&amp;cat=masks">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="masks">
         <div class="photo">
           <img class="zoomable" src="images/print-gold-mask.jpg" alt="Hand holding a gold 3D-printed mask with a spiked crest, cut-out eyes and slotted teeth" loading="lazy">
-          <span class="sku">No. 013</span>
         </div>
         <div class="info">
           <h3>Gold mask</h3>
-          <p class="spec">Gold · special request</p>
+          <p class="spec">Gold, special request</p>
           <p class="blurb">A Skyrim mask, printed in gold for a special request.</p>
-          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Gold+mask&amp;cat=masks">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Gold+mask&amp;cat=masks">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="decor">
         <div class="photo">
           <img class="zoomable" src="images/print-melting-skull.jpg" alt="Hand holding a red 3D-printed skull that melts into a puddle at its base" loading="lazy">
-          <span class="sku">No. 012</span>
         </div>
         <div class="info">
           <h3>Melting skull</h3>
           <p class="spec">Red</p>
           <p class="blurb">A skull slowly turning into a puddle of itself. Tiny teeth and all.</p>
-          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Melting+skull&amp;cat=decor">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Melting+skull&amp;cat=decor">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="decor">
         <div class="photo">
           <img class="zoomable" src="images/print-skull-pumpkin-black.jpg" alt="Black 3D-printed pumpkin made of stacked skulls with a ribbed stem" loading="lazy">
-          <span class="sku">No. 011</span>
         </div>
         <div class="info">
           <h3>Skull pumpkin, black</h3>
           <p class="spec">Black</p>
           <p class="blurb">Same skulls, way more menacing.</p>
-          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Skull+pumpkin%2C+black&amp;cat=decor">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Skull+pumpkin%2C+black&amp;cat=decor">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="decor">
         <div class="photo">
           <img class="zoomable" src="images/print-skull-pumpkin-red.jpg" alt="Hand holding a red 3D-printed pumpkin made of stacked skulls, with the printer visible behind it" loading="lazy">
-          <span class="sku">No. 010</span>
         </div>
         <div class="info">
           <h3>Skull pumpkin</h3>
           <p class="spec">Red</p>
           <p class="blurb">A pumpkin made entirely of skulls, with the printer sitting right behind it.</p>
-          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Skull+pumpkin&amp;cat=decor">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Skull+pumpkin&amp;cat=decor">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="masks">
         <div class="photo">
           <img class="zoomable" src="images/print-pumpkin-mask.jpg" alt="Hand holding a red-orange 3D-printed pumpkin skull mask with a ribbed top, open eye holes and slotted teeth" loading="lazy">
-          <span class="sku">No. 009</span>
         </div>
         <div class="info">
           <h3>Pumpkin skull mask</h3>
           <p class="spec">Red-orange</p>
-          <p class="blurb">Pumpkin on top, skull underneath. Zero subtlety.</p>
-          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Pumpkin+skull+mask&amp;cat=masks">Request one →</a></div>
+          <p class="blurb">Pumpkin on top, skull underneath.</p>
+          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Pumpkin+skull+mask&amp;cat=masks">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="figures">
         <div class="photo">
           <img class="zoomable" src="images/print-snoopy.jpg" alt="Tiny white and black 3D-printed Snoopy held in front of a car steering wheel" loading="lazy">
-          <span class="sku">No. 008</span>
         </div>
         <div class="info">
           <h3>Snoopy</h3>
-          <p class="spec">White and black · palm-sized</p>
+          <p class="spec">White and black, palm-sized</p>
           <p class="blurb">Small enough to ride along on the dashboard.</p>
-          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Snoopy&amp;cat=figures">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Snoopy&amp;cat=figures">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="figures">
         <div class="photo">
           <img class="zoomable" src="images/print-ryuk.jpg" alt="Black 3D-printed figure of Ryuk from Death Note with wings spread, crouched on a pedestal" loading="lazy">
-          <span class="sku">No. 007</span>
         </div>
         <div class="info">
           <h3>Ryuk</h3>
           <p class="spec">Black</p>
           <p class="blurb">Spiky everything. Haven't left him an apple yet.</p>
-          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Ryuk&amp;cat=figures">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Ryuk&amp;cat=figures">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="masks">
         <div class="photo">
           <img class="zoomable" src="images/print-oni-mask.jpg" alt="Person wearing a gray 3D-printed oni mask with tusks, fangs and carved swirl patterns" loading="lazy">
-          <span class="sku">No. 006</span>
         </div>
         <div class="info">
           <h3>Oni mask</h3>
-          <p class="spec">Gray · wearable</p>
+          <p class="spec">Gray, wearable</p>
           <p class="blurb">Fits a real face, as demonstrated. The detail on this thing is ridiculous.</p>
-          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Oni+mask&amp;cat=masks">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="masks">from $40</span><a class="arrow-link" href="order.html?item=Oni+mask&amp;cat=masks">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="figures">
         <div class="photo">
           <img class="zoomable" src="images/print-nico-robin.jpg" alt="White 3D-printed figure of Nico Robin from One Piece on a round base" loading="lazy" style="object-position: 50% 62%;">
-          <span class="sku">No. 005</span>
         </div>
         <div class="info">
           <h3>Nico Robin</h3>
           <p class="spec">White</p>
           <p class="blurb">Third Straw Hat to make it onto the shelf.</p>
-          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Nico+Robin&amp;cat=figures">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Nico+Robin&amp;cat=figures">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="figures">
         <div class="photo">
           <img class="zoomable" src="images/print-brook.jpg" alt="Black 3D-printed figure of Brook from One Piece playing guitar, next to a gray motorcycle" loading="lazy">
-          <span class="sku">No. 004</span>
         </div>
         <div class="info">
           <h3>Brook</h3>
           <p class="spec">Black and gray</p>
           <p class="blurb">Brook on guitar, with a motorcycle and a straw hat. Yohoho.</p>
-          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Brook&amp;cat=figures">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Brook&amp;cat=figures">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="painted">
         <div class="photo">
           <img class="zoomable" src="images/print-ziggs.jpg" alt="Hand-painted 3D-printed Ziggs figure holding a red bomb, with red goggles and armor" loading="lazy">
-          <span class="sku">No. 003</span>
         </div>
         <div class="info">
           <h3>Ziggs</h3>
           <p class="spec">Hand-painted</p>
           <p class="blurb">The first figure Jeremy ever painted. The bomb is red, the grin is terrifying.</p>
-          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Ziggs&amp;cat=painted">Request one →</a></div>
+          <div class="buy"><span class="price" data-price="painted">from $45</span><a class="arrow-link" href="order.html?item=Ziggs&amp;cat=painted">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="figures">
         <div class="photo">
           <img class="zoomable" src="images/print-chopper.jpg" alt="White 3D-printed figure of Chopper from One Piece dual-wielding two flintlock pistols" loading="lazy">
-          <span class="sku">No. 001</span>
         </div>
         <div class="info">
           <h3>Chopper</h3>
           <p class="spec">White</p>
-          <p class="blurb">Made Chopper with some choppers. Two flintlocks, zero chill.</p>
-          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Chopper&amp;cat=figures">Request one →</a></div>
+          <p class="blurb">Made Chopper with some choppers: two flintlock pistols.</p>
+          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Chopper&amp;cat=figures">Request one</a></div>
         </div>
       </article>
     </div>
@@ -448,8 +415,8 @@
         </div>
         <div class="info">
           <h3>Jack-o&#x27;-lantern</h3>
-          <p class="spec">Black · printed by Yusiff</p>
-          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Jack-o%27-lantern+%28Yusiff%29&amp;cat=decor">Request one →</a></div>
+          <p class="spec">Black, printed by Yusiff</p>
+          <div class="buy"><span class="price" data-price="decor">from $20</span><a class="arrow-link" href="order.html?item=Jack-o%27-lantern+%28Yusiff%29&amp;cat=decor">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="figures">
@@ -459,8 +426,8 @@
         </div>
         <div class="info">
           <h3>Ornate cat</h3>
-          <p class="spec">Tan · printed by Yusiff</p>
-          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Ornate+cat+%28Yusiff%29&amp;cat=figures">Request one →</a></div>
+          <p class="spec">Tan, printed by Yusiff</p>
+          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Ornate+cat+%28Yusiff%29&amp;cat=figures">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="figures">
@@ -470,8 +437,8 @@
         </div>
         <div class="info">
           <h3>Pointy-eared figure</h3>
-          <p class="spec">Tan · printed by Yusiff</p>
-          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Pointy-eared+figure+%28Yusiff%29&amp;cat=figures">Request one →</a></div>
+          <p class="spec">Tan, printed by Yusiff</p>
+          <div class="buy"><span class="price" data-price="figures">from $20</span><a class="arrow-link" href="order.html?item=Pointy-eared+figure+%28Yusiff%29&amp;cat=figures">Request one</a></div>
         </div>
       </article>
       <article class="product" data-cat="wall">
@@ -481,8 +448,8 @@
         </div>
         <div class="info">
           <h3>Spider-Man plaque</h3>
-          <p class="spec">Black and white · wall plaque · printed by Yusiff</p>
-          <div class="buy"><span class="price" data-price="wall">from $20</span><a class="arrow-link" href="order.html?item=Spider-Man+plaque+%28Yusiff%29&amp;cat=wall">Request one →</a></div>
+          <p class="spec">Black and white, wall plaque, printed by Yusiff</p>
+          <div class="buy"><span class="price" data-price="wall">from $20</span><a class="arrow-link" href="order.html?item=Spider-Man+plaque+%28Yusiff%29&amp;cat=wall">Request one</a></div>
         </div>
       </article>
       </div>
