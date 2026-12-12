@@ -8,16 +8,20 @@
   var empty = document.getElementById('empty');
   var form = document.getElementById('orderForm');
 
-  var STATUSES = ['new', 'quoted', 'printing', 'ready', 'paid'];
+  var STATUSES = [['new', 'New'], ['quoted', 'Quoted'], ['approved', 'Approved'], ['printing', 'Printing'],
+    ['ready', 'Ready'], ['waiting', 'Waiting on customer'], ['hold', 'On hold'], ['canceled', 'Canceled']];
+  var PAY_LABEL = { none: 'No quote', unpaid: 'Unpaid', partial: 'Part paid', paid: 'Paid', over: 'Overpaid' };
+  var METHODS = ['', 'Cash', 'Venmo', 'Zelle', 'Card', 'Check', 'Other'];
   var PRIORITIES = [['high', 'High'], ['medium', 'Medium'], ['low', 'Low']];
   var TYPES = [['', '—'], ['masks', 'Masks'], ['figures', 'Figures'], ['painted', 'Painted'], ['custom', 'Custom'],
     ['wall', 'Wall art'], ['home', 'Home'], ['decor', 'Decor'], ['props', 'Props'], ['other', 'Other']];
   var FINISHES = ['', 'Bare filament (any color)', 'Hand-painted', 'Not sure yet'];
   var HEAD = [
-    ['name', 'Customer', 'sticky'], ['item', 'Item'], ['quantity', 'Qty'], ['priority', 'Priority'],
-    ['status', 'Status'], ['needed_by', 'Due'], ['quoted_price', 'Quoted'], ['paid_amount', 'Paid'],
-    [null, 'Owed'], ['created_at', 'Ordered'], ['phone', 'Phone'], ['email', 'Email'],
-    ['category', 'Type'], ['finish', 'Finish'], [null, 'Notes'], [null, '']
+    ['name', 'Customer', 'sticky'], ['order_no', 'No.'], ['item', 'Item'], ['quantity', 'Qty'], ['priority', 'Priority'],
+    ['status', 'Status'], ['needed_by', 'Due'], ['quoted_price', 'Quoted'], ['quote_valid_until', 'Quote good until'],
+    ['paid_amount', 'Paid'], [null, 'Owed'], [null, 'Payment'], ['payment_method', 'Paid by'], ['paid_on', 'Paid on'],
+    ['created_at', 'Ordered'], ['phone', 'Phone'], ['email', 'Email'], ['model_link', 'Model link'],
+    ['category', 'Type'], ['finish', 'Finish'], [null, 'Notes', 'notes-col'], [null, '', 'actions-col']
   ];
 
   var all = [];
@@ -33,6 +37,8 @@
     for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
     return null;
   }
+
+  function today() { return localDate(new Date().toISOString()); }
 
   function localDate(iso) {
     var d = new Date(iso);
@@ -102,10 +108,24 @@
         say(status, 'That value isn’t allowed for ' + label.toLowerCase() + '.', true);
         return back();
       }
-      save(q, key, value, back).then(function (ok) {
-        if (ok && key === 'priority') node.closest('tbody').setAttribute('data-priority', value);
-        if (ok && key === 'status') draw();
-      });
+      var go = function () {
+        save(q, key, value, back).then(function (ok) {
+          if (ok && key === 'priority') node.closest('tbody').setAttribute('data-priority', value);
+          if (ok && key === 'status') draw();
+        });
+      };
+      // A job that is stuck needs a reason written down, or it gets forgotten.
+      if (key === 'status' && (value === 'waiting' || value === 'hold') && !(q.details || '').trim()) {
+        var why = window.prompt(value === 'waiting'
+          ? 'What are you waiting on, and who is chasing it?'
+          : 'Why is this on hold?');
+        if (why === null || why.trim() === '') {
+          say(status, 'Add a reason first, so it doesn’t get forgotten.', true);
+          return back();
+        }
+        return save(q, 'details', why.trim().slice(0, 3000), back).then(function (ok) { if (ok) go(); else back(); });
+      }
+      go();
     });
     return el('td', {}, [node]);
   }
@@ -129,6 +149,20 @@
     cell.textContent = owedText(q);
     cell.className = 'owed' + (owed !== null && owed < 0 ? ' loss' : '');
     cell.title = owed !== null && owed < 0 ? 'Paid more than quoted' : '';
+    var pay = Order.payment(q.quoted_price, q.paid_amount);
+    var badge = body.querySelector('.pay');
+    badge.textContent = PAY_LABEL[pay];
+    badge.className = 'pay pay-' + pay;
+    body.setAttribute('data-payment', pay);
+    body.setAttribute('data-due', closed(q) ? 'none' : Order.dueState(q.needed_by, today()));
+    body.setAttribute('data-quote', quoteExpired(q) ? 'expired' : 'ok');
+  }
+
+  function closed(q) { return q.status === 'canceled' || q.status === 'done'; }
+
+  // A quote the customer never answered, past its date.
+  function quoteExpired(q) {
+    return !!q.quote_valid_until && (q.status === 'quoted' || q.status === 'new') && q.quote_valid_until < today();
   }
 
   // ---- one order = one <tbody> (the row, plus a hidden notes row) -------
@@ -137,7 +171,8 @@
     var priority = el('select', { class: 'priority' }, options(PRIORITIES));
     var type = el('select', {}, options(TYPES, q.category));
     var finish = el('select', {}, options(FINISHES, q.finish));
-    var statusSelect = el('select', {}, STATUSES.map(function (s) { return el('option', { value: s, text: s }); }));
+    var statusSelect = el('select', {}, options(STATUSES, q.status));
+    var method = el('select', {}, options(METHODS, q.payment_method));
     var notes = el('textarea', { maxlength: '3000', rows: '3', 'aria-label': 'Notes for ' + q.name });
     notes.value = q.details || '';
     notes.addEventListener('change', function () {
@@ -160,8 +195,10 @@
     var customer = editable(q, 'name', 'Customer', input('text', { maxlength: '80', required: '' }), PARSE.required);
     customer.className = 'sticky';
     var owed = el('td', { class: 'owed' });
+    var pay = el('td', {}, [el('span', { class: 'pay' })]);
+    var orderNo = el('td', { class: 'order-no', text: Order.orderLabel(q.order_no) });
 
-    var actions = el('td', { class: 'row-actions' }, [
+    var actions = el('td', { class: 'row-actions actions-col' }, [
       el('a', {
         class: 'btn small', href: 'sales.html?request=' + encodeURIComponent(q.id), text: 'Complete',
         title: 'Opens the sale form with this order filled in'
@@ -175,20 +212,26 @@
     var main = el('tr', {}, [
       grip,
       customer,
+      orderNo,
       editable(q, 'item', 'Item', input('text', { maxlength: '120' }), PARSE.text),
       editable(q, 'quantity', 'Quantity', input('number', { min: '1', max: '100', step: '1', inputmode: 'numeric' }), PARSE.quantity),
       editable(q, 'priority', 'Priority', priority, null),
       editable(q, 'status', 'Status', statusSelect, null),
       editable(q, 'needed_by', 'Due date', input('date'), PARSE.date),
       editable(q, 'quoted_price', 'Quoted price', input('number', { min: '0', step: '0.01', inputmode: 'decimal' }), PARSE.money),
+      editable(q, 'quote_valid_until', 'Quote good until', input('date'), PARSE.date),
       editable(q, 'paid_amount', 'Paid so far', input('number', { min: '0', step: '0.01', inputmode: 'decimal' }), PARSE.paid),
       owed,
+      pay,
+      editable(q, 'payment_method', 'Paid by', method, null),
+      editable(q, 'paid_on', 'Paid on', input('date'), PARSE.date),
       editable(q, 'created_at', 'Date ordered', input('date'), PARSE.ordered),
       editable(q, 'phone', 'Phone', input('tel', { maxlength: '30' }), PARSE.text),
       editable(q, 'email', 'Email', input('email', { maxlength: '120' }), PARSE.text),
+      editable(q, 'model_link', 'Model link', input('url', { maxlength: '300', placeholder: 'https://…' }), PARSE.text),
       editable(q, 'category', 'Type', type, null),
       editable(q, 'finish', 'Finish', finish, null),
-      el('td', {}, [toggle]),
+      el('td', { class: 'notes-col' }, [toggle]),
       actions
     ]);
 
@@ -203,11 +246,14 @@
     var text = search.value.trim().toLowerCase();
     var rows = all.filter(function (q) {
       if (q.completed_at) return false;
-      return want === 'all' || q.status === want;
+      if (want === 'all') return q.status !== 'canceled';
+      if (want === 'owed') return !closed(q) && ['unpaid', 'partial'].indexOf(Order.payment(q.quoted_price, q.paid_amount)) !== -1;
+      if (want === 'soon') return !closed(q) && ['late', 'soon'].indexOf(Order.dueState(q.needed_by, today())) !== -1;
+      return q.status === want;
     });
     if (text) {
       rows = rows.filter(function (q) {
-        return [q.name, q.item, q.phone, q.email, q.details].join(' ').toLowerCase().indexOf(text) !== -1;
+        return [q.name, q.item, q.phone, q.email, q.details, Order.orderLabel(q.order_no)].join(' ').toLowerCase().indexOf(text) !== -1;
       });
     }
     return Order.sortRows(rows, sort.key, sort.dir);
@@ -216,6 +262,7 @@
   function totals(rows) {
     var quoted = 0, paid = 0, owed = 0;
     rows.forEach(function (q) {
+      if (q.status === 'canceled') return;
       if (q.quoted_price !== null && q.quoted_price !== undefined) quoted += Number(q.quoted_price);
       paid += Number(q.paid_amount) || 0;
       var o = Order.owed(q.quoted_price, q.paid_amount);
@@ -359,6 +406,28 @@
       say(status, 'Order added at the top.');
       load();
     });
+  });
+
+  // Two spreadsheet files: every order (finished ones too) and every sale.
+  function download(name, rows) {
+    var blob = new Blob(['\ufeff' + Order.toCsv(rows)], { type: 'text/csv;charset=utf-8' });
+    var a = el('a', { href: URL.createObjectURL(blob), download: name });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  document.getElementById('backupBtn').addEventListener('click', function () {
+    var stamp = today();
+    Promise.all([db.from('print_requests').select('*').order('order_no'), db.from('sales').select('*').order('sold_on')])
+      .then(function (r) {
+        var failed = r[0].error || r[1].error;
+        if (failed) return say(status, failed.message, true);
+        if (r[0].data.length) download('jcy-orders-' + stamp + '.csv', r[0].data);
+        if (r[1].data.length) setTimeout(function () { download('jcy-sales-' + stamp + '.csv', r[1].data); }, 400);
+        say(status, 'Backup downloaded. Keep a copy somewhere other than this computer.');
+      });
   });
 
   filter.addEventListener('change', draw);

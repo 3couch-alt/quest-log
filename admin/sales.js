@@ -4,7 +4,7 @@
   var list = document.getElementById('list');
   var status = document.getElementById('status');
   var fields = ['item', 'quantity', 'sold_on', 'buyer_name', 'buyer_phone', 'print_hours',
-    'paint_hours', 'price', 'discount_pct', 'grams', 'roll_price', 'roll_grams'];
+    'paint_hours', 'price', 'discount_pct', 'grams', 'roll_price', 'roll_grams', 'payment_method'];
   var editing = null;      // id of the sale being edited
   var fromRequest = null;  // id of the request this sale came from
   var lastRollPrice = '';
@@ -158,6 +158,7 @@
       input('buyer_name').value = r.data.name;
       input('buyer_phone').value = r.data.phone || '';
       if (r.data.quoted_price !== null) input('price').value = r.data.quoted_price;
+      input('payment_method').value = r.data.payment_method || '';
       document.getElementById('cancelBtn').hidden = false;
       preview();
       say(status, 'Filled in from ' + r.data.name + '’s order. Check the price and save.');
@@ -189,8 +190,8 @@
       clearForm();
       load();
       if (!requestId) return;
-      db.from('print_requests').update({ status: 'paid', completed_at: new Date().toISOString() }).eq('id', requestId).then(function (u) {
-        if (u.error) say(status, 'Sale saved, but the request wasn’t marked paid.', true);
+      db.from('print_requests').update({ status: 'done', completed_at: new Date().toISOString() }).eq('id', requestId).then(function (u) {
+        if (u.error) say(status, 'Sale saved, but the order wasn’t marked finished.', true);
       });
     });
   });

@@ -465,3 +465,6 @@ dialog.lightbox::backdrop { background: rgba(23, 20, 15, 0.92); }
   .field-row.three { grid-template-columns: 1fr; }
   .form { padding: 20px; }
 }
+
+.form .tick { display: flex; align-items: flex-start; gap: 10px; margin: 18px 0 6px; cursor: pointer; }
+.form .tick input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--ember); }

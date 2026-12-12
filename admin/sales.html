@@ -45,6 +45,14 @@
       </div>
 
       <div class="field-row">
+        <div class="field"><label for="payment_method">Paid by <span class="opt">(optional)</span></label>
+          <select id="payment_method" name="payment_method">
+            <option value="">—</option><option>Cash</option><option>Venmo</option><option>Zelle</option><option>Card</option><option>Check</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-row">
         <label class="tick"><input id="for_friend" name="for_friend" type="checkbox"> For a friend</label>
         <div class="field"><label for="discount_pct">Discount % <span class="opt">(optional, 1 to 100)</span></label><input id="discount_pct" name="discount_pct" type="number" min="1" max="100" step="1" inputmode="numeric"></div>
       </div>

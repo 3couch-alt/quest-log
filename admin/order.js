@@ -35,7 +35,7 @@
   }
 
   var NUMERIC = { sort_order: 1, quoted_price: 1, paid_amount: 1, quantity: 1 };
-  var STATUS_ORDER = ['new', 'quoted', 'printing', 'ready', 'paid'];
+  var STATUS_ORDER = ['new', 'quoted', 'approved', 'printing', 'ready', 'waiting', 'hold', 'done', 'canceled'];
 
   function value(row, key) {
     var v = row[key];
@@ -62,7 +62,52 @@
       .map(function (x) { return x.row; });
   }
 
-  var api = { between: between, tooClose: tooClose, renumber: renumber, owed: owed, rank: rank, sortRows: sortRows };
+  // none = no quote yet; paid / over = covered / paid more than quoted.
+  function payment(quoted, paid) {
+    var q = num(quoted);
+    if (q === null) return 'none';
+    var due = Math.round(q * 100), got = Math.round((num(paid) || 0) * 100);
+    if (got > due) return 'over';
+    if (got === due) return 'paid';
+    return got === 0 ? 'unpaid' : 'partial';
+  }
+
+  // Whole days from one YYYY-MM-DD date to another (negative if it is earlier).
+  function daysFrom(from, to) {
+    function t(d) { var p = d.split('-'); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+    return Math.round((t(to) - t(from)) / 86400000);
+  }
+
+  // late = past due, soon = due within 7 days (today counts), later, or none.
+  function dueState(due, today) {
+    if (!due) return 'none';
+    var days = daysFrom(today, due);
+    return days < 0 ? 'late' : days <= 7 ? 'soon' : 'later';
+  }
+
+  function orderLabel(n) {
+    if (n === null || n === undefined || n === '') return '';
+    return 'JCY-' + String(n).padStart(3, '0');
+  }
+
+  // Spreadsheet text for a backup file. A cell starting with = + - @ would be run as a
+  // formula when opened, so text like that gets a leading apostrophe (numbers are left alone).
+  function toCsv(rows) {
+    if (!rows.length) return '';
+    var cols = Object.keys(rows[0]);
+    function cell(v) {
+      if (v === null || v === undefined) return '';
+      var text = String(v);
+      if (typeof v === 'string' && /^[=+\-@\t\r]/.test(text)) text = "'" + text;
+      return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
+    }
+    return [cols.join(',')].concat(rows.map(function (r) {
+      return cols.map(function (c) { return cell(r[c]); }).join(',');
+    })).join('\r\n');
+  }
+
+  var api = { between: between, tooClose: tooClose, renumber: renumber, owed: owed, rank: rank, sortRows: sortRows,
+    payment: payment, daysFrom: daysFrom, dueState: dueState, orderLabel: orderLabel, toCsv: toCsv };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Order = api;
 })(this);

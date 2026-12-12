@@ -34,7 +34,7 @@
   <div class="wrap">
     <section class="page-head">
       <h1>Request a print</h1>
-      <p>Tell us what you want and we'll email you back with a price and a timeline. Nothing gets printed, and you don't pay anything, until you say go.</p>
+      <p>Tell us what you want and we'll email you back with a price and a timeline. You get an exact price first, and nothing gets printed until you say go.</p>
     </section>
 
     <div class="order-layout">
@@ -96,6 +96,12 @@
           <textarea id="details" name="details" required maxlength="3000" placeholder="Size, colors, painted or bare, anything it needs to fit. For a custom mask, include your face measurements if you have them. Links to a model or reference photos help a lot."></textarea>
         </div>
 
+        <div class="field">
+          <label for="model_link">Link to the model <span class="opt">(optional)</span></label>
+          <input id="model_link" name="model_link" type="url" maxlength="300" placeholder="https://…">
+          <div class="hint">If you found it on MakerWorld, Printables or similar, paste the link.</div>
+        </div>
+
         <div class="field-row">
           <div class="field">
             <label for="finish">Finish</label>
@@ -110,6 +116,9 @@
             <input id="needed_by" name="needed_by" type="date">
           </div>
         </div>
+
+        <label class="tick"><input type="checkbox" name="rights" value="yes" required> I made this design, bought it, or it is free to print, and it's for my own use.</label>
+        <p class="hint">We don't print weapons or anything illegal. <a href="terms.html">How orders work</a></p>
 
         <button class="btn" type="submit" id="submitBtn">Send request</button>
         <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
@@ -168,6 +177,7 @@
       <ul>
         <li><a href="order.html">Request a print</a></li>
         <li><a href="about.html">About</a></li>
+        <li><a href="terms.html">How orders work</a></li>
         <li><a href="mailto:selloutcubicle@gmail.com?subject=JCY%20Printing%20Lodge">selloutcubicle@gmail.com</a></li>
       </ul>
     </div>
@@ -236,7 +246,8 @@
         item: data.item || null,
         details: data.details,
         finish: data.finish,
-        needed_by: data.needed_by || null
+        needed_by: data.needed_by || null,
+        model_link: data.model_link || null
       }
     ).then(function (r) { return r.ok; }).catch(function () { return false; });
 

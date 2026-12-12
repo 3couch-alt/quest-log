@@ -58,8 +58,46 @@ test('sortRows sorts text without caring about case and numbers as numbers', () 
 });
 
 test('sortRows sorts status by the order work moves through, quantity as a number', () => {
-  const rows = [{ id: 1, status: 'paid' }, { id: 2, status: 'new' }, { id: 3, status: 'printing' }];
-  assert.deepStrictEqual(Order.sortRows(rows, 'status', 1).map(r => r.id), [2, 3, 1]);
+  const rows = [{ id: 1, status: 'ready' }, { id: 2, status: 'new' }, { id: 3, status: 'printing' }, { id: 4, status: 'canceled' }];
+  assert.deepStrictEqual(Order.sortRows(rows, 'status', 1).map(r => r.id), [2, 3, 1, 4]);
   const qty = [{ id: 1, quantity: 10 }, { id: 2, quantity: 2 }];
   assert.deepStrictEqual(Order.sortRows(qty, 'quantity', 1).map(r => r.id), [2, 1]);
+});
+
+test('payment badge is worked out from quoted and paid, not from the work status', () => {
+  assert.strictEqual(Order.payment(null, 0), 'none');
+  assert.strictEqual(Order.payment('', 20), 'none');
+  assert.strictEqual(Order.payment(60, 0), 'unpaid');
+  assert.strictEqual(Order.payment(60, 20), 'partial');
+  assert.strictEqual(Order.payment(60, 60), 'paid');
+  assert.strictEqual(Order.payment(60, 75), 'over');
+  assert.strictEqual(Order.payment('19.99', '19.99'), 'paid');
+  assert.strictEqual(Order.payment(0, 0), 'paid');
+});
+
+test('dueState: overdue, soon (within 7 days), later, none', () => {
+  assert.strictEqual(Order.dueState('2026-12-11', '2026-12-12'), 'late');
+  assert.strictEqual(Order.dueState('2026-12-12', '2026-12-12'), 'soon');
+  assert.strictEqual(Order.dueState('2026-12-19', '2026-12-12'), 'soon');
+  assert.strictEqual(Order.dueState('2026-12-20', '2026-12-12'), 'later');
+  assert.strictEqual(Order.dueState(null, '2026-12-12'), 'none');
+  assert.strictEqual(Order.dueState('', '2026-12-12'), 'none');
+});
+
+test('daysFrom counts whole days between two dates, across a month end', () => {
+  assert.strictEqual(Order.daysFrom('2026-12-12', '2026-12-31'), 19);
+  assert.strictEqual(Order.daysFrom('2026-12-31', '2027-01-01'), 1);
+  assert.strictEqual(Order.daysFrom('2026-12-12', '2026-12-10'), -2);
+});
+
+test('orderLabel pads the order number', () => {
+  assert.strictEqual(Order.orderLabel(7), 'JCY-007');
+  assert.strictEqual(Order.orderLabel(1234), 'JCY-1234');
+  assert.strictEqual(Order.orderLabel(null), '');
+});
+
+test('csv quotes commas, quotes and newlines, and defuses spreadsheet formulas', () => {
+  const out = Order.toCsv([{ a: 'x,y', b: 'say "hi"', c: 'line\nbreak', d: null }, { a: '=SUM(1)', b: '+1', c: '-2', d: 5 }]);
+  assert.strictEqual(out, 'a,b,c,d\r\n"x,y","say ""hi""","line\nbreak",\r\n\'=SUM(1),\'+1,\'-2,5');
+  assert.strictEqual(Order.toCsv([]), '');
 });

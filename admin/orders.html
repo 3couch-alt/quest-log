@@ -27,11 +27,16 @@
         <label for="filter">Status</label>
         <select id="filter">
           <option value="all">All</option>
+          <option value="soon">Due within 7 days (or late)</option>
+          <option value="owed">Still owes money</option>
           <option value="new">New</option>
           <option value="quoted">Quoted</option>
+          <option value="approved">Approved</option>
           <option value="printing">Printing</option>
           <option value="ready">Ready</option>
-          <option value="paid">Paid</option>
+          <option value="waiting">Waiting on customer</option>
+          <option value="hold">On hold</option>
+          <option value="canceled">Canceled</option>
         </select>
       </div>
       <div class="field">
@@ -48,6 +53,9 @@
       </table>
     </div>
     <p class="muted" id="empty" hidden></p>
+
+    <p class="backup"><button class="btn line small" type="button" id="backupBtn">Download a backup (spreadsheet files)</button>
+      <span class="muted">Do this once a month and keep the files somewhere other than this computer.</span></p>
 
     <details id="addBox">
       <summary>Add an order you got another way</summary>
