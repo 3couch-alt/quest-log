@@ -20,11 +20,11 @@
     ['wall', 'Wall art'], ['home', 'Home'], ['decor', 'Decor'], ['props', 'Props'], ['other', 'Other']];
   var FINISHES = ['', 'Bare filament (any color)', 'Hand-painted', 'Not sure yet'];
   var HEAD = [
-    ['name', 'Customer', 'sticky'], ['assignee', 'Who'], ['order_no', 'No.'], ['item', 'Item'], ['quantity', 'Qty'], ['priority', 'Priority'],
+    ['name', 'Customer', 'sticky'], ['assignee', 'Who'], ['order_no', 'No.'], ['item', 'Item'], ['finish', 'Paint?'], ['quantity', 'Qty'], ['priority', 'Priority'],
     ['status', 'Status'], ['needed_by', 'Due'], ['quoted_price', 'Quoted'], ['quote_valid_until', 'Quote good until'],
     ['paid_amount', 'Paid'], [null, 'Owed'], [null, 'Payment'], ['payment_method', 'Paid by'], ['paid_on', 'Paid on'],
     ['created_at', 'Ordered'], ['phone', 'Phone'], ['email', 'Email'], ['model_link', 'Model link'],
-    ['category', 'Type'], ['finish', 'Finish'], [null, 'Notes', 'notes-col'], [null, '', 'actions-col']
+    ['category', 'Type'], [null, 'Notes', 'notes-col'], [null, '', 'actions-col']
   ];
 
   var all = [];
@@ -164,8 +164,16 @@
     badge.textContent = PAY_LABEL[pay];
     badge.className = 'pay pay-' + pay;
     body.setAttribute('data-payment', pay);
+    body.setAttribute('data-paint', paintKind(q));
     body.setAttribute('data-due', closed(q) ? 'none' : Order.dueState(q.needed_by, today()));
     body.setAttribute('data-quote', quoteExpired(q) ? 'expired' : 'ok');
+  }
+
+  // painted, bare, unsure, or '' when nobody said
+  function paintKind(q) {
+    if (q.finish === 'Hand-painted') return 'painted';
+    if (q.finish === 'Not sure yet') return 'unsure';
+    return q.finish ? 'bare' : '';
   }
 
   function closed(q) { return q.status === 'canceled' || q.status === 'done'; }
@@ -241,6 +249,7 @@
       editable(q, 'assignee', 'Who', who, null),
       orderNo,
       editable(q, 'item', 'Item', input('text', { maxlength: '120' }), PARSE.text),
+      editable(q, 'finish', 'Paint or bare', finish, null),
       editable(q, 'quantity', 'Quantity', input('number', { min: '1', max: '100', step: '1', inputmode: 'numeric' }), PARSE.quantity),
       editable(q, 'priority', 'Priority', priority, null),
       editable(q, 'status', 'Status', statusSelect, null),
@@ -257,7 +266,6 @@
       editable(q, 'email', 'Email', input('email', { maxlength: '120' }), PARSE.text),
       editable(q, 'model_link', 'Model link', input('url', { maxlength: '300', placeholder: 'https://…' }), PARSE.text),
       editable(q, 'category', 'Type', type, null),
-      editable(q, 'finish', 'Finish', finish, null),
       el('td', { class: 'notes-col' }, [toggle]),
       actions
     ]);
@@ -275,6 +283,7 @@
       if (q.completed_at) return false;
       if (person === 'unassigned' ? q.assignee : (person !== 'all' && q.assignee !== person)) return false;
       if (want === 'all') return q.status !== 'canceled';
+      if (want === 'paint') return paintKind(q) === 'painted';
       if (want === 'owed') return !closed(q) && ['unpaid', 'partial'].indexOf(Order.payment(q.quoted_price, q.paid_amount)) !== -1;
       if (want === 'soon') return !closed(q) && ['late', 'soon'].indexOf(Order.dueState(q.needed_by, today())) !== -1;
       return q.status === want;
