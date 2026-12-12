@@ -125,7 +125,8 @@
 .people button.attention span { background: var(--ember); color: #fff; opacity: 1; padding: 1px 7px; border-radius: 99px; }
 .people button.attention[aria-pressed="true"] span { background: #fff; color: var(--ember); }
 .orders .claim { background: var(--ember); border-color: var(--ember); color: #fff; }
-.orders select.remind { display: inline-block; width: auto; padding: 6px 8px; font-size: 13px; border: 1px solid var(--rule); background: #fff; }
+.orders .remind-me { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; white-space: nowrap; cursor: pointer; }
+.orders .remind-me input { width: 16px; height: 16px; accent-color: var(--ember); }
 #contactBox, #addBox { margin-top: 12px; }
 .orders tbody[data-paint="painted"] td:nth-child(6) select { background: #e9d4f0; color: #4b1a63; font-weight: 600; }
 .orders tbody[data-paint="bare"] td:nth-child(6) select { background: #e3e7dc; }

@@ -185,14 +185,33 @@
 
   // ---- one order = one <tbody> (the row, plus a hidden notes row) -------
 
-  function remindPicker(q) {
-    var pick = el('select', { class: 'remind', 'aria-label': 'Remind someone about the order from ' + q.name },
-      options([['', 'Remind…']].concat(PEOPLE.map(function (p) { return [p[0], p[0] === me ? p[1] + ' (me)' : p[1]]; }))));
-    pick.addEventListener('change', function () {
-      var to = pick.value;
-      if (to) remind(q, to, function () { pick.value = ''; });
+  // "Remind me": the daily job emails whoever ticked it when the order is
+  // 5, 10, 15... days from its due date.
+  function remindBox(q) {
+    var box = el('input', { type: 'checkbox' });
+    var list = q.reminders || [];
+    box.checked = !!me && list.indexOf(me) !== -1;
+    var others = list.filter(function (p) { return p !== me; }).map(function (p) {
+      return PEOPLE.filter(function (x) { return x[0] === p; })[0][1];
     });
-    return pick;
+    var label = el('label', {
+      class: 'remind-me',
+      title: 'Email me every 5 days before it’s due' + (others.length ? ' (also on for ' + others.join(', ') + ')' : '')
+    }, [box, document.createTextNode(' Remind me')]);
+    box.addEventListener('change', function () {
+      if (!me) {
+        box.checked = false;
+        say(status, 'Pick who you are first (the “I’m” box above).', true);
+        return meSelect.focus();
+      }
+      var now = (q.reminders || []).filter(function (p) { return p !== me; });
+      if (box.checked) now.push(me);
+      save(q, 'reminders', now, function () { box.checked = !box.checked; }).then(function (ok) {
+        if (ok && box.checked && !q.needed_by) say(status, 'Reminder on, but this order has no due date yet, so nothing will be sent until you add one.');
+        else if (ok) say(status, box.checked ? 'You’ll get an email every 5 days before it’s due.' : 'Reminder off.');
+      });
+    });
+    return label;
   }
 
   function row(q) {
@@ -236,7 +255,7 @@
         class: 'btn small line', href: 'sales.html?request=' + encodeURIComponent(q.id), text: 'Complete',
         title: 'Opens the sale form with this order filled in'
       }),
-      remindPicker(q),
+      remindBox(q),
       el('button', {
         class: 'btn line small', type: 'button', text: 'Delete',
         onclick: function () { remove(q); }
@@ -393,23 +412,6 @@
       if (r.error) return say(status, r.error.message, true);
       all = r.data;
       draw();
-    });
-  }
-
-  // Email a teammate about an order. The sending happens on the server (the "remind"
-  // function), so no email key ever sits in this page.
-  function remind(q, to, back) {
-    var name = PEOPLE.filter(function (p) { return p[0] === to; })[0][1];
-    var note = window.prompt('Remind ' + name + ' about ' + (Order.orderLabel(q.order_no) || 'this order') + '. Add a note? (optional)');
-    if (note === null) return back();
-    say(status, 'Sending…');
-    db.functions.invoke('remind', { body: { request_id: q.id, to: to, from: me || null, note: note } }).then(function (r) {
-      back();
-      if (r.error) {
-        var detail = r.error.context && r.error.context.json ? r.error.context.json().catch(function () { return null; }) : Promise.resolve(null);
-        return detail.then(function (j) { say(status, (j && j.error) || 'Couldn’t send the reminder.', true); });
-      }
-      say(status, 'Reminder emailed to ' + name + '.');
     });
   }
 
