@@ -8,6 +8,7 @@
   var empty = document.getElementById('empty');
   var form = document.getElementById('orderForm');
   var people = document.getElementById('people');
+  var meSelect = document.getElementById('me');
 
   var STATUSES = [['new', 'New'], ['quoted', 'Quoted'], ['approved', 'Approved'], ['printing', 'Printing'],
     ['ready', 'Ready'], ['waiting', 'Waiting on customer'], ['hold', 'On hold'], ['canceled', 'Canceled']];
@@ -28,8 +29,11 @@
 
   var all = [];
   var person = 'all'; // all, unassigned, or one of PEOPLE
+  var me = '';        // which of the three is using this device
   var saved = null;
   try { saved = window.localStorage.getItem('jcyPerson'); } catch (e) { /* private mode: no memory, fine */ }
+  try { me = window.localStorage.getItem('jcyMe') || ''; } catch (e) { /* ignore */ }
+  if (!PEOPLE.some(function (p) { return p[0] === me; })) me = '';
   if (saved && (saved === 'unassigned' || PEOPLE.some(function (p) { return p[0] === saved; }))) person = saved;
   var sort = defaultSort();
   var sortable = null;
@@ -206,8 +210,12 @@
     var orderNo = el('td', { class: 'order-no', text: Order.orderLabel(q.order_no) });
 
     var actions = el('td', { class: 'row-actions actions-col' }, [
+      q.assignee ? null : el('button', {
+        class: 'btn small claim', type: 'button', text: 'Claim', title: 'Put this on your list',
+        onclick: function () { claim(q); }
+      }),
       el('a', {
-        class: 'btn small', href: 'sales.html?request=' + encodeURIComponent(q.id), text: 'Complete',
+        class: 'btn small line', href: 'sales.html?request=' + encodeURIComponent(q.id), text: 'Complete',
         title: 'Opens the sale form with this order filled in'
       }),
       el('button', {
@@ -318,7 +326,10 @@
       var n = open.filter(function (q) {
         return t[0] === 'all' || (t[0] === 'unassigned' ? !q.assignee : q.assignee === t[0]);
       }).length;
-      var b = el('button', { type: 'button', 'aria-pressed': String(person === t[0]) }, [
+      var b = el('button', {
+        type: 'button', 'aria-pressed': String(person === t[0]),
+        class: t[0] === 'unassigned' && n > 0 ? 'attention' : ''
+      }, [
         document.createTextNode(t[1]), el('span', { text: String(n) })
       ]);
       b.addEventListener('click', function () {
@@ -361,6 +372,25 @@
     return db.from('print_requests').select('*').order('sort_order', { ascending: true }).then(function (r) {
       if (r.error) return say(status, r.error.message, true);
       all = r.data;
+      draw();
+    });
+  }
+
+  // Take an unclaimed order. The update only goes through if nobody has claimed it yet,
+  // so two people pressing Claim at once can't both get it.
+  function claim(q) {
+    if (!me) {
+      say(status, 'Pick who you are first (the “I’m” box above), then press Claim.', true);
+      return meSelect.focus();
+    }
+    db.from('print_requests').update({ assignee: me }).eq('id', q.id).is('assignee', null).select('id').then(function (r) {
+      if (r.error) return say(status, r.error.message, true);
+      if (!r.data || r.data.length === 0) {
+        say(status, 'Someone else just claimed that one.', true);
+        return load();
+      }
+      q.assignee = me;
+      say(status, 'Claimed. It’s on ' + PEOPLE.filter(function (p) { return p[0] === me; })[0][1] + '’s list now.');
       draw();
     });
   }
@@ -465,6 +495,12 @@
 
   fillSelect('category', TYPES);
   fillSelect('finish', FINISHES);
+  meSelect.replaceChildren.apply(meSelect, options([['', 'Pick…']].concat(PEOPLE), me));
+  meSelect.value = me;
+  meSelect.addEventListener('change', function () {
+    me = meSelect.value;
+    try { window.localStorage.setItem('jcyMe', me); } catch (e) { /* ignore */ }
+  });
   fillSelect('assignee', [['', 'Whoever’s open tab']].concat(PEOPLE));
 
   Shop.requireMember('orders.html').then(function () {

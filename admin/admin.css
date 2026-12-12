@@ -116,3 +116,11 @@
 .people button { font: inherit; font-weight: 600; padding: 9px 16px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
 .people button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .people button span { font-family: var(--mono); font-size: 12px; font-weight: 400; margin-left: 6px; opacity: .75; }
+.people-bar { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: flex-end; justify-content: space-between; margin: 0 0 18px; }
+.people-bar .people { margin: 0; }
+.people-bar .me { display: flex; align-items: center; gap: 10px; margin: 0; }
+.people-bar .me label { margin: 0; }
+.people-bar .me select { width: auto; min-width: 120px; }
+.people button.attention span { background: var(--ember); color: #fff; opacity: 1; padding: 1px 7px; border-radius: 99px; }
+.people button.attention[aria-pressed="true"] span { background: #fff; color: var(--ember); }
+.orders .claim { background: var(--ember); border-color: var(--ember); color: #fff; }

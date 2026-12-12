@@ -29,11 +29,12 @@
   window.LOG = [];
 
   function query(table) {
-    var op = 'select', payload, id, single = false;
+    var op = 'select', payload, id, single = false, nullCol = null, touched = null;
     var q = {
       select: function () { return q; },
       order: function () { return q; },
       eq: function (col, v) { id = v; return q; },
+      is: function (col) { nullCol = col; return q; },
       maybeSingle: function () { single = true; return q; },
       insert: function (row) { op = 'insert'; payload = row; return q; },
       update: function (row) { op = 'update'; payload = row; return q; },
@@ -42,9 +43,12 @@
         var rows = data[table];
         if (op !== 'select') window.LOG.push({ table: table, op: op, row: payload, id: id });
         if (op === 'insert') rows.unshift(Object.assign({ id: 'new' + rows.length, created_at: new Date().toISOString(), status: 'new', priority: 'medium', paid_amount: 0, completed_at: null, sort_order: -Date.now() / 1000, request_id: null }, payload));
-        if (op === 'update') rows.forEach(function (r) { if (r.id === id) Object.assign(r, payload); });
+        if (op === 'update') {
+          touched = rows.filter(function (r) { return r.id === id && (!nullCol || r[nullCol] === null || r[nullCol] === undefined); });
+          touched.forEach(function (r) { Object.assign(r, payload); });
+        }
         if (op === 'delete') data[table] = rows.filter(function (r) { return r.id !== id; });
-        var found = id && op === 'select' ? data[table].filter(function (r) { return r.id === id; }) : data[table];
+        var found = touched ? touched : id && op === 'select' ? data[table].filter(function (r) { return r.id === id; }) : data[table];
         return Promise.resolve({ data: single ? found[0] || null : found.slice(), error: null }).then(ok, bad);
       }
     };
