@@ -112,6 +112,15 @@
     </details>
   </div>
 </main>
+
+<dialog id="photoViewer" class="photo-viewer" aria-labelledby="photoTitle">
+  <div class="photo-head">
+    <h2 id="photoTitle">Photos</h2>
+    <button class="btn small line" type="button" id="photoClose">Close</button>
+  </div>
+  <p class="muted">Tap a photo to open it full size.</p>
+  <div class="photo-grid" id="photoGrid"></div>
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <script src="../shop-config.js"></script>

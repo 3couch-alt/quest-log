@@ -15,7 +15,7 @@
     print_requests: [
       { id: 'r1', created_at: '2026-12-06T12:00:00Z', name: 'Sample Person', email: 'sample@example.test', phone: '555-0100',
         category: 'masks', quantity: 2, item: 'Oni mask', details: '<img src=x onerror="window.PWNED=1">\nRed, please.',
-        finish: 'Hand-painted', needed_by: '2026-12-20', status: 'quoted', priority: 'high', quoted_price: 60, paid_amount: 20, sort_order: 1, completed_at: null, order_no: 1, assignee: 'jeremy', reminders: ['chucky'], quote_valid_until: '2026-12-05', payment_method: 'Venmo', paid_on: '2026-12-08', model_link: 'https://example.test/m' },
+        finish: 'Hand-painted', needed_by: '2026-12-20', status: 'quoted', priority: 'high', quoted_price: 60, paid_amount: 20, sort_order: 1, completed_at: null, order_no: 1, assignee: 'jeremy', reminders: ['chucky'], photos: ['11111111-1111-4111-8111-111111111111/a.jpg', '11111111-1111-4111-8111-111111111111/b.jpg'], quote_valid_until: '2026-12-05', payment_method: 'Venmo', paid_on: '2026-12-08', model_link: 'https://example.test/m' },
       { id: 'r2', created_at: '2026-12-09T12:00:00Z', name: 'Blanks Only', email: null, phone: null,
         category: null, quantity: 1, item: null, details: null,
         finish: null, needed_by: null, status: 'new', priority: 'medium', quoted_price: null, paid_amount: 0, sort_order: 2, completed_at: null, order_no: 2, assignee: null, quote_valid_until: null, payment_method: null, paid_on: null, model_link: null },
@@ -61,6 +61,13 @@
     createClient: function () {
       return {
         from: query,
+        storage: { from: function () { return {
+          createSignedUrls: function (paths) {
+            window.LOG.push({ signed: paths });
+            return Promise.resolve({ data: paths.map(function (p, i) { return { path: p, signedUrl: '/images/' + ['concept-dog.jpg', 'concept-bones.jpg'][i % 2] }; }), error: null });
+          },
+          remove: function (paths) { window.LOG.push({ removed: paths }); return Promise.resolve({ data: [], error: null }); }
+        }; } },
         functions: { invoke: function (name, opts) {
           window.LOG.push({ fn: name, body: opts.body });
           return Promise.resolve(window.INVOKE_ERROR ? { data: null, error: { context: { json: function () { return Promise.resolve({ error: window.INVOKE_ERROR }); } } } } : { data: { ok: true }, error: null });

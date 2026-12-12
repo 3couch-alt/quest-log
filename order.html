@@ -93,7 +93,14 @@
 
         <div class="field">
           <label for="details">What do you want?</label>
-          <textarea id="details" name="details" required maxlength="3000" placeholder="Size, colors, painted or bare, anything it needs to fit. For a custom mask, include your face measurements if you have them. Links to a model or reference photos help a lot."></textarea>
+          <textarea id="details" name="details" required maxlength="3000" placeholder="Size, colors, painted or bare, anything it needs to fit. For a custom mask, include your face measurements if you have them. Links to a model help a lot, and you can add photos below."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photos">Reference photos <span class="opt">(optional, up to 6)</span></label>
+          <input id="photos" type="file" accept="image/*" multiple>
+          <div class="hint">What you want, where it goes, a sketch. Big photos get shrunk before sending.</div>
+          <div class="photo-picks" id="photoPicks"></div>
         </div>
 
         <div class="field">
@@ -207,16 +214,100 @@
   // missing, the form falls back to a normal POST to the same address.
   if (!window.fetch || !window.FormData) return;
 
+  // ---- reference photos ----
+  // Picked photos are shrunk in the browser (phone photos are huge), then
+  // uploaded to the shop's private photo storage when the form is sent.
+  var MAX_PHOTOS = 6;
+  var picker = document.getElementById('photos');
+  var picksBox = document.getElementById('photoPicks');
+  var picks = [];
+
+  function drawPicks() {
+    picksBox.replaceChildren.apply(picksBox, picks.map(function (f, i) {
+      var url = URL.createObjectURL(f);
+      var img = document.createElement('img');
+      img.src = url;
+      img.alt = '';
+      img.onload = function () { URL.revokeObjectURL(url); };
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.textContent = '×';
+      x.setAttribute('aria-label', 'Remove photo ' + (i + 1));
+      x.onclick = function () { picks.splice(i, 1); drawPicks(); };
+      var box = document.createElement('div');
+      box.className = 'pick';
+      box.append(img, x);
+      return box;
+    }));
+  }
+
+  picker.addEventListener('change', function () {
+    var added = Array.prototype.filter.call(picker.files, function (f) { return /^image\//.test(f.type) || /\.(heic|heif)$/i.test(f.name); });
+    picks = picks.concat(added).slice(0, MAX_PHOTOS);
+    if (picks.length === MAX_PHOTOS && added.length) status.textContent = 'That’s the limit of ' + MAX_PHOTOS + ' photos.';
+    picker.value = '';
+    drawPicks();
+  });
+
+  function shrink(file) {
+    if (file.type === 'image/gif') return Promise.resolve(file);
+    return new Promise(function (done) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        var scale = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.naturalWidth * scale);
+        c.height = Math.round(img.naturalHeight * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        c.toBlob(function (b) { done(b || file); }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); done(file); };
+      img.src = url;
+    });
+  }
+
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (ch) {
+      var r = Math.random() * 16 | 0;
+      return (ch === 'x' ? r : (r & 3 | 8)).toString(16);
+    });
+  }
+
+  // Resolves to the stored paths of the photos that made it.
+  function uploadPhotos(shop) {
+    if (!shop || !picks.length) return Promise.resolve([]);
+    var folder = uuid();
+    return picks.reduce(function (chain, f, i) {
+      return chain.then(function (paths) {
+        return shrink(f).then(function (blob) {
+          var ext = blob.type === 'image/jpeg' ? 'jpg' : (blob.type.split('/')[1] || 'jpg').replace(/[^a-z]/g, '');
+          var path = folder + '/' + (i + 1) + '.' + ext;
+          var stop = window.AbortController ? new AbortController() : null;
+          if (stop) setTimeout(function () { stop.abort(); }, 45000);
+          return fetch(shop.url + '/storage/v1/object/request-photos/' + path, {
+            method: 'POST',
+            headers: { apikey: shop.key, Authorization: 'Bearer ' + shop.key, 'Content-Type': blob.type || 'image/jpeg' },
+            body: blob,
+            signal: stop ? stop.signal : undefined
+          }).then(function (r) { return r.ok ? paths.concat(path) : paths; });
+        }).catch(function () { return paths; });
+      });
+    }, Promise.resolve([]));
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form._honey.value) return; // a bot filled the hidden field
 
     var data = {};
-    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    new FormData(form).forEach(function (v, k) { if (typeof v === 'string') data[k] = v; });
     data._replyto = data.email;
 
     btn.disabled = true;
-    btn.textContent = 'Sending…';
+    btn.textContent = picks.length ? 'Sending photos…' : 'Sending…';
     status.className = 'form-status';
     status.textContent = '';
 
@@ -234,6 +325,10 @@
     }
 
     var shop = window.SHOP_CONFIG;
+    var wanted = picks.length;
+    uploadPhotos(shop).then(function (photos) {
+    btn.textContent = 'Sending…';
+    if (wanted) data.photos = photos.length + ' of ' + wanted + ' photos uploaded. See the Orders page.';
     var saved = !shop ? Promise.resolve(false) : post(
       shop.url + '/rest/v1/print_requests',
       { apikey: shop.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
@@ -247,7 +342,8 @@
         details: data.details,
         finish: data.finish,
         needed_by: data.needed_by || null,
-        model_link: data.model_link || null
+        model_link: data.model_link || null,
+        photos: photos
       }
     ).then(function (r) { return r.ok; }).catch(function () { return false; });
 
@@ -262,8 +358,13 @@
     Promise.all([saved, emailed]).then(function (results) {
       if (results[0] || results[1]) {
         form.reset();
+        picks = [];
+        drawPicks();
         status.className = 'form-status ok';
         status.textContent = "Got it. We'll email you back with a quote soon.";
+        if (wanted && (photos.length < wanted || !results[0])) {
+          status.textContent += ' Some photos didn’t make it, so please email them to selloutcubicle@gmail.com.';
+        }
         btn.textContent = 'Sent';
         return;
       }
@@ -271,6 +372,7 @@
       status.innerHTML = 'That didn’t go through. Please try again, or email <a href="mailto:selloutcubicle@gmail.com">selloutcubicle@gmail.com</a>.';
       btn.disabled = false;
       btn.textContent = 'Send request';
+    });
     });
   });
 })();

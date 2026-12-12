@@ -28,6 +28,7 @@
     { id: 'quantity', sort: 'quantity', label: 'Qty', w: 60 },
     { id: 'needed_by', sort: 'needed_by', label: 'Due', w: 140 },
     { id: 'assignee', sort: 'assignee', label: 'Who', w: 100 },
+    { id: 'photos', label: 'Photos', w: 90 },
     { id: 'status', sort: 'status', label: 'Status', w: 120 },
     { id: 'priority', sort: 'priority', label: 'Priority', w: 100 },
     { id: 'order_no', sort: 'order_no', label: 'No.', w: 90 },
@@ -293,6 +294,12 @@
       quantity: editable(q, 'quantity', 'Quantity', input('number', { min: '1', max: '100', step: '1', inputmode: 'numeric' }), PARSE.quantity),
       needed_by: editable(q, 'needed_by', 'Due date', input('date'), PARSE.date),
       assignee: editable(q, 'assignee', 'Who', who, null),
+      photos: el('td', { class: 'c-photos' }, [(q.photos || []).length
+        ? el('button', {
+          class: 'btn small line photo-btn', type: 'button', text: '📷 ' + q.photos.length,
+          title: 'See the customer’s photos', onclick: function () { showPhotos(q); }
+        })
+        : el('span', { class: 'muted', text: '—' })]),
       status: editable(q, 'status', 'Status', statusSelect, null),
       priority: editable(q, 'priority', 'Priority', priority, null),
       order_no: orderNo,
@@ -509,10 +516,35 @@
     });
   }
 
+  // ---- customer photos ---------------------------------------------------
+
+  var viewer = document.getElementById('photoViewer');
+  var viewerGrid = document.getElementById('photoGrid');
+  var viewerTitle = document.getElementById('photoTitle');
+  document.getElementById('photoClose').addEventListener('click', function () { viewer.close(); });
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) viewer.close(); });
+
+  // Photos are private, so each one gets a link that works for an hour.
+  function showPhotos(q) {
+    viewerTitle.textContent = 'Photos from ' + (q.name || 'customer') + (q.item ? ' · ' + q.item : '');
+    viewerGrid.replaceChildren(el('p', { class: 'muted', text: 'Loading…' }));
+    viewer.showModal();
+    db.storage.from('request-photos').createSignedUrls(q.photos, 3600).then(function (r) {
+      if (r.error) return viewerGrid.replaceChildren(el('p', { class: 'err', text: r.error.message }));
+      viewerGrid.replaceChildren.apply(viewerGrid, r.data.map(function (p, i) {
+        if (!p.signedUrl) return el('p', { class: 'muted', text: 'Photo ' + (i + 1) + ' is missing.' });
+        return el('a', { href: p.signedUrl, target: '_blank', rel: 'noopener', title: 'Open full size' }, [
+          el('img', { src: p.signedUrl, alt: 'Customer photo ' + (i + 1), loading: 'lazy' })
+        ]);
+      }));
+    });
+  }
+
   function remove(q) {
     if (!window.confirm('Delete the order from ' + q.name + '? This can’t be undone.')) return;
     db.from('print_requests').delete().eq('id', q.id).then(function (r) {
       if (r.error) return say(status, r.error.message, true);
+      if ((q.photos || []).length) db.storage.from('request-photos').remove(q.photos);
       say(status, 'Deleted.');
       load();
     });
