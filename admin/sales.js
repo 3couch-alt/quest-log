@@ -150,8 +150,11 @@
       input('item').value = r.data.item || r.data.category || 'Custom print';
       input('quantity').value = r.data.quantity;
       input('buyer_name').value = r.data.name;
+      input('buyer_phone').value = r.data.phone || '';
+      if (r.data.quoted_price !== null) input('price').value = r.data.quoted_price;
       document.getElementById('cancelBtn').hidden = false;
-      say(status, 'Filled in from ' + r.data.name + '’s request. Add the price and save.');
+      preview();
+      say(status, 'Filled in from ' + r.data.name + '’s order. Check the price and save.');
     });
   }
 

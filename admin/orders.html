@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<title>Orders | JCY Printing Lodge</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="office">
+<header class="site-header" id="shopHeader"></header>
+<main hidden>
+  <div class="wrap wide">
+    <section class="page-head"><h1>Orders</h1></section>
+
+    <div class="tiles">
+      <div class="tile"><span>Orders shown</span><b id="totalCount">—</b></div>
+      <div class="tile"><span>Quoted</span><b id="totalQuoted">—</b></div>
+      <div class="tile"><span>Paid so far</span><b id="totalPaid">—</b></div>
+      <div class="tile"><span>Still owed</span><b id="totalOwed">—</b></div>
+    </div>
+
+    <div class="order-tools">
+      <div class="field">
+        <label for="filter">Show</label>
+        <select id="filter">
+          <option value="open">Everything not paid</option>
+          <option value="new">New</option>
+          <option value="quoted">Quoted</option>
+          <option value="printing">Printing</option>
+          <option value="ready">Ready</option>
+          <option value="paid">Paid</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="search">Search</label>
+        <input id="search" type="search" placeholder="Name, item, phone, notes" autocomplete="off">
+      </div>
+    </div>
+    <p class="sort-note" id="sortNote" hidden></p>
+    <p class="form-status" id="status" role="status" aria-live="polite"></p>
+
+    <div class="orders-wrap">
+      <table class="orders" id="orders">
+        <thead></thead>
+      </table>
+    </div>
+    <p class="muted" id="empty" hidden>Nothing here.</p>
+
+    <details id="addBox">
+      <summary>Add an order you got another way</summary>
+      <form class="form" id="orderForm">
+        <div class="field-row three">
+          <div class="field"><label for="name">Customer</label><input id="name" name="name" required maxlength="80"></div>
+          <div class="field"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" maxlength="30"></div>
+          <div class="field"><label for="email">Email <span class="opt">(optional)</span></label><input id="email" name="email" type="email" maxlength="120"></div>
+        </div>
+        <div class="field-row three">
+          <div class="field"><label for="item">Item</label><input id="item" name="item" required maxlength="120"></div>
+          <div class="field"><label for="category">Type</label><select id="category" name="category"></select></div>
+          <div class="field"><label for="quantity">How many</label><input id="quantity" name="quantity" type="number" min="1" max="100" value="1" required></div>
+        </div>
+        <div class="field-row three">
+          <div class="field"><label for="finish">Finish</label><select id="finish" name="finish"></select></div>
+          <div class="field"><label for="needed_by">Due <span class="opt">(optional)</span></label><input id="needed_by" name="needed_by" type="date"></div>
+          <div class="field"><label for="priority">Priority</label>
+            <select id="priority" name="priority">
+              <option value="high">High</option>
+              <option value="medium" selected>Medium</option>
+              <option value="low">Low</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label for="quoted_price">Quoted price ($) <span class="opt">(optional)</span></label><input id="quoted_price" name="quoted_price" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="paid_amount">Paid so far ($) <span class="opt">(optional)</span></label><input id="paid_amount" name="paid_amount" type="number" min="0" step="0.01" inputmode="decimal"></div>
+        </div>
+        <div class="field"><label for="details">Notes <span class="opt">(optional)</span></label><textarea id="details" name="details" maxlength="3000"></textarea></div>
+        <button class="btn" type="submit">Add order</button>
+      </form>
+    </details>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+<script src="../shop-config.js"></script>
+<script src="shop.js"></script>
+<script src="calc.js"></script>
+<script src="order.js"></script>
+<script src="orders.js"></script>
+</body>
+</html>

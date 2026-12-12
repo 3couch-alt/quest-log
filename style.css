@@ -341,6 +341,7 @@ p { margin: 0 0 14px; }
 .form { border: 1.5px solid var(--ink); background: #f7f4ee; padding: 30px; }
 .field { margin-bottom: 20px; }
 .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field-row.three { grid-template-columns: 1fr 1fr 1fr; }
 label {
   display: block;
   font-family: var(--mono);
@@ -461,5 +462,6 @@ dialog.lightbox::backdrop { background: rgba(23, 20, 15, 0.92); }
   .plain-grid.two { grid-template-columns: 1fr; }
   .cats a, .cats button { padding: 10px 12px; font-size: 14px; }
   .field-row { grid-template-columns: 1fr; }
+  .field-row.three { grid-template-columns: 1fr; }
   .form { padding: 20px; }
 }

@@ -8,9 +8,20 @@
     sales: [{ id: 's1', created_at: '2026-12-07T12:00:00Z', sold_on: '2026-12-07', item: 'South Park characters',
       quantity: 4, buyer_name: null, buyer_phone: null, print_hours: 16.4, paint_hours: 1, grams: 785,
       roll_price: 13, roll_grams: 1000, price: 30, discount_pct: null, for_friend: false, request_id: null }],
-    print_requests: [{ id: 'r1', created_at: '2026-12-06T12:00:00Z', name: 'Sample Person', email: 'sample@example.test',
-      category: 'masks', quantity: 2, item: 'Oni mask', details: '<img src=x onerror="window.PWNED=1">\nRed, please.',
-      finish: 'Hand-painted', needed_by: '2026-12-20', status: 'new' }]
+    print_requests: [
+      { id: 'r1', created_at: '2026-12-06T12:00:00Z', name: 'Sample Person', email: 'sample@example.test', phone: '555-0100',
+        category: 'masks', quantity: 2, item: 'Oni mask', details: '<img src=x onerror="window.PWNED=1">\nRed, please.',
+        finish: 'Hand-painted', needed_by: '2026-12-20', status: 'quoted', priority: 'high', quoted_price: 60, paid_amount: 20, sort_order: 1 },
+      { id: 'r2', created_at: '2026-12-09T12:00:00Z', name: 'Blanks Only', email: null, phone: null,
+        category: null, quantity: 1, item: null, details: null,
+        finish: null, needed_by: null, status: 'new', priority: 'medium', quoted_price: null, paid_amount: 0, sort_order: 2 },
+      { id: 'r3', created_at: '2026-12-10T12:00:00Z', name: '<b>Bold Name</b>', email: 'b@example.test', phone: '555-0111',
+        category: 'figures', quantity: 4, item: 'South Park characters', details: 'Paid more than quoted.',
+        finish: null, needed_by: '2026-12-15', status: 'printing', priority: 'low', quoted_price: 10, paid_amount: 25, sort_order: 3 },
+      { id: 'r4', created_at: '2026-12-11T12:00:00Z', name: 'Done Deal', email: null, phone: '555-0122',
+        category: 'decor', quantity: 12, item: 'Ornaments', details: null,
+        finish: 'Bare filament (any color)', needed_by: '2026-12-01', status: 'paid', priority: 'medium', quoted_price: 50, paid_amount: 50, sort_order: 4 }
+    ]
   };
   window.LOG = [];
 
@@ -27,7 +38,7 @@
       then: function (ok, bad) {
         var rows = data[table];
         if (op !== 'select') window.LOG.push({ table: table, op: op, row: payload, id: id });
-        if (op === 'insert') rows.unshift(Object.assign({ id: 'new' + rows.length, created_at: new Date().toISOString(), status: 'new', request_id: null }, payload));
+        if (op === 'insert') rows.unshift(Object.assign({ id: 'new' + rows.length, created_at: new Date().toISOString(), status: 'new', priority: 'medium', paid_amount: 0, sort_order: -Date.now() / 1000, request_id: null }, payload));
         if (op === 'update') rows.forEach(function (r) { if (r.id === id) Object.assign(r, payload); });
         if (op === 'delete') data[table] = rows.filter(function (r) { return r.id !== id; });
         var found = id && op === 'select' ? data[table].filter(function (r) { return r.id === id; }) : data[table];

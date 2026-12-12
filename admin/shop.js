@@ -53,8 +53,8 @@
         el('span', { text: 'Shop office' })
       ]),
       el('nav', { class: 'nav', 'aria-label': 'Shop office' }, [
+        link('orders.html', 'Orders'),
         link('sales.html', 'Sales'),
-        link('requests.html', 'Requests'),
         el('details', { class: 'account' }, [
           el('summary', { text: 'Account' }),
           el('div', { class: 'account-panel' }, [

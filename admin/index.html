@@ -37,7 +37,7 @@
   var form = document.getElementById('signIn');
   var status = document.getElementById('status');
   Shop.db.auth.getSession().then(function (r) {
-    if (r.data && r.data.session) location.replace('sales.html');
+    if (r.data && r.data.session) location.replace('orders.html');
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -47,7 +47,7 @@
       password: document.getElementById('password').value
     }).then(function (r) {
       if (r.error) return Shop.say(status, r.error.message, true);
-      location.href = 'sales.html';
+      location.href = 'orders.html';
     });
   });
 })();
