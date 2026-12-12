@@ -14,16 +14,16 @@
     print_requests: [
       { id: 'r1', created_at: '2026-12-06T12:00:00Z', name: 'Sample Person', email: 'sample@example.test', phone: '555-0100',
         category: 'masks', quantity: 2, item: 'Oni mask', details: '<img src=x onerror="window.PWNED=1">\nRed, please.',
-        finish: 'Hand-painted', needed_by: '2026-12-20', status: 'quoted', priority: 'high', quoted_price: 60, paid_amount: 20, sort_order: 1, completed_at: null, order_no: 1, quote_valid_until: '2026-12-05', payment_method: 'Venmo', paid_on: '2026-12-08', model_link: 'https://example.test/m' },
+        finish: 'Hand-painted', needed_by: '2026-12-20', status: 'quoted', priority: 'high', quoted_price: 60, paid_amount: 20, sort_order: 1, completed_at: null, order_no: 1, assignee: 'jeremy', quote_valid_until: '2026-12-05', payment_method: 'Venmo', paid_on: '2026-12-08', model_link: 'https://example.test/m' },
       { id: 'r2', created_at: '2026-12-09T12:00:00Z', name: 'Blanks Only', email: null, phone: null,
         category: null, quantity: 1, item: null, details: null,
-        finish: null, needed_by: null, status: 'new', priority: 'medium', quoted_price: null, paid_amount: 0, sort_order: 2, completed_at: null, order_no: 2, quote_valid_until: null, payment_method: null, paid_on: null, model_link: null },
+        finish: null, needed_by: null, status: 'new', priority: 'medium', quoted_price: null, paid_amount: 0, sort_order: 2, completed_at: null, order_no: 2, assignee: null, quote_valid_until: null, payment_method: null, paid_on: null, model_link: null },
       { id: 'r3', created_at: '2026-12-10T12:00:00Z', name: '<b>Bold Name</b>', email: 'b@example.test', phone: '555-0111',
         category: 'figures', quantity: 4, item: 'South Park characters', details: 'Paid more than quoted.',
-        finish: null, needed_by: '2026-12-15', status: 'printing', priority: 'low', quoted_price: 10, paid_amount: 25, sort_order: 3, completed_at: null, order_no: 3, quote_valid_until: null, payment_method: null, paid_on: null, model_link: null },
+        finish: null, needed_by: '2026-12-15', status: 'printing', priority: 'low', quoted_price: 10, paid_amount: 25, sort_order: 3, completed_at: null, order_no: 3, assignee: 'chucky', quote_valid_until: null, payment_method: null, paid_on: null, model_link: null },
       { id: 'r4', created_at: '2026-12-11T12:00:00Z', name: 'Done Deal', email: null, phone: '555-0122',
         category: 'decor', quantity: 12, item: 'Ornaments', details: null,
-        finish: 'Bare filament (any color)', needed_by: '2026-12-01', status: 'done', priority: 'medium', quoted_price: 50, paid_amount: 50, sort_order: 4, completed_at: '2026-12-11T18:00:00Z', order_no: 4, quote_valid_until: null, payment_method: null, paid_on: null, model_link: null }
+        finish: 'Bare filament (any color)', needed_by: '2026-12-01', status: 'done', priority: 'medium', quoted_price: 50, paid_amount: 50, sort_order: 4, completed_at: '2026-12-11T18:00:00Z', order_no: 4, assignee: 'yusiff', quote_valid_until: null, payment_method: null, paid_on: null, model_link: null }
     ]
   };
   window.LOG = [];

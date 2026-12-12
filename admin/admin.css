@@ -60,16 +60,17 @@
 }
 .orders td input:focus, .orders td select:focus, .orders td textarea:focus { outline: 2px solid var(--ember); outline-offset: -2px; background: #fff; }
 .orders td:nth-child(2) { min-width: 160px; }  /* customer */
-.orders td:nth-child(3) { min-width: 90px; }   /* order no */
-.orders td:nth-child(4) { min-width: 180px; }  /* item */
-.orders td:nth-child(5) { min-width: 70px; }   /* qty */
-.orders td:nth-child(6), .orders td:nth-child(7) { min-width: 110px; }  /* priority, status */
-.orders td:nth-child(8), .orders td:nth-child(10), .orders td:nth-child(15), .orders td:nth-child(16) { min-width: 140px; }  /* dates */
-.orders td:nth-child(9), .orders td:nth-child(11), .orders td:nth-child(12) { min-width: 100px; }  /* money */
-.orders td:nth-child(13), .orders td:nth-child(14) { min-width: 110px; }  /* payment */
-.orders td:nth-child(17) { min-width: 130px; }
-.orders td:nth-child(18), .orders td:nth-child(19) { min-width: 200px; }
-.orders td:nth-child(20), .orders td:nth-child(21) { min-width: 120px; }
+.orders td:nth-child(3) { min-width: 110px; }  /* who */
+.orders td:nth-child(4) { min-width: 90px; }   /* order no */
+.orders td:nth-child(5) { min-width: 180px; }  /* item */
+.orders td:nth-child(6) { min-width: 70px; }   /* qty */
+.orders td:nth-child(7), .orders td:nth-child(8) { min-width: 110px; }  /* priority, status */
+.orders td:nth-child(9), .orders td:nth-child(11), .orders td:nth-child(16), .orders td:nth-child(17) { min-width: 140px; }  /* dates */
+.orders td:nth-child(10), .orders td:nth-child(12), .orders td:nth-child(13) { min-width: 100px; }  /* money */
+.orders td:nth-child(14), .orders td:nth-child(15) { min-width: 110px; }  /* payment */
+.orders td:nth-child(18) { min-width: 130px; }
+.orders td:nth-child(19), .orders td:nth-child(20) { min-width: 200px; }
+.orders td:nth-child(21), .orders td:nth-child(22) { min-width: 120px; }
 .orders td.owed { padding: 9px 10px; font-family: var(--mono); }
 .orders .grip { width: 36px; min-width: 36px; text-align: center; cursor: grab; user-select: none; touch-action: none; font-size: 20px; color: var(--muted); position: sticky; left: 0; background: var(--paper-2); z-index: 2; border-left: 6px solid transparent; }
 .orders .grip:active { cursor: grabbing; }
@@ -94,9 +95,9 @@
 .orders tbody[data-priority="low"] select.priority { background: #e3e7dc; }
 .orders tbody[data-status="canceled"] td:not(.grip):not(.row-actions) { opacity: .55; text-decoration: line-through; }
 .orders tbody[data-status="waiting"] td.sticky, .orders tbody[data-status="hold"] td.sticky { box-shadow: inset 0 -3px 0 #d3a21f; }
-.orders tbody[data-due="late"] td:nth-child(8) input { background: #f6d6c8; color: #8a2a0f; font-weight: 600; }
-.orders tbody[data-due="soon"] td:nth-child(8) input { background: #f4e6b5; font-weight: 600; }
-.orders tbody[data-quote="expired"] td:nth-child(10) input { background: #f6d6c8; color: #8a2a0f; }
+.orders tbody[data-due="late"] td:nth-child(9) input { background: #f6d6c8; color: #8a2a0f; font-weight: 600; }
+.orders tbody[data-due="soon"] td:nth-child(9) input { background: #f4e6b5; font-weight: 600; }
+.orders tbody[data-quote="expired"] td:nth-child(11) input { background: #f6d6c8; color: #8a2a0f; }
 .orders .order-no { font-family: var(--mono); font-size: 13px; color: var(--muted); }
 .pay { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #e3e7dc; }
 .pay-unpaid { background: #f6d6c8; color: #8a2a0f; }
@@ -110,3 +111,8 @@
 @media (max-width: 720px) {
   .order-tools { grid-template-columns: 1fr; }
 }
+
+.people { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.people button { font: inherit; font-weight: 600; padding: 9px 16px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.people button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.people button span { font-family: var(--mono); font-size: 12px; font-weight: 400; margin-left: 6px; opacity: .75; }

@@ -7,9 +7,11 @@
   var note = document.getElementById('sortNote');
   var empty = document.getElementById('empty');
   var form = document.getElementById('orderForm');
+  var people = document.getElementById('people');
 
   var STATUSES = [['new', 'New'], ['quoted', 'Quoted'], ['approved', 'Approved'], ['printing', 'Printing'],
     ['ready', 'Ready'], ['waiting', 'Waiting on customer'], ['hold', 'On hold'], ['canceled', 'Canceled']];
+  var PEOPLE = [['jeremy', 'Jeremy'], ['chucky', 'Chucky'], ['yusiff', 'Yusiff']];
   var PAY_LABEL = { none: 'No quote', unpaid: 'Unpaid', partial: 'Part paid', paid: 'Paid', over: 'Overpaid' };
   var METHODS = ['', 'Cash', 'Venmo', 'Zelle', 'Card', 'Check', 'Other'];
   var PRIORITIES = [['high', 'High'], ['medium', 'Medium'], ['low', 'Low']];
@@ -17,7 +19,7 @@
     ['wall', 'Wall art'], ['home', 'Home'], ['decor', 'Decor'], ['props', 'Props'], ['other', 'Other']];
   var FINISHES = ['', 'Bare filament (any color)', 'Hand-painted', 'Not sure yet'];
   var HEAD = [
-    ['name', 'Customer', 'sticky'], ['order_no', 'No.'], ['item', 'Item'], ['quantity', 'Qty'], ['priority', 'Priority'],
+    ['name', 'Customer', 'sticky'], ['assignee', 'Who'], ['order_no', 'No.'], ['item', 'Item'], ['quantity', 'Qty'], ['priority', 'Priority'],
     ['status', 'Status'], ['needed_by', 'Due'], ['quoted_price', 'Quoted'], ['quote_valid_until', 'Quote good until'],
     ['paid_amount', 'Paid'], [null, 'Owed'], [null, 'Payment'], ['payment_method', 'Paid by'], ['paid_on', 'Paid on'],
     ['created_at', 'Ordered'], ['phone', 'Phone'], ['email', 'Email'], ['model_link', 'Model link'],
@@ -25,6 +27,10 @@
   ];
 
   var all = [];
+  var person = 'all'; // all, unassigned, or one of PEOPLE
+  var saved = null;
+  try { saved = window.localStorage.getItem('jcyPerson'); } catch (e) { /* private mode: no memory, fine */ }
+  if (saved && (saved === 'unassigned' || PEOPLE.some(function (p) { return p[0] === saved; }))) person = saved;
   var sort = defaultSort();
   var sortable = null;
 
@@ -111,7 +117,7 @@
       var go = function () {
         save(q, key, value, back).then(function (ok) {
           if (ok && key === 'priority') node.closest('tbody').setAttribute('data-priority', value);
-          if (ok && key === 'status') draw();
+          if (ok && (key === 'status' || key === 'assignee')) draw();
         });
       };
       // A job that is stuck needs a reason written down, or it gets forgotten.
@@ -173,6 +179,7 @@
     var finish = el('select', {}, options(FINISHES, q.finish));
     var statusSelect = el('select', {}, options(STATUSES, q.status));
     var method = el('select', {}, options(METHODS, q.payment_method));
+    var who = el('select', {}, options([['', '—']].concat(PEOPLE), q.assignee));
     var notes = el('textarea', { maxlength: '3000', rows: '3', 'aria-label': 'Notes for ' + q.name });
     notes.value = q.details || '';
     notes.addEventListener('change', function () {
@@ -212,6 +219,7 @@
     var main = el('tr', {}, [
       grip,
       customer,
+      editable(q, 'assignee', 'Who', who, null),
       orderNo,
       editable(q, 'item', 'Item', input('text', { maxlength: '120' }), PARSE.text),
       editable(q, 'quantity', 'Quantity', input('number', { min: '1', max: '100', step: '1', inputmode: 'numeric' }), PARSE.quantity),
@@ -246,6 +254,7 @@
     var text = search.value.trim().toLowerCase();
     var rows = all.filter(function (q) {
       if (q.completed_at) return false;
+      if (person === 'unassigned' ? q.assignee : (person !== 'all' && q.assignee !== person)) return false;
       if (want === 'all') return q.status !== 'canceled';
       if (want === 'owed') return !closed(q) && ['unpaid', 'partial'].indexOf(Order.payment(q.quoted_price, q.paid_amount)) !== -1;
       if (want === 'soon') return !closed(q) && ['late', 'soon'].indexOf(Order.dueState(q.needed_by, today())) !== -1;
@@ -302,8 +311,28 @@
     head.replaceChildren(tr);
   }
 
+  function drawPeople() {
+    var open = all.filter(function (q) { return !q.completed_at && q.status !== 'canceled'; });
+    var tabs = [['all', 'Everyone']].concat(PEOPLE, [['unassigned', 'Nobody yet']]);
+    people.replaceChildren.apply(people, tabs.map(function (t) {
+      var n = open.filter(function (q) {
+        return t[0] === 'all' || (t[0] === 'unassigned' ? !q.assignee : q.assignee === t[0]);
+      }).length;
+      var b = el('button', { type: 'button', 'aria-pressed': String(person === t[0]) }, [
+        document.createTextNode(t[1]), el('span', { text: String(n) })
+      ]);
+      b.addEventListener('click', function () {
+        person = t[0];
+        try { window.localStorage.setItem('jcyPerson', person); } catch (e) { /* ignore */ }
+        draw();
+      });
+      return b;
+    }));
+  }
+
   function draw() {
     var rows = visible();
+    drawPeople();
     var mine = isDefault();
     drawHead();
     Array.prototype.forEach.call(table.querySelectorAll('tbody'), function (b) { b.remove(); });
@@ -322,7 +351,7 @@
         })
       );
     }
-    empty.textContent = 'No orders waiting.';
+    empty.textContent = person === 'all' ? 'No orders waiting.' : 'No orders waiting on this tab.';
     empty.hidden = rows.length > 0;
     table.hidden = rows.length === 0;
     totals(rows);
@@ -393,6 +422,7 @@
     var fields = {};
     new FormData(form).forEach(function (v, k) { fields[k] = v.trim() === '' ? null : v.trim(); });
     fields.quantity = parseInt(fields.quantity, 10) || 1;
+    if (!fields.assignee && PEOPLE.some(function (p) { return p[0] === person; })) fields.assignee = person;
     fields.quoted_price = fields.quoted_price === null ? null : PARSE.money(fields.quoted_price);
     fields.paid_amount = fields.paid_amount === null ? 0 : PARSE.money(fields.paid_amount);
     if (fields.quoted_price === undefined || fields.paid_amount === undefined) {
@@ -435,6 +465,7 @@
 
   fillSelect('category', TYPES);
   fillSelect('finish', FINISHES);
+  fillSelect('assignee', [['', 'Whoever’s open tab']].concat(PEOPLE));
 
   Shop.requireMember('orders.html').then(function () {
     if (window.Sortable) {

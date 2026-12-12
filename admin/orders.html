@@ -22,6 +22,8 @@
       <div class="tile"><span>Still owed</span><b id="totalOwed">—</b></div>
     </div>
 
+    <div class="people" id="people" role="group" aria-label="Whose orders"></div>
+
     <div class="order-tools">
       <div class="field">
         <label for="filter">Status</label>
@@ -81,9 +83,10 @@
             </select>
           </div>
         </div>
-        <div class="field-row">
+        <div class="field-row three">
           <div class="field"><label for="quoted_price">Quoted price ($) <span class="opt">(optional)</span></label><input id="quoted_price" name="quoted_price" type="number" min="0" step="0.01" inputmode="decimal"></div>
           <div class="field"><label for="paid_amount">Paid so far ($) <span class="opt">(optional)</span></label><input id="paid_amount" name="paid_amount" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="assignee">Whose job</label><select id="assignee" name="assignee"></select></div>
         </div>
         <div class="field"><label for="details">Notes <span class="opt">(optional)</span></label><textarea id="details" name="details" maxlength="3000"></textarea></div>
         <button class="btn" type="submit">Add order</button>
