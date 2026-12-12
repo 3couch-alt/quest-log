@@ -69,12 +69,18 @@
   }
 
   function remove(sale) {
-    if (!window.confirm('Delete the sale “' + sale.item + '”? This can’t be undone.')) return;
+    var back = sale.request_id ? ' The order it came from goes back on the Orders list.' : '';
+    if (!window.confirm('Delete the sale “' + sale.item + '”? This can’t be undone.' + back)) return;
     db.from('sales').delete().eq('id', sale.id).then(function (r) {
       if (r.error) return say(status, r.error.message, true);
       if (editing === sale.id) clearForm();
       say(status, 'Deleted.');
       load();
+      if (!sale.request_id) return;
+      db.from('print_requests').update({ status: 'ready', completed_at: null }).eq('id', sale.request_id).then(function (u) {
+        if (u.error) say(status, 'Sale deleted, but its order wasn’t put back on the Orders list.', true);
+        else say(status, 'Deleted. The order is back on the Orders list.');
+      });
     });
   }
 

@@ -6,9 +6,6 @@
   var search = document.getElementById('search');
   var note = document.getElementById('sortNote');
   var empty = document.getElementById('empty');
-  var viewActive = document.getElementById('viewActive');
-  var viewDone = document.getElementById('viewDone');
-  var addBox = document.getElementById('addBox');
   var form = document.getElementById('orderForm');
 
   var STATUSES = ['new', 'quoted', 'printing', 'ready', 'paid'];
@@ -24,19 +21,13 @@
   ];
 
   var all = [];
-  var view = 'active';   // 'active' orders, or 'done' (completed) ones
   var sort = defaultSort();
   var sortable = null;
 
-  // Active orders sit in the order you dragged them; completed ones, newest first.
-  function defaultSort() { return view === 'done' ? { key: 'completed_at', dir: -1 } : { key: 'sort_order', dir: 1 }; }
-  function isDefault() { return sort.key === defaultSort().key && sort.dir === defaultSort().dir; }
-  function setView(next) {
-    view = next;
-    sort = defaultSort();
-    say(status, '');
-    draw();
-  }
+  // Orders sit in the order you dragged them. A finished order is completed from
+  // the Sales page, which then hides it here (completed_at is set).
+  function defaultSort() { return { key: 'sort_order', dir: 1 }; }
+  function isDefault() { return sort.key === 'sort_order' && sort.dir === 1; }
 
   function byId(id) {
     for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
@@ -170,14 +161,10 @@
     customer.className = 'sticky';
     var owed = el('td', { class: 'owed' });
 
-    var finished = !!q.completed_at;
     var actions = el('td', { class: 'row-actions' }, [
-      finished ? el('span', { class: 'done-on', text: 'Done ' + new Date(q.completed_at).toLocaleDateString() }) : null,
-      finished
-        ? el('button', { class: 'btn small', type: 'button', text: 'Reopen', onclick: function () { moveTo(q, null); } })
-        : el('button', { class: 'btn small', type: 'button', text: 'Complete', onclick: function () { moveTo(q, new Date().toISOString()); } }),
-      finished || q.status === 'paid' ? null : el('a', {
-        class: 'btn line small', href: 'sales.html?request=' + encodeURIComponent(q.id), text: 'Mark sold'
+      el('a', {
+        class: 'btn small', href: 'sales.html?request=' + encodeURIComponent(q.id), text: 'Complete',
+        title: 'Opens the sale form with this order filled in'
       }),
       el('button', {
         class: 'btn line small', type: 'button', text: 'Delete',
@@ -215,7 +202,7 @@
     var want = filter.value;
     var text = search.value.trim().toLowerCase();
     var rows = all.filter(function (q) {
-      if (view === 'done' ? !q.completed_at : q.completed_at) return false;
+      if (q.completed_at) return false;
       return want === 'all' || q.status === want;
     });
     if (text) {
@@ -270,15 +257,8 @@
 
   function draw() {
     var rows = visible();
-    var mine = view === 'active' && isDefault();
+    var mine = isDefault();
     drawHead();
-    var countDone = all.filter(function (q) { return q.completed_at; }).length;
-    document.getElementById('countActive').textContent = String(all.length - countDone);
-    document.getElementById('countDone').textContent = String(countDone);
-    viewActive.setAttribute('aria-pressed', String(view === 'active'));
-    viewDone.setAttribute('aria-pressed', String(view === 'done'));
-    document.getElementById('filterBox').hidden = view === 'done';
-    addBox.hidden = view === 'done';
     Array.prototype.forEach.call(table.querySelectorAll('tbody'), function (b) { b.remove(); });
     rows.forEach(function (q) { table.appendChild(row(q)); });
     rows.forEach(refreshRow);
@@ -288,14 +268,14 @@
     if (!isDefault()) {
       var label = HEAD.filter(function (h) { return h[0] === sort.key; })[0];
       note.replaceChildren(
-        document.createTextNode('Sorted by ' + (label ? label[1].toLowerCase() : 'date completed') + (view === 'active' ? ', so dragging is off. ' : '. ')),
+        document.createTextNode('Sorted by ' + (label ? label[1].toLowerCase() : sort.key) + ', so dragging is off. '),
         el('button', {
-          class: 'btn line small', type: 'button', text: view === 'active' ? 'Back to my order' : 'Back to newest first',
+          class: 'btn line small', type: 'button', text: 'Back to my order',
           onclick: function () { sort = defaultSort(); draw(); }
         })
       );
     }
-    empty.textContent = view === 'done' ? 'No completed orders yet.' : 'No active orders.';
+    empty.textContent = 'No orders waiting.';
     empty.hidden = rows.length > 0;
     table.hidden = rows.length === 0;
     totals(rows);
@@ -305,15 +285,6 @@
     return db.from('print_requests').select('*').order('sort_order', { ascending: true }).then(function (r) {
       if (r.error) return say(status, r.error.message, true);
       all = r.data;
-      draw();
-    });
-  }
-
-  // Complete an order (moves it to the Completed list) or reopen it (moves it back).
-  function moveTo(q, when) {
-    save(q, 'completed_at', when).then(function (ok) {
-      if (!ok) return;
-      say(status, when ? q.name + '’s order moved to Completed.' : q.name + '’s order is active again.');
       draw();
     });
   }
@@ -390,8 +361,6 @@
     });
   });
 
-  viewActive.addEventListener('click', function () { setView('active'); });
-  viewDone.addEventListener('click', function () { setView('done'); });
   filter.addEventListener('change', draw);
   search.addEventListener('input', draw);
 
