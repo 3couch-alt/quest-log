@@ -15,11 +15,14 @@ and a manual order they can drag around.
 - Drag a row by its handle to reorder; the order is saved for all three people.
 - Click a column heading to sort; a search box and a status filter. Dragging is
   off while sorted by a column (filtering and searching don't stop it).
+- Two lists: **Active** (the default, draggable) and **Completed** (newest first).
+  A Complete button moves an order across, Reopen brings it back. Stored as
+  `completed_at` (empty = active). Mark sold also completes the order.
 - Totals for the rows shown: how many, quoted, still owed.
 - Website orders arrive at the top as "new". The public order form gets an
   optional phone field.
 - "Mark sold" fills the sale with the item, quantity, name, phone and quoted price.
-- The South Park characters order is entered as a finished (paid) order.
+- The South Park characters order is entered in the Completed list.
 
 ## Non-goals
 Email or text from the page, invoices, payments, customer accounts, public

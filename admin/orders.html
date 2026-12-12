@@ -22,17 +22,21 @@
       <div class="tile"><span>Still owed</span><b id="totalOwed">—</b></div>
     </div>
 
+    <div class="views" role="group" aria-label="Which orders">
+      <button class="view" type="button" id="viewActive" aria-pressed="true">Active <span class="n" id="countActive"></span></button>
+      <button class="view" type="button" id="viewDone" aria-pressed="false">Completed <span class="n" id="countDone"></span></button>
+    </div>
+
     <div class="order-tools">
-      <div class="field">
-        <label for="filter">Show</label>
+      <div class="field" id="filterBox">
+        <label for="filter">Status</label>
         <select id="filter">
-          <option value="open">Everything not paid</option>
+          <option value="all">All</option>
           <option value="new">New</option>
           <option value="quoted">Quoted</option>
           <option value="printing">Printing</option>
           <option value="ready">Ready</option>
           <option value="paid">Paid</option>
-          <option value="all">All</option>
         </select>
       </div>
       <div class="field">
@@ -48,7 +52,7 @@
         <thead></thead>
       </table>
     </div>
-    <p class="muted" id="empty" hidden>Nothing here.</p>
+    <p class="muted" id="empty" hidden></p>
 
     <details id="addBox">
       <summary>Add an order you got another way</summary>

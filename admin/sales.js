@@ -183,7 +183,7 @@
       clearForm();
       load();
       if (!requestId) return;
-      db.from('print_requests').update({ status: 'paid' }).eq('id', requestId).then(function (u) {
+      db.from('print_requests').update({ status: 'paid', completed_at: new Date().toISOString() }).eq('id', requestId).then(function (u) {
         if (u.error) say(status, 'Sale saved, but the request wasn’t marked paid.', true);
       });
     });
