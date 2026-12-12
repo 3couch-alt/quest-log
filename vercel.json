@@ -2,13 +2,23 @@
   "redirects": [
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "(www\\.)?questlogblog\\.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?questlogblog\\.com"
+        }
+      ],
       "destination": "https://jcyprints.com/",
       "permanent": true
     },
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "(www\\.)?questlogblog\\.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?questlogblog\\.com"
+        }
+      ],
       "destination": "https://jcyprints.com/:path*",
       "permanent": true
     },
@@ -21,6 +31,17 @@
       "source": "/admin",
       "destination": "/admin/index.html",
       "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
     }
   ]
 }

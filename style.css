@@ -5,7 +5,8 @@
    accent, square corners, monospaced labels like a spec sheet.
    ============================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+/* Fonts (Archivo, IBM Plex Mono) are linked in each page's <head>, so they
+   start downloading right away instead of after this file. */
 
 :root {
   --paper: #f2eee5;
@@ -235,7 +236,7 @@ p { margin: 0 0 14px; }
   border-right: 1.5px solid var(--ink);
   border-bottom: 1.5px solid var(--ink);
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 12px;
   padding: 3px 7px;
 }
 .product .info { padding-top: 12px; display: flex; flex-direction: column; flex: 1; }
@@ -477,3 +478,14 @@ dialog.lightbox::backdrop { background: rgba(23, 20, 15, 0.92); }
 .site-footer .fine { display: flex; justify-content: space-between; align-items: center; }
 .site-footer .admin-link { display: inline-flex; padding: 6px; opacity: .45; }
 .site-footer .admin-link:hover, .site-footer .admin-link:focus-visible { opacity: 1; }
+
+/* Phones and tablets: bigger tap areas for small text links, without
+   changing how they look. The invisible ::after stretches the hit box. */
+@media (pointer: coarse) {
+  .arrow-link, .notice a, .sheet a, .fine a, .hint a, .form-status a { position: relative; }
+  .arrow-link::after, .notice a::after, .sheet a::after, .fine a::after, .hint a::after, .form-status a::after {
+    content: ""; position: absolute; inset: -12px -6px;
+  }
+  .site-footer li { padding: 0; }
+  .site-footer li a { display: inline-block; padding: 9px 0; }
+}
