@@ -2,6 +2,8 @@
 
 The website for JCY Printing Lodge: made-to-order 3D prints. It's plain HTML and CSS with no build tools or dependencies. Open `index.html` in a browser and it works.
 
+**Editing the site yourself?** Step-by-step guide: [docs/editing-the-site.md](docs/editing-the-site.md)
+
 ## Pages
 
 ```
