@@ -12,7 +12,7 @@
 
   var STATUSES = [['new', 'New'], ['quoted', 'Quoted'], ['approved', 'Approved'], ['printing', 'Printing'],
     ['ready', 'Ready'], ['waiting', 'Waiting on customer'], ['hold', 'On hold'], ['canceled', 'Canceled']];
-  var PEOPLE = [['jeremy', 'Jeremy'], ['chucky', 'Chucky'], ['yusiff', 'Yusiff']];
+  var PEOPLE = [['jeremy', 'Jeremy'], ['chucky', 'Chuccy'], ['yusiff', 'Yusiff']];
   var PAY_LABEL = { none: 'No quote', unpaid: 'Unpaid', partial: 'Part paid', paid: 'Paid', over: 'Overpaid' };
   var METHODS = ['', 'Cash', 'Venmo', 'Zelle', 'Card', 'Check', 'Other'];
   var PRIORITIES = [['high', 'High'], ['medium', 'Medium'], ['low', 'Low']];
