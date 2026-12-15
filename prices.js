@@ -6,7 +6,9 @@ var PRICES = {
   masks: 40,    // Masks
   figures: 20,  // Figures & statues (bare filament)
   painted: 45,  // Hand-painted figures
-  custom: 50,   // Custom pieces: pet statues, gifts, busts
+  custom: 50,   // Custom pieces: gifts, busts, anything one-off
+  pet: 25,      // Custom pet statues, unpainted
+  petPainted: 45, // Custom pet statues, hand-painted
   wall: 20,     // Wall art
   home: 15,     // Home & organization
   decor: 20,    // Decor & seasonal

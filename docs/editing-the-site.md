@@ -85,6 +85,8 @@ Add a line like this where you want the picture:
    - `data-cat="..."` and `data-price="..."`: both get the same category, one
      of `masks`, `figures`, `painted`, `custom`, `wall`, `home`, `decor`,
      `props`
+     (Pet statues are the exception: `data-cat="custom"` with
+     `data-price="petPainted"` for painted, `data-price="pet"` for unpainted.)
    - in the link `order.html?item=Name+Here&amp;cat=...`: use the print's name
      with `+` instead of spaces, and the same category
 5. Update the counts in `gallery.html`. Ctrl+F for `prints, prices` and add 1.
@@ -103,6 +105,9 @@ You don't need to type the price. It fills in automatically from the category.
 
 Edit `prices.js` and change the number next to the category, for example
 `painted: 45,`. Every "from $" on the site updates.
+
+Pet statues have their own two prices there: `pet` (unpainted) and
+`petPainted` (painted).
 
 ## Leave these alone
 
